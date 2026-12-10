@@ -118,7 +118,7 @@ nav .ik{font-size:21px}
     <button class="btn" id="ayar-kaydet">Kaydet</button>
     <button class="btn ikincil" id="gecmis-sil">Bütün fallarımı sil</button>
     <details style="margin-top:16px"><summary class="ipucu">Gelişmiş</summary>
-      <label>Özel anahtar (boş bırak)</label><input id="ozel-anahtar" placeholder="AIza...">
+      <label>Özel anahtar (boş bırak)</label><input id="ozel-anahtar" placeholder="AQ... / AIza...">
       <label>Model</label><input id="model" placeholder="gemini-2.5-flash">
     </details>
   </div>
@@ -135,7 +135,7 @@ nav .ik{font-size:21px}
 <script>
 // ---------------------------------------------------------------- anahtar
 // Anahtar parçalı ve ters saklanır (tarayıcı botları düz metin arar). Asıl koruma: Google'da site kilidi.
-const _P = ["", "", ""];   // kurulumda doldurulacak
+const _P = ["uJWTxIUY1kHT24kU4IWQuEVQ", "CNTeTBTNqFXcupHR2dzSC1ET", "=EVdlFDOTJ0NBljVyhWUOp1b"];
 function anahtar(){
   const o = (ls("ayar")||{}).ozelAnahtar;
   if (o) return o.trim();
@@ -275,7 +275,7 @@ function eksikMi(){
 
 // ---------------------------------------------------------------- Gemini
 async function modelBul(k){
-  const r = await fetch("https://generativelanguage.googleapis.com/v1beta/models?pageSize=100&key="+k);
+  const r = await fetch("https://generativelanguage.googleapis.com/v1beta/models?pageSize=100",{headers:{"x-goog-api-key":k}});
   const j = await r.json(); const ad = (j.models||[]).filter(m => (m.supportedGenerationMethods||[]).includes("generateContent")).map(m=>m.name.replace("models/",""));
   const iyi = ad.filter(n => /flash/.test(n) && !/(image|tts|live|audio|lite|thinking|exp)/.test(n));
   return (iyi.sort().reverse()[0]) || ad.find(n=>/flash/.test(n)) || ad[0];
@@ -287,8 +287,8 @@ async function sor(p){
     contents:[{role:"user",parts:[...p.resimler.map(b=>({inline_data:{mime_type:"image/jpeg",data:b}})),{text:p.kullanici}]}],
     generationConfig:{temperature:1.0,maxOutputTokens:2048} };
   for(let deneme=0; deneme<2; deneme++){
-    const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${k}`,
-      {method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(govde)});
+    const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`,
+      {method:"POST",headers:{"Content-Type":"application/json","x-goog-api-key":k},body:JSON.stringify(govde)});
     const j = await r.json().catch(()=>({}));
     if(r.ok){ const m = (j.candidates?.[0]?.content?.parts||[]).map(x=>x.text||"").join("").trim();
       if(m) return m; throw new Error("Falcı bu sefer bir şey göremedi, bir daha dene."); }
