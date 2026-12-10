@@ -122,7 +122,7 @@ nav .ik{font-size:21px}
       <label>Model</label><input id="model" placeholder="gemini-2.5-flash">
     </details>
   </div>
-  <p class="uyari">Sürüm 11 · Neyse Halin eğlence amaçlıdır. Fallar yapay zekayla yorumlanır; sağlık, hukuk ya da para kararlarını fala göre vermeyin.<br>Fallarınız yalnızca bu telefonda saklanır.</p>
+  <p class="uyari">Sürüm 12 · Neyse Halin eğlence amaçlıdır. Fallar yapay zekayla yorumlanır; sağlık, hukuk ya da para kararlarını fala göre vermeyin.<br>Fallarınız yalnızca bu telefonda saklanır.</p>
 </section>
 </main>
 
@@ -177,6 +177,10 @@ const BURCLAR = [
   ["Kova","Satürn (Zuhal)","hava","Cumartesi","mavi","ametist"],["Balık","Jüpiter (Müşteri)","su","Perşembe","deniz yeşili","akuamarin"]];
 const ESKI_AD = ["Hamel","Sevr","Cevza","Seretan","Esed","Sünbüle","Mizan","Akreb","Kavs","Cedi","Delv","Hut"];
 const MIZAC = {"ateş":"safravi (sıcak ve kuru)","hava":"demevi (sıcak ve nemli)","su":"balgami (soğuk ve nemli)","toprak":"sevdavi (soğuk ve kuru)"};
+function gunesBurcu(t){ if(!t) return ""; const d=new Date(t), g=d.getDate(), a=d.getMonth()+1;
+  const sinir=[[1,20,"Oğlak","Kova"],[2,19,"Kova","Balık"],[3,21,"Balık","Koç"],[4,20,"Koç","Boğa"],[5,21,"Boğa","İkizler"],[6,22,"İkizler","Yengeç"],
+    [7,23,"Yengeç","Aslan"],[8,23,"Aslan","Başak"],[9,23,"Başak","Terazi"],[10,23,"Terazi","Akrep"],[11,22,"Akrep","Yay"],[12,22,"Yay","Oğlak"]];
+  const x=sinir[a-1]; return g < x[1] ? x[2] : x[3]; }
 function ebced(ad){ return [...ad.toLocaleLowerCase("tr-TR")].reduce((t,h)=>t+(EBCED[h]||0),0); }
 function yildizname(ad, anne){
   const a = ebced(ad), b = ebced(anne), top = a+b, kalan = top % 12 || 12, z = BURCLAR[kalan-1];
@@ -221,7 +225,9 @@ function girdiCiz(){
       <label>Sorun (isteğe bağlı)</label><input id="niyet" placeholder="Ne soruyorsun kartlara?">`;
   else if(t==="ruya") h = `<h2>Rüyanı anlat</h2><textarea id="ruya" placeholder="Ne gördün? Kimler vardı, nasıl hissettin?"></textarea>`;
   else if(t==="yildizname") h = `<h2>Yıldızname</h2><label>Adın</label><input id="yad" value="${(ls('ayar')||{}).ad||''}">
-      <label>Annenin adı</label><input id="anne"><p class="ipucu">Yıldızname, adın ve annenin adının ebced hesabıyla bakılır.</p>`;
+      <label>Annenin adı</label><input id="anne">
+      <label>Doğum tarihin (isteğe bağlı)</label><input id="ydogum" type="date" value="${(ls('ayar')||{}).dogum||''}">
+      <p class="ipucu">Yıldızname, adın ve annenin adının ebced hesabıyla bakılır. Doğum tarihini de yazarsan güneş burcunla karşılaştırır.</p>`;
   else if(t==="niyet") h = `<h2>Niyet tut</h2><p class="ipucu">Gözlerini kapat, niyetini tut, sonra yaz.</p><textarea id="niyet" placeholder="Niyetin..."></textarea>`;
   $("#girdi").innerHTML = h;
   const ekle = async (dosyalar, sifirla) => {
@@ -307,7 +313,10 @@ ${hafizaMetni()}`;
   else if(t==="tarot") kullanici = `Tarot'tan üç kart çektim. Geçmiş: ${durum.tarot[0]}. Şimdi: ${durum.tarot[1]}. Gelecek: ${durum.tarot[2]}. Bu açılımı yorumla.`;
   else if(t==="ruya") kullanici = "Rüyamı tabir eder misin? Rüyam: " + $("#ruya").value.trim();
   else if(t==="yildizname"){ const ad=$("#yad").value.trim(), an=$("#anne").value.trim(), y=yildizname(ad,an);
-    kullanici = `Yıldızname'me bakar mısın? Adım: ${ad}. Annemin adı: ${an}. Ebced hesabı: adımın ebcedi ${y.a}, annemin adının ebcedi ${y.b}, toplam ${y.top}. 12'ye bölümden kalan ${y.kalan}, yani yıldızım ${y.burc} (eski adıyla ${y.eski} burcu). Gezegenim ${y.gezegen}, unsurum ${y.element}, mizacım ${y.mizac}, uğurlu günüm ${y.gun}, rengim ${y.renk}, taşım ${y.tas}.`; }
+    kullanici = `Yıldızname'me bakar mısın? Adım: ${ad}. Annemin adı: ${an}. Ebced hesabı: adımın ebcedi ${y.a}, annemin adının ebcedi ${y.b}, toplam ${y.top}. 12'ye bölümden kalan ${y.kalan}, yani yıldızım ${y.burc} (eski adıyla ${y.eski} burcu). Gezegenim ${y.gezegen}, unsurum ${y.element}, mizacım ${y.mizac}, uğurlu günüm ${y.gun}, rengim ${y.renk}, taşım ${y.tas}.`;
+    const dg = $("#ydogum").value, gb = gunesBurcu(dg);
+    if(dg){ const a=ls("ayar")||{}; a.dogum=dg; ls("ayar",a); }
+    if(gb) kullanici += ` Doğum tarihime göre güneş burcum ise ${gb}. Yıldızname burcumla güneş burcumu kısaca karşılaştır: ${gb===y.burc?"ikisi aynı çıkmış, bunun anlamını söyle":"ikisi farklı, yıldıznamenin isimden, güneş burcunun doğumdan geldiğini söyle ve iki yanımı birlikte yorumla"}.`; }
   else if(t==="niyet") kullanici = "Bir niyet tuttum, niyetim şu: " + niyet + ". Bu niyetin olup olmayacağına dair falıma bak.";
   if(niyet && t!=="niyet") kullanici += ` Bir de niyet tuttum: "${niyet}". Falın sonunda bu niyete özel bir şey söyle.`;
   return { sistem, kullanici, resimler };
