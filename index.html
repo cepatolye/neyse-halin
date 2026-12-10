@@ -122,7 +122,7 @@ nav .ik{font-size:21px}
       <label>Model</label><input id="model" placeholder="gemini-2.5-flash">
     </details>
   </div>
-  <p class="uyari">Sürüm 5 · Neyse Halin eğlence amaçlıdır. Fallar yapay zekayla yorumlanır; sağlık, hukuk ya da para kararlarını fala göre vermeyin.<br>Fallarınız yalnızca bu telefonda saklanır.</p>
+  <p class="uyari">Sürüm 6 · Neyse Halin eğlence amaçlıdır. Fallar yapay zekayla yorumlanır; sağlık, hukuk ya da para kararlarını fala göre vermeyin.<br>Fallarınız yalnızca bu telefonda saklanır.</p>
 </section>
 </main>
 
@@ -367,7 +367,7 @@ $("#bak").onclick = async () => {
     adimlar=[`${ad} adının harflerini ebcede vuruyor`,`${ad} = ${y.a}`,`${an} adının harflerini ebcede vuruyor`,`${an} = ${y.b}`,
       `topluyor: ${y.a} + ${y.b} = ${y.top}`,`12'ye bölüyor, kalan ${y.kalan}`,`yıldızın: ${y.burc} ✨`,`${y.gezegen} yıldızını okuyor`]; }
   $("#sonuc").innerHTML = `<div class="yukleniyor"><span class="fincan">${TURLER[durum.tur].ik}</span><p id="adim"></p></div>`;
-  let ai = 0; const yaz = () => { const e=$("#adim"); if(e) e.textContent = `${f.ad} ${adimlar[Math.min(ai,adimlar.length-1)]}...`; ai++; };
+  let ai = 0; const yaz = () => { const e=$("#adim"); if(e){ const m=adimlar[Math.min(ai,adimlar.length-1)]; e.textContent = m.charAt(0).toLocaleUpperCase("tr-TR")+m.slice(1)+"..."; } ai++; };
   yaz(); const zam = setInterval(yaz, durum.tur==="yildizname"?1600:2600);
   try{
     const metin = await sor(istem());
