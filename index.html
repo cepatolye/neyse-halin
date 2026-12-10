@@ -274,28 +274,44 @@ function eksikMi(){
 }
 
 // ---------------------------------------------------------------- Gemini
-async function modelBul(k){
-  const r = await fetch("https://generativelanguage.googleapis.com/v1beta/models?pageSize=100",{headers:{"x-goog-api-key":k}});
-  const j = await r.json(); const ad = (j.models||[]).filter(m => (m.supportedGenerationMethods||[]).includes("generateContent")).map(m=>m.name.replace("models/",""));
-  const iyi = ad.filter(n => /flash/.test(n) && !/(image|tts|live|audio|lite|thinking|exp)/.test(n));
-  return (iyi.sort().reverse()[0]) || ad.find(n=>/flash/.test(n)) || ad[0];
+async function modelListesi(k){
+  const r = await fetch("https://generativelanguage.googleapis.com/v1beta/models?pageSize=200",{headers:{"x-goog-api-key":k}});
+  const j = await r.json().catch(()=>({}));
+  const ad = (j.models||[]).filter(m => (m.supportedGenerationMethods||[]).includes("generateContent")).map(m=>m.name.replace("models/",""))
+    .filter(n => !/(image|tts|live|audio|embedding|aqa|imagen|veo|robotics|computer)/.test(n));
+  const puan = n => (/flash/.test(n)?0:/gemma/.test(n)?2:1) + (/lite/.test(n)?0.5:0) + (/preview|exp/.test(n)?0.3:0);
+  return ad.sort((x,y) => puan(x)-puan(y) || y.localeCompare(x));
+}
+async function dene(model, k, govde){
+  const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`,
+    {method:"POST",headers:{"Content-Type":"application/json","x-goog-api-key":k},body:JSON.stringify(govde)});
+  const j = await r.json().catch(()=>({}));
+  return { ok:r.ok, durum:r.status, j };
 }
 async function sor(p){
   const k = anahtar(), a = ls("ayar")||{};
-  let model = a.model || ls("model") || "gemini-2.5-flash";
   const govde = { systemInstruction:{parts:[{text:p.sistem}]},
     contents:[{role:"user",parts:[...p.resimler.map(b=>({inline_data:{mime_type:"image/jpeg",data:b}})),{text:p.kullanici}]}],
     generationConfig:{temperature:1.0,maxOutputTokens:2048} };
-  for(let deneme=0; deneme<2; deneme++){
-    const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`,
-      {method:"POST",headers:{"Content-Type":"application/json","x-goog-api-key":k},body:JSON.stringify(govde)});
-    const j = await r.json().catch(()=>({}));
-    if(r.ok){ const m = (j.candidates?.[0]?.content?.parts||[]).map(x=>x.text||"").join("").trim();
-      if(m) return m; throw new Error("Falcı bu sefer bir şey göremedi, bir daha dene."); }
-    if((r.status===404 || r.status===400) && deneme===0 && !a.model){ model = await modelBul(k); ls("model", model); continue; }
-    if(r.status===429) throw new Error("Falcılar şu an çok yoğun, birkaç dakika sonra tekrar dene ☕");
-    throw new Error("Bağlantı sorunu: " + (j.error?.message || r.status));
+  let adaylar = [a.model || ls("model") || "gemini-2.5-flash"], liste = null, sonHata = "";
+  for(let i=0; i<adaylar.length && i<8; i++){
+    const m = adaylar[i];
+    const c = await dene(m, k, govde);
+    if(c.ok){
+      const metin = (c.j.candidates?.[0]?.content?.parts||[]).map(x=>x.text||"").join("").trim();
+      if(metin){ ls("model", m); return metin; }
+      sonHata = "boş cevap (" + m + ")"; continue;
+    }
+    sonHata = `${c.durum} · ${m} · ${(c.j.error?.message||"").slice(0,160)}`;
+    if(c.durum===401 || c.durum===403) throw new Error("Anahtar kabul edilmedi. " + sonHata);
+    if([429,404,400,500,503].includes(c.durum) && !a.model){
+      if(!liste){ liste = await modelListesi(k); liste.forEach(n => { if(!adaylar.includes(n)) adaylar.push(n); }); }
+      continue;
+    }
+    break;
   }
+  if(/429|quota|RESOURCE_EXHAUSTED/i.test(sonHata)) throw new Error("Falcılar şu an çok yoğun, birkaç dakika sonra tekrar dene ☕\n\n" + sonHata);
+  throw new Error("Bağlantı sorunu: " + sonHata);
 }
 
 // ---------------------------------------------------------------- fala bak
@@ -316,7 +332,7 @@ $("#bak").onclick = async () => {
     const g = gecmis(); g.unshift(sonFal); ls("gecmis", g.slice(0,60));
     sonucCiz(sonFal);
   }catch(err){
-    $("#sonuc").innerHTML = `<div class="hata">${err.message}</div>`;
+    $("#sonuc").innerHTML = `<div class="hata" style="white-space:pre-wrap">${err.message.replace(/</g,"&lt;")}</div>`;
   }
 };
 function sonucCiz(x){
