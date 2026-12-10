@@ -122,7 +122,7 @@ nav .ik{font-size:21px}
       <label>Model</label><input id="model" placeholder="gemini-2.5-flash">
     </details>
   </div>
-  <p class="uyari">Sürüm 6 · Neyse Halin eğlence amaçlıdır. Fallar yapay zekayla yorumlanır; sağlık, hukuk ya da para kararlarını fala göre vermeyin.<br>Fallarınız yalnızca bu telefonda saklanır.</p>
+  <p class="uyari">Sürüm 7 · Neyse Halin eğlence amaçlıdır. Fallar yapay zekayla yorumlanır; sağlık, hukuk ya da para kararlarını fala göre vermeyin.<br>Fallarınız yalnızca bu telefonda saklanır.</p>
 </section>
 </main>
 
@@ -210,9 +210,9 @@ function girdiCiz(){
   const t = durum.tur; let h = "";
   const niyet = `<label>Niyetin (isteğe bağlı)</label><input id="niyet" placeholder="Aklından geçeni yaz, falcı sona saklasın">`;
   if(t==="kahve") h = `<h2>Fincanını göster</h2><p class="ipucu">Fincanın içini 2–3 farklı açıdan, bir de tabağı çek. Işık iyi olsun.</p>
-      <input type="file" id="dosya" accept="image/*" multiple><div class="foto" id="onizleme"></div>${niyet}`;
+      <div class="satir"><label class="btn ikincil" style="margin-top:6px;text-align:center">📷 Çek<input type="file" id="kamera" accept="image/*" capture="environment" class="gizli"></label><label class="btn ikincil" style="margin-top:6px;text-align:center">🖼️ Galeriden<input type="file" id="dosya" accept="image/*" multiple class="gizli"></label></div><div class="foto" id="onizleme"></div>${niyet}`;
   else if(t==="el") h = `<h2>Avucunu göster</h2><p class="ipucu">Avuç içi yukarı, parmaklar açık, aydınlık bir yerde çek.</p>
-      <input type="file" id="dosya" accept="image/*" multiple><div class="foto" id="onizleme"></div>${niyet}`;
+      <div class="satir"><label class="btn ikincil" style="margin-top:6px;text-align:center">📷 Çek<input type="file" id="kamera" accept="image/*" capture="environment" class="gizli"></label><label class="btn ikincil" style="margin-top:6px;text-align:center">🖼️ Galeriden<input type="file" id="dosya" accept="image/*" multiple class="gizli"></label></div><div class="foto" id="onizleme"></div>${niyet}`;
   else if(t==="tarot") h = `<h2>Üç kart çek</h2><p class="ipucu">Geçmiş · Şimdi · Gelecek. Aklındaki soruya odaklan ve çek.</p>
       <div class="tarot" id="tarot-kartlar">${durum.tarot.length? durum.tarot.map(k=>`<div>${k}</div>`).join(""):"<div>?</div><div>?</div><div>?</div>"}</div>
       <button class="btn ikincil" id="kart-cek">${durum.tarot.length?"Yeniden çek":"Kartları çek"}</button>
@@ -222,21 +222,38 @@ function girdiCiz(){
       <label>Annenin adı</label><input id="anne"><p class="ipucu">Yıldızname, adın ve annenin adının ebced hesabıyla bakılır.</p>`;
   else if(t==="niyet") h = `<h2>Niyet tut</h2><p class="ipucu">Gözlerini kapat, niyetini tut, sonra yaz.</p><textarea id="niyet" placeholder="Niyetin..."></textarea>`;
   $("#girdi").innerHTML = h;
-  const d = $("#dosya");
-  if(d) d.onchange = async () => { durum.fotolar = []; for(const f of [...d.files].slice(0,4)) durum.fotolar.push(await kucult(f)); fotoCiz(); };
+  const ekle = async (dosyalar, sifirla) => {
+    if(sifirla) durum.fotolar = [];
+    for(const f of [...dosyalar]){ if(durum.fotolar.length>=4) break;
+      try{ durum.fotolar.push(await kucult(f)); }catch(e){ $("#hata").innerHTML = `<div class="hata">Bu fotoğraf açılamadı, başka bir tane dene 📷</div>`; } }
+    fotoCiz();
+  };
+  const d = $("#dosya"), km = $("#kamera");
+  if(d) d.onchange = () => ekle(d.files, true);
+  if(km) km.onchange = () => ekle(km.files, false);
   if(durum.fotolar.length) fotoCiz();
   const kc = $("#kart-cek");
   if(kc) kc.onclick = () => { const a=[...TAROT]; durum.tarot=[]; for(let i=0;i<3;i++) durum.tarot.push(a.splice(Math.floor(Math.random()*a.length),1)[0]); girdiCiz(); };
 }
-function fotoCiz(){ const o=$("#onizleme"); if(o) o.innerHTML = durum.fotolar.map(f=>`<img src="data:image/jpeg;base64,${f}">`).join(""); }
+function fotoCiz(){ const o=$("#onizleme"); if(o) o.innerHTML = durum.fotolar.map(f=> f.mime==="image/jpeg" ? `<img src="data:image/jpeg;base64,${f.data}">` : `<div style="width:88px;height:88px;border-radius:10px;background:#efe3d3;display:flex;align-items:center;justify-content:center;font-size:12px;text-align:center">📷<br>fotoğraf<br>hazır</div>`).join("") + (durum.fotolar.length?`<span class="ipucu" style="align-self:center">${durum.fotolar.length} fotoğraf ✓</span>`:""); }
+function hamOku(dosya){
+  return new Promise((ok,red) => { const r = new FileReader();
+    r.onload = () => { let mime = dosya.type || (/\.hei[cf]$/i.test(dosya.name) ? "image/heic" : "image/jpeg");
+      if(/heif/i.test(dosya.name)) mime = "image/heif";
+      ok({ mime, data: r.result.split(",")[1] }); };
+    r.onerror = red; r.readAsDataURL(dosya); });
+}
 function kucult(dosya){
   return new Promise((ok,red) => {
     const img = new Image(), url = URL.createObjectURL(dosya);
     img.onload = () => { const m=1024, o=Math.min(1, m/Math.max(img.width,img.height));
       const c=document.createElement("canvas"); c.width=img.width*o; c.height=img.height*o;
       c.getContext("2d").drawImage(img,0,0,c.width,c.height); URL.revokeObjectURL(url);
-      ok(c.toDataURL("image/jpeg",0.82).split(",")[1]); };
-    img.onerror = red; img.src = url;
+      ok({ mime:"image/jpeg", data:c.toDataURL("image/jpeg",0.82).split(",")[1] }); };
+    img.onerror = () => { URL.revokeObjectURL(url);
+      if(dosya.size > 15e6) return red(new Error("büyük"));
+      hamOku(dosya).then(ok, red); };       // HEIC vb.: olduğu gibi gönder
+    img.src = url;
   });
 }
 
@@ -322,7 +339,7 @@ async function dene(model, k, govde){
 async function sor(p){
   const k = anahtar(), a = ls("ayar")||{};
   const govde = { systemInstruction:{parts:[{text:p.sistem}]},
-    contents:[{role:"user",parts:[...p.resimler.map(b=>({inline_data:{mime_type:"image/jpeg",data:b}})),{text:p.kullanici}]}],
+    contents:[{role:"user",parts:[...p.resimler.map(b=>({inline_data:{mime_type:b.mime,data:b.data}})),{text:p.kullanici}]}],
     generationConfig:{temperature:1.0,maxOutputTokens:12000} };
   let adaylar = [a.model || ls("model") || "gemini-2.5-flash"], liste = null, sonHata = "";
   for(let i=0; i<adaylar.length && i<8; i++){
