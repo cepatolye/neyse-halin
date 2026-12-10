@@ -292,14 +292,16 @@ async function sor(p){
   const k = anahtar(), a = ls("ayar")||{};
   const govde = { systemInstruction:{parts:[{text:p.sistem}]},
     contents:[{role:"user",parts:[...p.resimler.map(b=>({inline_data:{mime_type:"image/jpeg",data:b}})),{text:p.kullanici}]}],
-    generationConfig:{temperature:1.0,maxOutputTokens:2048} };
+    generationConfig:{temperature:1.0,maxOutputTokens:12000} };
   let adaylar = [a.model || ls("model") || "gemini-2.5-flash"], liste = null, sonHata = "";
   for(let i=0; i<adaylar.length && i<8; i++){
     const m = adaylar[i];
     const c = await dene(m, k, govde);
     if(c.ok){
       const metin = (c.j.candidates?.[0]?.content?.parts||[]).map(x=>x.text||"").join("").trim();
-      if(metin){ ls("model", m); return metin; }
+      if(metin && c.j.candidates?.[0]?.finishReason!=="MAX_TOKENS"){ ls("model", m); return metin; }
+      if(metin && govde.generationConfig.maxOutputTokens < 30000){ govde.generationConfig.maxOutputTokens = 30000; adaylar.splice(i+1,0,m); continue; }
+      if(metin){ ls("model", m); return metin + "…"; }
       sonHata = "boş cevap (" + m + ")"; continue;
     }
     sonHata = `${c.durum} · ${m} · ${(c.j.error?.message||"").slice(0,160)}`;
