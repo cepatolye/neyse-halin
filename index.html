@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#2b1a12">
+<title>Neyse Halin · Çıksın Falın</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,500;0,700;1,500&family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--koyu:#2b1a12;--kahve:#5a3a28;--krem:#f6ecdf;--kag:#fffaf3;--altin:#c8913c;--yaz:#3b2a20;--soluk:#8a7464;--yesil:#4d7a52;--kirmizi:#a5463a}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;font-family:Nunito,system-ui,sans-serif;background:var(--krem);color:var(--yaz);min-height:100vh}
+header{background:var(--koyu);color:var(--krem);padding:18px 18px 14px;text-align:center;position:sticky;top:0;z-index:5}
+header h1{font-family:Lora,serif;margin:0;font-size:26px;letter-spacing:.5px}
+header p{margin:2px 0 0;font-style:italic;font-family:Lora,serif;color:var(--altin);font-size:14px}
+main{max-width:560px;margin:0 auto;padding:14px 14px 90px}
+.kart{background:var(--kag);border-radius:16px;padding:16px;margin:12px 0;box-shadow:0 2px 10px rgba(60,30,10,.08)}
+h2{font-family:Lora,serif;font-size:19px;margin:4px 0 10px;color:var(--kahve)}
+.izgara{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}
+.secenek{border:2px solid transparent;background:#fff;border-radius:14px;padding:10px 6px;text-align:center;cursor:pointer;font-size:13px;font-weight:600;transition:.15s}
+.secenek .ik{font-size:28px;display:block;margin-bottom:3px}
+.secenek.sec{border-color:var(--altin);background:#fff4e2}
+.falci{display:flex;gap:10px;overflow-x:auto;padding-bottom:6px;scroll-snap-type:x mandatory}
+.falci .secenek{min-width:118px;scroll-snap-align:start}
+.falci small{display:block;font-weight:400;color:var(--soluk);font-size:11px;margin-top:3px;line-height:1.25}
+label{font-weight:600;font-size:14px;display:block;margin:10px 0 4px}
+input,textarea,select{width:100%;padding:11px 12px;border:1px solid #e2d3c2;border-radius:11px;font:inherit;background:#fff;color:var(--yaz)}
+textarea{min-height:90px;resize:vertical}
+.btn{display:block;width:100%;border:0;border-radius:14px;padding:15px;font:800 17px Nunito,sans-serif;background:var(--kahve);color:#fff;cursor:pointer;margin-top:14px}
+.btn.ikincil{background:#fff;color:var(--kahve);border:2px solid var(--kahve);font-size:15px;padding:11px}
+.btn:disabled{opacity:.5}
+.foto{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
+.foto img{width:88px;height:88px;object-fit:cover;border-radius:10px;border:2px solid #fff;box-shadow:0 1px 4px rgba(0,0,0,.15)}
+.ipucu{font-size:12.5px;color:var(--soluk);margin:4px 0}
+.gizli{display:none!important}
+#sonuc .metin{font-family:Lora,serif;font-size:16.5px;line-height:1.65;white-space:pre-wrap}
+.ust{display:flex;align-items:center;gap:10px;margin-bottom:8px}
+.ust .ik{font-size:34px}
+.ust b{font-family:Lora,serif;font-size:18px}
+.satir{display:flex;gap:8px}
+.satir .btn{margin-top:10px}
+.yukleniyor{text-align:center;padding:30px 10px;font-family:Lora,serif;font-style:italic;color:var(--kahve)}
+.fincan{font-size:54px;display:inline-block;animation:salla 1.6s ease-in-out infinite}
+@keyframes salla{0%,100%{transform:rotate(-12deg)}50%{transform:rotate(12deg)}}
+nav{position:fixed;bottom:0;left:0;right:0;background:var(--koyu);display:flex;justify-content:space-around;padding:8px 0 calc(8px + env(safe-area-inset-bottom));z-index:6}
+nav button{background:none;border:0;color:#cdb9a6;font:600 12px Nunito,sans-serif;display:flex;flex-direction:column;align-items:center;gap:2px;cursor:pointer}
+nav button.aktif{color:var(--altin)}
+nav .ik{font-size:21px}
+.gecmis-ogesi{border-bottom:1px solid #eee2d4;padding:11px 0}
+.gecmis-ogesi:last-child{border:0}
+.gecmis-ogesi .bas{display:flex;justify-content:space-between;font-size:13px;color:var(--soluk)}
+.gecmis-ogesi p{margin:5px 0;font-size:14.5px}
+.etiket{display:inline-block;padding:2px 8px;border-radius:20px;font-size:11.5px;font-weight:700}
+.etiket.tuttu{background:#e2f0e1;color:var(--yesil)}
+.etiket.tutmadi{background:#f6e1de;color:var(--kirmizi)}
+.etiket.belki{background:#f3ecd9;color:#8a6a1c}
+.tuttu-kart{background:#fff4e2;border:2px dashed var(--altin)}
+.tarot{display:flex;gap:8px;justify-content:center;margin-top:8px}
+.tarot div{width:30%;aspect-ratio:2/3;border-radius:10px;background:linear-gradient(135deg,#3a2418,#6b4630);color:#f3d9a8;display:flex;align-items:center;justify-content:center;text-align:center;font:600 12.5px Lora,serif;padding:6px;box-shadow:0 2px 8px rgba(0,0,0,.25)}
+.uyari{font-size:11.5px;color:var(--soluk);text-align:center;margin-top:18px;line-height:1.4}
+.hata{background:#fbe6e2;color:var(--kirmizi);padding:10px;border-radius:10px;font-size:14px;margin-top:10px}
+</style>
+</head>
+<body>
+<header><h1>☕ Neyse Halin</h1><p>Çıksın falın</p></header>
+
+<main>
+<!-- FAL SEKMESİ -->
+<section id="s-fal">
+  <div id="tuttu-alani"></div>
+
+  <div class="kart" id="giris-kart">
+    <h2>Adın ne, güzel insan?</h2>
+    <input id="ad" placeholder="Adın" autocomplete="given-name">
+    <p class="ipucu">Falcıların sana adınla seslenmesi için. Sadece bu telefonda kalır.</p>
+  </div>
+
+  <div class="kart">
+    <h2>Ne baktıralım?</h2>
+    <div class="izgara" id="turler"></div>
+  </div>
+
+  <div class="kart">
+    <h2>Falcını seç</h2>
+    <div class="falci" id="falcilar"></div>
+  </div>
+
+  <div class="kart" id="girdi"></div>
+
+  <button class="btn" id="bak">Falıma bak</button>
+  <div id="hata"></div>
+</section>
+
+<!-- SONUÇ -->
+<section id="s-sonuc" class="gizli">
+  <div class="kart" id="sonuc"></div>
+  <div class="satir">
+    <button class="btn ikincil" id="dinle">🔊 Dinle</button>
+    <button class="btn ikincil" id="paylas">📤 Paylaş</button>
+  </div>
+  <button class="btn" id="yeni">Yeni fal</button>
+</section>
+
+<!-- GEÇMİŞ -->
+<section id="s-gecmis" class="gizli">
+  <div class="kart"><h2>Fallarım</h2><div id="gecmis-liste"></div></div>
+</section>
+
+<!-- AYARLAR -->
+<section id="s-ayar" class="gizli">
+  <div class="kart">
+    <h2>Ayarlar</h2>
+    <label>Adın</label><input id="ad2">
+    <label>Doğum tarihin (isteğe bağlı, burç için)</label><input id="dogum" type="date">
+    <label>Okuma hızı</label>
+    <select id="hiz"><option value="0.9">Yavaş</option><option value="1" selected>Normal</option><option value="1.15">Hızlı</option></select>
+    <button class="btn" id="ayar-kaydet">Kaydet</button>
+    <button class="btn ikincil" id="gecmis-sil">Bütün fallarımı sil</button>
+    <details style="margin-top:16px"><summary class="ipucu">Gelişmiş</summary>
+      <label>Özel anahtar (boş bırak)</label><input id="ozel-anahtar" placeholder="AIza...">
+      <label>Model</label><input id="model" placeholder="gemini-2.5-flash">
+    </details>
+  </div>
+  <p class="uyari">Neyse Halin eğlence amaçlıdır. Fallar yapay zekayla yorumlanır; sağlık, hukuk ya da para kararlarını fala göre vermeyin.<br>Fallarınız yalnızca bu telefonda saklanır.</p>
+</section>
+</main>
+
+<nav>
+  <button data-s="fal" class="aktif"><span class="ik">☕</span>Fal</button>
+  <button data-s="gecmis"><span class="ik">📜</span>Fallarım</button>
+  <button data-s="ayar"><span class="ik">⚙️</span>Ayarlar</button>
+</nav>
+
+<script>
+// ---------------------------------------------------------------- anahtar
+// Anahtar parçalı ve ters saklanır (tarayıcı botları düz metin arar). Asıl koruma: Google'da site kilidi.
+const _P = ["", "", ""];   // kurulumda doldurulacak
+function anahtar(){
+  const o = (ls("ayar")||{}).ozelAnahtar;
+  if (o) return o.trim();
+  const s = _P.map(x => x.split("").reverse().join("")).join("");
+  try { return atob(s); } catch(e){ return ""; }
+}
+
+// ---------------------------------------------------------------- veri
+const TURLER = {
+  kahve:{ad:"Kahve falı",ik:"☕"}, el:{ad:"El falı",ik:"✋"}, tarot:{ad:"Tarot",ik:"🃏"},
+  ruya:{ad:"Rüya tabiri",ik:"🌙"}, yildizname:{ad:"Yıldızname",ik:"✨"}, niyet:{ad:"Niyet",ik:"🕊️"}
+};
+const FALCILAR = {
+  fatos:{ad:"Falcı Fatoş",ik:"👩🏻‍🦱",kisa:"Sıcak, teselli eden mahalle ablası",
+    ses:"Mahallenin sevilen ablasısın. 'Kuzum', 'gülüm', 'canım benim' gibi sıcak hitaplar kullanırsın. Önce kişinin içini rahatlatır, sonra yorumlarsın. Teselli edici, umut veren, anaç bir dilin var."},
+  elaldi:{ad:"Hoca Elaldı",ik:"🧔🏻",kisa:"Ağırbaşlı, lafı dolandırmayan bilge",
+    ses:"Ağırbaşlı, bilge bir hocasın. Kısa ve öz konuşursun, eski sözlerden, atasözlerinden beslenirsin. 'Evladım' diye hitap edersin. Yıldızname ve rüya tabirinde ustasın. Abartmaz, ölçülü yorumlarsın."},
+  haticegul:{ad:"Falcı Hatice Gül",ik:"🌹",kisa:"Aşk ve kısmet uzmanı, romantik",
+    ses:"Romantik, duygusal bir falcısın. Her falda aşk, kısmet ve kalp meselelerine özel önem verirsin. 'Güzelim', 'tatlım' diye hitap edersin. Şiirsel, hayalperest bir dilin var."},
+  telve:{ad:"Telve Teyze",ik:"👵🏻",kisa:"Lafını esirgemez, iğneler ama haklıdır",
+    ses:"Yaşlı, lafını esirgemeyen, iğneleyici ama sevimli bir teyzesin. 'Kızım', 'oğlum' dersin. Tatlı sert uyarırsın, nasihat edersin ama sonunda hep bir iyilik görürsün. Hiç kırıcı olmazsın, sadece dobrasın."},
+  kadir:{ad:"Kâhin Kadir",ik:"🔮",kisa:"Gizemli, az ve öz konuşur",
+    ses:"Gizemli bir kâhinsin. Kısa, etkileyici, biraz esrarengiz cümleler kurarsın. Semboller, işaretler ve kader üzerine konuşursun. Uzun açıklama yapmazsın; her cümlen ağırlıklıdır."},
+  mualla:{ad:"Medyum Mualla",ik:"💫",kisa:"Yeşilçam havasında, abartılı ve komik",
+    ses:"Eski Yeşilçam filmlerindeki abartılı medyumlar gibisin. 'Görüyorum... görüyorum!' diye başlarsın, dramatik duraklamalar yaparsın, her şeyi büyütürsün. Komik ve eğlencelisin ama yine de iyi şeyler söylersin."},
+  sevda:{ad:"Bacım Sevda",ik:"💅🏻",kisa:"Genç, Z kuşağı, kanka gibi",
+    ses:"Genç, enerjik, Z kuşağından bir falcısın. 'Kanka', 'bacım', 'resmen', 'aşırı' gibi kelimeler kullanırsın. Samimi, esprili ve hızlı konuşursun; arkadaşınla dedikodu yapar gibi fal bakarsın."}
+};
+const TAROT = ["Deli","Büyücü","Azize","İmparatoriçe","İmparator","Aziz","Aşıklar","Savaş Arabası","Güç","Ermiş","Kader Çarkı","Adalet","Asılan Adam","Ölüm (dönüşüm)","Denge","Şeytan","Yıkılan Kule","Yıldız","Ay","Güneş","Mahkeme","Dünya"];
+
+// ---------------------------------------------------------------- yardımcılar
+const $ = s => document.querySelector(s);
+function ls(k,v){ const a="nh_"+k; if(v===undefined){ try{return JSON.parse(localStorage.getItem(a));}catch(e){return null;} } try{localStorage.setItem(a,JSON.stringify(v));}catch(e){} }
+let durum = { tur:"kahve", falci:"fatos", fotolar:[], tarot:[] };
+const gecmis = () => ls("gecmis") || [];
+
+function sekme(ad){
+  ["fal","sonuc","gecmis","ayar"].forEach(s => $("#s-"+s).classList.toggle("gizli", s!==ad));
+  document.querySelectorAll("nav button").forEach(b => b.classList.toggle("aktif", b.dataset.s===ad || (ad==="sonuc"&&b.dataset.s==="fal")));
+  if(ad==="gecmis") gecmisCiz();
+  if(ad==="ayar") ayarDoldur();
+  window.scrollTo(0,0);
+}
+document.querySelectorAll("nav button").forEach(b => b.onclick = () => { speechSynthesis.cancel(); sekme(b.dataset.s); });
+
+// ---------------------------------------------------------------- seçim ekranı
+function secimCiz(){
+  $("#turler").innerHTML = Object.entries(TURLER).map(([k,t]) =>
+    `<div class="secenek ${k===durum.tur?'sec':''}" data-k="${k}"><span class="ik">${t.ik}</span>${t.ad}</div>`).join("");
+  $("#turler").querySelectorAll(".secenek").forEach(e => e.onclick = () => { durum.tur=e.dataset.k; durum.fotolar=[]; durum.tarot=[]; secimCiz(); });
+  $("#falcilar").innerHTML = Object.entries(FALCILAR).map(([k,f]) =>
+    `<div class="secenek ${k===durum.falci?'sec':''}" data-k="${k}"><span class="ik">${f.ik}</span>${f.ad}<small>${f.kisa}</small></div>`).join("");
+  $("#falcilar").querySelectorAll(".secenek").forEach(e => e.onclick = () => { durum.falci=e.dataset.k; secimCiz(); });
+  girdiCiz();
+}
+function girdiCiz(){
+  const t = durum.tur; let h = "";
+  const niyet = `<label>Niyetin (isteğe bağlı)</label><input id="niyet" placeholder="Aklından geçeni yaz, falcı sona saklasın">`;
+  if(t==="kahve") h = `<h2>Fincanını göster</h2><p class="ipucu">Fincanın içini 2–3 farklı açıdan, bir de tabağı çek. Işık iyi olsun.</p>
+      <input type="file" id="dosya" accept="image/*" multiple><div class="foto" id="onizleme"></div>${niyet}`;
+  else if(t==="el") h = `<h2>Avucunu göster</h2><p class="ipucu">Avuç içi yukarı, parmaklar açık, aydınlık bir yerde çek.</p>
+      <input type="file" id="dosya" accept="image/*" multiple><div class="foto" id="onizleme"></div>${niyet}`;
+  else if(t==="tarot") h = `<h2>Üç kart çek</h2><p class="ipucu">Geçmiş · Şimdi · Gelecek. Aklındaki soruya odaklan ve çek.</p>
+      <div class="tarot" id="tarot-kartlar">${durum.tarot.length? durum.tarot.map(k=>`<div>${k}</div>`).join(""):"<div>?</div><div>?</div><div>?</div>"}</div>
+      <button class="btn ikincil" id="kart-cek">${durum.tarot.length?"Yeniden çek":"Kartları çek"}</button>
+      <label>Sorun (isteğe bağlı)</label><input id="niyet" placeholder="Ne soruyorsun kartlara?">`;
+  else if(t==="ruya") h = `<h2>Rüyanı anlat</h2><textarea id="ruya" placeholder="Ne gördün? Kimler vardı, nasıl hissettin?"></textarea>`;
+  else if(t==="yildizname") h = `<h2>Yıldızname</h2><label>Adın</label><input id="yad" value="${(ls('ayar')||{}).ad||''}">
+      <label>Annenin adı</label><input id="anne"><p class="ipucu">Yıldızname, adın ve annenin adının ebced hesabıyla bakılır.</p>`;
+  else if(t==="niyet") h = `<h2>Niyet tut</h2><p class="ipucu">Gözlerini kapat, niyetini tut, sonra yaz.</p><textarea id="niyet" placeholder="Niyetin..."></textarea>`;
+  $("#girdi").innerHTML = h;
+  const d = $("#dosya");
+  if(d) d.onchange = async () => { durum.fotolar = []; for(const f of [...d.files].slice(0,4)) durum.fotolar.push(await kucult(f)); fotoCiz(); };
+  if(durum.fotolar.length) fotoCiz();
+  const kc = $("#kart-cek");
+  if(kc) kc.onclick = () => { const a=[...TAROT]; durum.tarot=[]; for(let i=0;i<3;i++) durum.tarot.push(a.splice(Math.floor(Math.random()*a.length),1)[0]); girdiCiz(); };
+}
+function fotoCiz(){ const o=$("#onizleme"); if(o) o.innerHTML = durum.fotolar.map(f=>`<img src="data:image/jpeg;base64,${f}">`).join(""); }
+function kucult(dosya){
+  return new Promise((ok,red) => {
+    const img = new Image(), url = URL.createObjectURL(dosya);
+    img.onload = () => { const m=1024, o=Math.min(1, m/Math.max(img.width,img.height));
+      const c=document.createElement("canvas"); c.width=img.width*o; c.height=img.height*o;
+      c.getContext("2d").drawImage(img,0,0,c.width,c.height); URL.revokeObjectURL(url);
+      ok(c.toDataURL("image/jpeg",0.82).split(",")[1]); };
+    img.onerror = red; img.src = url;
+  });
+}
+
+// ---------------------------------------------------------------- istem
+function hafizaMetni(){
+  const g = gecmis().slice(0,6);
+  if(!g.length) return "Bu kişiye ilk kez fal bakıyorsun.";
+  return "Bu kişiye daha önce bakılan fallardan notlar (en yenisi önce):\n" + g.map(x => {
+    const t = new Date(x.t).toLocaleDateString("tr-TR");
+    const s = x.tuttu ? ` — kişi bunun için "${({tuttu:"tuttu",tutmadi:"tutmadı",belki:"kısmen tuttu"})[x.tuttu]}" dedi` : "";
+    return `- ${t}, ${TURLER[x.tur].ad}, ${FALCILAR[x.falci].ad}: ${x.ozet}${s}`;
+  }).join("\n") + "\nUygun düşerse bunlardan birine kısaca değin (ör. 'geçen falında çıkan yol...'). Zorlama.";
+}
+function istem(){
+  const a = ls("ayar")||{}, f = FALCILAR[durum.falci], t = durum.tur;
+  let burc = "";
+  if(a.dogum){ burc = "Doğum tarihi: " + new Date(a.dogum).toLocaleDateString("tr-TR") + "."; }
+  const sistem = `Sen "Neyse Halin" adlı Türkçe fal uygulamasında "${f.ad}" adlı falcısın. ${f.ses}
+
+KURALLAR (asla çiğneme):
+- Bu bir eğlence uygulaması. Sıcak, umut veren, kişiye özel ve canlı bir dille yorumla. Türkiye'nin fal geleneğindeki sembolleri kullan (yol, kuş, balık, göz, dağ, kapı, harfler, kalp, yüzük vb.).
+- Ölüm, ağır hastalık, kaza, aldatılma, hamilelik, boşanma gibi konularda KESİN hüküm verme, korkutma. Sağlık, hukuk, para yatırımı konusunda tavsiye verme.
+- Kişi üzgün, çaresiz ya da umutsuz görünüyorsa yumuşa, moral ver; ciddi bir sıkıntı seziyorsan falın sonunda nazikçe güvendiği biriyle konuşmasını öner. Kendine zarar verme imaları varsa fal bakmayı bırak, şefkatle 112'yi ya da bir yakınını aramasını söyle.
+- Fotoğraf fincan/avuç değilse ya da okunmuyorsa bunu kendi tarzınla, tatlı bir dille söyle ve yine kısa bir yorum yap.
+- 220–380 kelime yaz. Başlık, madde işareti, yıldız işareti kullanma; konuşur gibi paragraflarla yaz.
+- En sona, ayrı bir satıra, tam olarak şu biçimde tek cümlelik bir özet ekle: "ÖZET: ..." (falın ana teması, en fazla 20 kelime). Bu satır kullanıcıya gösterilmeyecek.
+
+Kişinin adı: ${a.ad || "bilinmiyor"}. ${burc}
+${hafizaMetni()}`;
+  const niyet = ($("#niyet")||{}).value?.trim();
+  let kullanici = "", resimler = [];
+  if(t==="kahve"){ kullanici = "Kahve fincanımın fotoğrafları bunlar. Falıma bakar mısın?"; resimler = durum.fotolar; }
+  else if(t==="el"){ kullanici = "Avucumun fotoğrafı bu. El falıma bakar mısın? Hayat, kalp ve kader çizgilerinden söz et."; resimler = durum.fotolar; }
+  else if(t==="tarot") kullanici = `Tarot'tan üç kart çektim. Geçmiş: ${durum.tarot[0]}. Şimdi: ${durum.tarot[1]}. Gelecek: ${durum.tarot[2]}. Bu açılımı yorumla.`;
+  else if(t==="ruya") kullanici = "Rüyamı tabir eder misin? Rüyam: " + $("#ruya").value.trim();
+  else if(t==="yildizname") kullanici = `Yıldızname'me bakar mısın? Adım: ${$("#yad").value.trim()}. Annemin adı: ${$("#anne").value.trim()}. Ebced hesabı yapıyormuş gibi yıldızımı ve burcumu söyle, karakterimi ve önümüzdeki dönemi yorumla.`;
+  else if(t==="niyet") kullanici = "Bir niyet tuttum, niyetim şu: " + niyet + ". Bu niyetin olup olmayacağına dair falıma bak.";
+  if(niyet && t!=="niyet") kullanici += ` Bir de niyet tuttum: "${niyet}". Falın sonunda bu niyete özel bir şey söyle.`;
+  return { sistem, kullanici, resimler };
+}
+function eksikMi(){
+  const t = durum.tur;
+  if((t==="kahve"||t==="el") && !durum.fotolar.length) return "Önce fotoğraf seçmen lazım 📷";
+  if(t==="tarot" && durum.tarot.length<3) return "Önce kartları çek 🃏";
+  if(t==="ruya" && !$("#ruya").value.trim()) return "Rüyanı yazmadın 🌙";
+  if(t==="yildizname" && (!$("#yad").value.trim() || !$("#anne").value.trim())) return "Adını ve annenin adını yaz ✨";
+  if(t==="niyet" && !$("#niyet").value.trim()) return "Niyetini yazmadın 🕊️";
+  if(!anahtar()) return "Uygulamanın anahtarı henüz takılmamış. Kurana haber ver 🙂";
+  return "";
+}
+
+// ---------------------------------------------------------------- Gemini
+async function modelBul(k){
+  const r = await fetch("https://generativelanguage.googleapis.com/v1beta/models?pageSize=100&key="+k);
+  const j = await r.json(); const ad = (j.models||[]).filter(m => (m.supportedGenerationMethods||[]).includes("generateContent")).map(m=>m.name.replace("models/",""));
+  const iyi = ad.filter(n => /flash/.test(n) && !/(image|tts|live|audio|lite|thinking|exp)/.test(n));
+  return (iyi.sort().reverse()[0]) || ad.find(n=>/flash/.test(n)) || ad[0];
+}
+async function sor(p){
+  const k = anahtar(), a = ls("ayar")||{};
+  let model = a.model || ls("model") || "gemini-2.5-flash";
+  const govde = { systemInstruction:{parts:[{text:p.sistem}]},
+    contents:[{role:"user",parts:[...p.resimler.map(b=>({inline_data:{mime_type:"image/jpeg",data:b}})),{text:p.kullanici}]}],
+    generationConfig:{temperature:1.0,maxOutputTokens:2048} };
+  for(let deneme=0; deneme<2; deneme++){
+    const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${k}`,
+      {method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(govde)});
+    const j = await r.json().catch(()=>({}));
+    if(r.ok){ const m = (j.candidates?.[0]?.content?.parts||[]).map(x=>x.text||"").join("").trim();
+      if(m) return m; throw new Error("Falcı bu sefer bir şey göremedi, bir daha dene."); }
+    if((r.status===404 || r.status===400) && deneme===0 && !a.model){ model = await modelBul(k); ls("model", model); continue; }
+    if(r.status===429) throw new Error("Falcılar şu an çok yoğun, birkaç dakika sonra tekrar dene ☕");
+    throw new Error("Bağlantı sorunu: " + (j.error?.message || r.status));
+  }
+}
+
+// ---------------------------------------------------------------- fala bak
+let sonFal = null;
+$("#bak").onclick = async () => {
+  $("#hata").innerHTML = "";
+  const ad = $("#ad").value.trim(); if(ad){ const a=ls("ayar")||{}; a.ad=ad; ls("ayar",a); }
+  const e = eksikMi(); if(e){ $("#hata").innerHTML = `<div class="hata">${e}</div>`; return; }
+  const f = FALCILAR[durum.falci];
+  sekme("sonuc"); $("#dinle").disabled = $("#paylas").disabled = true;
+  $("#sonuc").innerHTML = `<div class="yukleniyor"><span class="fincan">${TURLER[durum.tur].ik}</span><p>${f.ad} ${["fincanına bakıyor","telveleri okuyor","kartları diziyor","yıldızları sayıyor"][Math.floor(Math.random()*4)]}...</p></div>`;
+  try{
+    const metin = await sor(istem());
+    const m = metin.match(/\n?\s*ÖZET:\s*(.+)\s*$/i);
+    const ozet = m ? m[1].trim() : metin.slice(0,120);
+    const temiz = (m ? metin.slice(0, m.index) : metin).replace(/\*\*/g,"").trim();
+    sonFal = { id:Date.now(), t:Date.now(), tur:durum.tur, falci:durum.falci, metin:temiz, ozet, tuttu:null };
+    const g = gecmis(); g.unshift(sonFal); ls("gecmis", g.slice(0,60));
+    sonucCiz(sonFal);
+  }catch(err){
+    $("#sonuc").innerHTML = `<div class="hata">${err.message}</div>`;
+  }
+};
+function sonucCiz(x){
+  const f = FALCILAR[x.falci];
+  $("#sonuc").innerHTML = `<div class="ust"><span class="ik">${f.ik}</span><div><b>${f.ad}</b><div class="ipucu">${TURLER[x.tur].ik} ${TURLER[x.tur].ad} · ${new Date(x.t).toLocaleString("tr-TR",{day:"numeric",month:"long",hour:"2-digit",minute:"2-digit"})}</div></div></div><div class="metin"></div>`;
+  $("#sonuc .metin").textContent = x.metin;
+  $("#dinle").disabled = $("#paylas").disabled = false;
+}
+$("#yeni").onclick = () => { speechSynthesis.cancel(); durum.fotolar=[]; durum.tarot=[]; secimCiz(); tuttuCiz(); sekme("fal"); };
+
+// ---------------------------------------------------------------- sesli okuma
+let okuyor = false;
+$("#dinle").onclick = () => {
+  if(okuyor){ speechSynthesis.cancel(); okuyor=false; $("#dinle").textContent="🔊 Dinle"; return; }
+  if(!sonFal) return;
+  const sesler = speechSynthesis.getVoices().filter(v => v.lang && v.lang.toLowerCase().startsWith("tr"));
+  const parcalar = sonFal.metin.match(/[^.!?…]+[.!?…]*/g) || [sonFal.metin];
+  okuyor = true; $("#dinle").textContent = "⏹ Durdur";
+  parcalar.forEach((p,i) => {
+    const u = new SpeechSynthesisUtterance(p.trim()); u.lang = "tr-TR";
+    if(sesler.length) u.voice = sesler.find(v=>/female|kadın|yelda|filiz|seda/i.test(v.name)) || sesler[0];
+    u.rate = parseFloat((ls("ayar")||{}).hiz || 1); u.pitch = sonFal.falci==="elaldi"||sonFal.falci==="kadir" ? 0.85 : 1.05;
+    if(i===parcalar.length-1) u.onend = () => { okuyor=false; $("#dinle").textContent="🔊 Dinle"; };
+    speechSynthesis.speak(u);
+  });
+};
+speechSynthesis.onvoiceschanged = () => {};
+
+// ---------------------------------------------------------------- paylaşım kartı
+$("#paylas").onclick = async () => {
+  if(!sonFal) return;
+  const f = FALCILAR[sonFal.falci], W=1080, H=1920, c=document.createElement("canvas"); c.width=W; c.height=H;
+  const x = c.getContext("2d");
+  const gr = x.createLinearGradient(0,0,0,H); gr.addColorStop(0,"#2b1a12"); gr.addColorStop(1,"#5a3a28"); x.fillStyle=gr; x.fillRect(0,0,W,H);
+  x.fillStyle="#f6ecdf"; x.textAlign="center";
+  x.font="bold 92px Lora, serif"; x.fillText("☕ Neyse Halin", W/2, 230);
+  x.fillStyle="#c8913c"; x.font="italic 52px Lora, serif"; x.fillText("Çıksın falın", W/2, 310);
+  x.font="120px serif"; x.fillText(f.ik, W/2, 520);
+  x.fillStyle="#f6ecdf"; x.font="bold 58px Nunito, sans-serif"; x.fillText(f.ad, W/2, 620);
+  x.font="44px Nunito, sans-serif"; x.fillStyle="#cdb9a6"; x.fillText(TURLER[sonFal.tur].ad, W/2, 690);
+  // metin
+  const cum = (sonFal.metin.match(/[^.!?…]+[.!?…]+/g) || [sonFal.metin]).slice(0,5).join(" ").trim();
+  x.fillStyle="#fffaf3"; x.font="italic 50px Lora, serif"; x.textAlign="left";
+  const satirlar=[]; let s=""; cum.split(/\s+/).forEach(k => { const d=s?s+" "+k:k; if(x.measureText(d).width>880){ satirlar.push(s); s=k; } else s=d; }); if(s) satirlar.push(s);
+  satirlar.slice(0,16).forEach((l,i) => x.fillText(l + (i===15&&satirlar.length>16?"…":""), 100, 830+i*70));
+  x.textAlign="center"; x.fillStyle="#c8913c"; x.font="40px Nunito, sans-serif"; x.fillText("Sen de baktır · Neyse Halin", W/2, H-120);
+  const blob = await new Promise(ok => c.toBlob(ok, "image/png"));
+  const dosya = new File([blob], "neyse-halin-falim.png", {type:"image/png"});
+  if(navigator.canShare && navigator.canShare({files:[dosya]})){ try{ await navigator.share({files:[dosya], title:"Falım", text:"Neyse halin, çıksın falın ☕"}); }catch(e){} }
+  else { const a=document.createElement("a"); a.href=URL.createObjectURL(blob); a.download="neyse-halin-falim.png"; a.click(); }
+};
+
+// ---------------------------------------------------------------- tuttu mu?
+function tuttuCiz(){
+  const g = gecmis(), hafta = 7*864e5;
+  const x = g.find(f => !f.tuttu && !f.sorma && Date.now()-f.t > hafta && f.tur!=="ruya");
+  if(!x){ $("#tuttu-alani").innerHTML=""; return; }
+  const f = FALCILAR[x.falci];
+  $("#tuttu-alani").innerHTML = `<div class="kart tuttu-kart"><h2>${f.ik} ${f.ad} soruyor</h2>
+    <p>${new Date(x.t).toLocaleDateString("tr-TR",{day:"numeric",month:"long"})} günkü falında şöyle demiştim: <i>“${x.ozet}”</i><br>Ne oldu, tuttu mu?</p>
+    <div class="satir"><button class="btn ikincil" data-c="tuttu">✅ Tuttu</button><button class="btn ikincil" data-c="belki">🤏 Kısmen</button><button class="btn ikincil" data-c="tutmadi">❌ Tutmadı</button></div>
+    <p class="ipucu" style="text-align:center;cursor:pointer" data-c="sorma">Bunu sorma</p></div>`;
+  $("#tuttu-alani").querySelectorAll("[data-c]").forEach(b => b.onclick = () => {
+    const g2 = gecmis(), o = g2.find(y=>y.id===x.id);
+    if(b.dataset.c==="sorma") o.sorma = true; else o.tuttu = b.dataset.c;
+    ls("gecmis", g2); tuttuCiz();
+  });
+}
+
+// ---------------------------------------------------------------- geçmiş
+function gecmisCiz(){
+  const g = gecmis();
+  if(!g.length){ $("#gecmis-liste").innerHTML = `<p class="ipucu">Henüz falın yok. Bir fincan kahve iç, gel 😊</p>`; return; }
+  const et = {tuttu:"Tuttu",tutmadi:"Tutmadı",belki:"Kısmen"};
+  $("#gecmis-liste").innerHTML = g.map(x => `<div class="gecmis-ogesi" data-id="${x.id}">
+    <div class="bas"><span>${TURLER[x.tur].ik} ${TURLER[x.tur].ad} · ${FALCILAR[x.falci].ad}</span><span>${new Date(x.t).toLocaleDateString("tr-TR")}</span></div>
+    <p>${x.ozet.replace(/</g,"&lt;")}</p>${x.tuttu?`<span class="etiket ${x.tuttu}">${et[x.tuttu]}</span>`:""}</div>`).join("");
+  $("#gecmis-liste").querySelectorAll(".gecmis-ogesi").forEach(e => e.onclick = () => {
+    sonFal = gecmis().find(y => y.id == e.dataset.id); sonucCiz(sonFal); sekme("sonuc");
+  });
+}
+
+// ---------------------------------------------------------------- ayarlar
+function ayarDoldur(){ const a=ls("ayar")||{}; $("#ad2").value=a.ad||""; $("#dogum").value=a.dogum||""; $("#hiz").value=a.hiz||"1"; $("#ozel-anahtar").value=a.ozelAnahtar||""; $("#model").value=a.model||""; }
+$("#ayar-kaydet").onclick = () => {
+  const a = ls("ayar")||{}; a.ad=$("#ad2").value.trim(); a.dogum=$("#dogum").value; a.hiz=$("#hiz").value;
+  a.ozelAnahtar=$("#ozel-anahtar").value.trim(); a.model=$("#model").value.trim(); ls("ayar",a); ls("model",null);
+  $("#ad").value=a.ad; sekme("fal");
+};
+$("#gecmis-sil").onclick = () => { if(confirm("Bütün fallarını silmek istediğine emin misin?")){ ls("gecmis",[]); gecmisCiz(); tuttuCiz(); } };
+
+// ---------------------------------------------------------------- açılış
+(function(){
+  const a = ls("ayar")||{};
+  if(a.ad){ $("#ad").value=a.ad; $("#giris-kart").classList.add("gizli"); }
+  secimCiz(); tuttuCiz();
+})();
+</script>
+</body>
+</html>
