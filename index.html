@@ -122,7 +122,7 @@ nav .ik{font-size:21px}
       <label>Model</label><input id="model" placeholder="gemini-2.5-flash">
     </details>
   </div>
-  <p class="uyari">Sürüm 9 · Neyse Halin eğlence amaçlıdır. Fallar yapay zekayla yorumlanır; sağlık, hukuk ya da para kararlarını fala göre vermeyin.<br>Fallarınız yalnızca bu telefonda saklanır.</p>
+  <p class="uyari">Sürüm 10 · Neyse Halin eğlence amaçlıdır. Fallar yapay zekayla yorumlanır; sağlık, hukuk ya da para kararlarını fala göre vermeyin.<br>Fallarınız yalnızca bu telefonda saklanır.</p>
 </section>
 </main>
 
@@ -175,10 +175,12 @@ const BURCLAR = [
   ["Terazi","Venüs (Zühre)","hava","Cuma","pembe","opal"],["Akrep","Mars (Merih)","su","Salı","bordo","topaz"],
   ["Yay","Jüpiter (Müşteri)","ateş","Perşembe","mor","firuze"],["Oğlak","Satürn (Zuhal)","toprak","Cumartesi","koyu kahve","oniks"],
   ["Kova","Satürn (Zuhal)","hava","Cumartesi","mavi","ametist"],["Balık","Jüpiter (Müşteri)","su","Perşembe","deniz yeşili","akuamarin"]];
+const ESKI_AD = ["Hamel","Sevr","Cevza","Seretan","Esed","Sünbüle","Mizan","Akreb","Kavs","Cedi","Delv","Hut"];
+const MIZAC = {"ateş":"safravi (sıcak ve kuru)","hava":"demevi (sıcak ve nemli)","su":"balgami (soğuk ve nemli)","toprak":"sevdavi (soğuk ve kuru)"};
 function ebced(ad){ return [...ad.toLocaleLowerCase("tr-TR")].reduce((t,h)=>t+(EBCED[h]||0),0); }
 function yildizname(ad, anne){
   const a = ebced(ad), b = ebced(anne), top = a+b, kalan = top % 12 || 12, z = BURCLAR[kalan-1];
-  return {a,b,top,kalan,burc:z[0],gezegen:z[1],element:z[2],gun:z[3],renk:z[4],tas:z[5]};
+  return {a,b,top,kalan,burc:z[0],eski:ESKI_AD[kalan-1],mizac:MIZAC[z[2]],gezegen:z[1],element:z[2],gun:z[3],renk:z[4],tas:z[5]};
 }
 
 // ---------------------------------------------------------------- yardımcılar
@@ -264,7 +266,7 @@ const USUL = {
   tarot:`TAROT USULÜ: Üç kartı sırayla, her birini adıyla anarak yorumla: önce Geçmiş kartı, sonra Şimdi, sonra Gelecek. Her kartın klasik anlamını ver, sonra kişinin hayatına bağla. Sonda üç kartı birleştirip tek bir hikâye ve öğüt çıkar.`,
   ruya:`RÜYA TABİRİ USULÜ: Rüya ciddi iştir, burada uydurma yok. Klasik İslami tabir geleneğine göre tabir et: İbn Şirin, Nablusi (Abdülgani en-Nablusi), Kirmânî ve Cafer-i Sadık'a atfedilen tabirler. Rüyadaki başlıca 3-4 unsuru tek tek ele al; her biri için bu geleneğin bilinen tabirini söyle ve uygunsa hangi kaynağa dayandığını belirt ("İbn Şirin'e göre...", "Nablusi'de ... diye geçer"). Gelenekte farklı yorumlar varsa (ör. rüyayı görenin haline göre değişen) bunu da söyle. Bir sembolün geleneksel tabirini bilmiyorsan uydurma ve kaynağı varmış gibi gösterme; "bunun bilinen bir tabirine rastlamadım, ama genel olarak..." diye açıkça söyle. Rüyada olmayan bir şeyi ekleme. Kötü görünen rüyalarda geleneğin tavsiyesini an (ör. kötü rüyayı kimseye anlatmamak, sadaka vermek) ama korkutma. Sonda rüyanın genel mesajını kısaca toparla.`,
   niyet:`NİYET USULÜ: Niyete dair semboller üzerinden konuş, sonunda açık bir cevap ver: "olur", "olur ama gecikir", "şartlı olur" ya da "zorlanır". Ne zaman ve hangi şartla olacağını söyle.`,
-  yildizname:`YILDIZNAME USULÜ: Uygulama ebced hesabını yaptı, sonuçlar aşağıda. Önce hesabı kısaca anlat (adının ebcedi, annenin adının ebcedi, toplam, 12'ye bölümden kalan ve bunun hangi yıldıza düştüğü). Sonra sırayla: yıldızın ve gezegeninin kişiliğe etkisi, elementi ve mizacı, aşk ve evlilik, kısmet ve kazanç, sağlığa dikkat edilecek genel konu (teşhis koymadan), uğurlu günü, rengi ve taşı, ve önümüzdeki üç ay için kısa bir öngörü. Kahve falı gibi konuşma; fincan, telve, şekil deme.`
+  yildizname:`YILDIZNAME USULÜ: Osmanlı yıldızname risalelerinin geleneğinde, ilm-i nücum, ebced ve ahlat-ı erbaa (dört mizaç) bilgisine dayanarak bak. Uygulama ebced hesabını yaptı, sonuçlar aşağıda. Dilin eski yıldızname üslubuna yakın olsun ama anlaşılır kalsın ("Yıldızın Hut burcudur, Müşteri'nin himayesindesin, mizacın balgamidir..."). Sırayla: önce hesabı kısaca anlat (adının ebcedi, annenin adının ebcedi, toplam, 12'ye bölümden kalan ve bunun hangi burca düştüğü, eski adıyla birlikte); sonra gezegeninin (Şems, Kamer, Merih, Utarit, Müşteri, Zühre, Zuhal) huya etkisi; unsuru ve mizacına göre karakteri, güçlü ve zayıf yanları; gönül ve evlilik; rızık ve kısmet; mizacına göre dikkat etmesi gereken genel huy ve beden dengesi (teşhis koymadan, sadece mizaç dilinde); uğurlu günü, rengi ve taşı; son olarak önümüzdeki üç ay için kısa bir öngörü. Kahve falı gibi konuşma; fincan, telve, şekil deme. Yıldızname'yi dinî bir hüküm gibi sunma, dua ya da ibadet reçetesi verme; bunun bir gelenek ve eğlence olduğunu bil.`
 };
 
 // ---------------------------------------------------------------- istem
@@ -305,7 +307,7 @@ ${hafizaMetni()}`;
   else if(t==="tarot") kullanici = `Tarot'tan üç kart çektim. Geçmiş: ${durum.tarot[0]}. Şimdi: ${durum.tarot[1]}. Gelecek: ${durum.tarot[2]}. Bu açılımı yorumla.`;
   else if(t==="ruya") kullanici = "Rüyamı tabir eder misin? Rüyam: " + $("#ruya").value.trim();
   else if(t==="yildizname"){ const ad=$("#yad").value.trim(), an=$("#anne").value.trim(), y=yildizname(ad,an);
-    kullanici = `Yıldızname'me bakar mısın? Adım: ${ad}. Annemin adı: ${an}. Ebced hesabı: adımın ebcedi ${y.a}, annemin adının ebcedi ${y.b}, toplam ${y.top}. 12'ye bölümden kalan ${y.kalan}, yani yıldızım ${y.burc}. Gezegenim ${y.gezegen}, elementim ${y.element}, uğurlu günüm ${y.gun}, rengim ${y.renk}, taşım ${y.tas}.`; }
+    kullanici = `Yıldızname'me bakar mısın? Adım: ${ad}. Annemin adı: ${an}. Ebced hesabı: adımın ebcedi ${y.a}, annemin adının ebcedi ${y.b}, toplam ${y.top}. 12'ye bölümden kalan ${y.kalan}, yani yıldızım ${y.burc} (eski adıyla ${y.eski} burcu). Gezegenim ${y.gezegen}, unsurum ${y.element}, mizacım ${y.mizac}, uğurlu günüm ${y.gun}, rengim ${y.renk}, taşım ${y.tas}.`; }
   else if(t==="niyet") kullanici = "Bir niyet tuttum, niyetim şu: " + niyet + ". Bu niyetin olup olmayacağına dair falıma bak.";
   if(niyet && t!=="niyet") kullanici += ` Bir de niyet tuttum: "${niyet}". Falın sonunda bu niyete özel bir şey söyle.`;
   return { sistem, kullanici, resimler };
@@ -382,7 +384,7 @@ $("#bak").onclick = async () => {
   }[durum.tur];
   if(durum.tur==="yildizname"){ const ad=$("#yad").value.trim(), an=$("#anne").value.trim(), y=yildizname(ad,an);
     adimlar=[`${ad} adının harflerini ebcede vuruyor`,`${ad} = ${y.a}`,`${an} adının harflerini ebcede vuruyor`,`${an} = ${y.b}`,
-      `topluyor: ${y.a} + ${y.b} = ${y.top}`,`12'ye bölüyor, kalan ${y.kalan}`,`yıldızın: ${y.burc} ✨`,`${y.gezegen} yıldızını okuyor`]; }
+      `topluyor: ${y.a} + ${y.b} = ${y.top}`,`12'ye bölüyor, kalan ${y.kalan}`,`yıldızın: ${y.eski} (${y.burc}) ✨`,`mizacın ${y.mizac.split(" ")[0]}`,`${y.gezegen} yıldızını okuyor`]; }
   $("#sonuc").innerHTML = `<div class="yukleniyor"><span class="fincan">${TURLER[durum.tur].ik}</span><p id="adim"></p></div>`;
   let ai = 0; const yaz = () => { const e=$("#adim"); if(e){ const m=adimlar[Math.min(ai,adimlar.length-1)]; e.textContent = m.charAt(0).toLocaleUpperCase("tr-TR")+m.slice(1)+"..."; } ai++; };
   yaz(); const zam = setInterval(yaz, durum.tur==="yildizname"?1600:2600);
