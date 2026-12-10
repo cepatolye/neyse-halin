@@ -354,7 +354,20 @@ $("#bak").onclick = async () => {
   const e = eksikMi(); if(e){ $("#hata").innerHTML = `<div class="hata">${e}</div>`; return; }
   const f = FALCILAR[durum.falci];
   sekme("sonuc"); $("#dinle").disabled = $("#paylas").disabled = true;
-  $("#sonuc").innerHTML = `<div class="yukleniyor"><span class="fincan">${TURLER[durum.tur].ik}</span><p>${f.ad} ${["fincanına bakıyor","telveleri okuyor","kartları diziyor","yıldızları sayıyor"][Math.floor(Math.random()*4)]}...</p></div>`;
+  let adimlar = {
+    kahve:["fincanını ters çeviriyor","telvelerin kurumasını bekliyor","sap tarafına bakıyor","fincanın dibini okuyor","tabağa göz atıyor"],
+    el:["avucunu ışığa tutuyor","hayat çizgini izliyor","kalp çizgine bakıyor","kader çizgini arıyor"],
+    tarot:["kartları karıştırıyor","geçmiş kartını açıyor","şimdi kartına bakıyor","gelecek kartını çeviriyor"],
+    ruya:["rüyanı dinliyor","tabirnameyi açıyor","sembolleri tek tek çözüyor"],
+    niyet:["niyetini avucunda tartıyor","işaretleri sayıyor","cevabı tartıyor"],
+    yildizname:[]
+  }[durum.tur];
+  if(durum.tur==="yildizname"){ const ad=$("#yad").value.trim(), an=$("#anne").value.trim(), y=yildizname(ad,an);
+    adimlar=[`${ad} adının harflerini ebcede vuruyor`,`${ad} = ${y.a}`,`${an} adının harflerini ebcede vuruyor`,`${an} = ${y.b}`,
+      `topluyor: ${y.a} + ${y.b} = ${y.top}`,`12'ye bölüyor, kalan ${y.kalan}`,`yıldızın: ${y.burc} ✨`,`${y.gezegen} yıldızını okuyor`]; }
+  $("#sonuc").innerHTML = `<div class="yukleniyor"><span class="fincan">${TURLER[durum.tur].ik}</span><p id="adim"></p></div>`;
+  let ai = 0; const yaz = () => { const e=$("#adim"); if(e) e.textContent = `${f.ad} ${adimlar[Math.min(ai,adimlar.length-1)]}...`; ai++; };
+  yaz(); const zam = setInterval(yaz, durum.tur==="yildizname"?1600:2600);
   try{
     const metin = await sor(istem());
     const m = metin.match(/\n?\s*ÖZET:\s*(.+)\s*$/i);
@@ -362,8 +375,8 @@ $("#bak").onclick = async () => {
     const temiz = (m ? metin.slice(0, m.index) : metin).replace(/\*\*/g,"").trim();
     sonFal = { id:Date.now(), t:Date.now(), tur:durum.tur, falci:durum.falci, metin:temiz, ozet, tuttu:null };
     const g = gecmis(); g.unshift(sonFal); ls("gecmis", g.slice(0,60));
-    sonucCiz(sonFal);
-  }catch(err){
+    clearInterval(zam); sonucCiz(sonFal);
+  }catch(err){ clearInterval(zam);
     $("#sonuc").innerHTML = `<div class="hata" style="white-space:pre-wrap">${err.message.replace(/</g,"&lt;")}</div>`;
   }
 };
