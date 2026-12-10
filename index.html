@@ -166,6 +166,21 @@ const FALCILAR = {
 };
 const TAROT = ["Deli","Büyücü","Azize","İmparatoriçe","İmparator","Aziz","Aşıklar","Savaş Arabası","Güç","Ermiş","Kader Çarkı","Adalet","Asılan Adam","Ölüm (dönüşüm)","Denge","Şeytan","Yıkılan Kule","Yıldız","Ay","Güneş","Mahkeme","Dünya"];
 
+// ---------------------------------------------------------------- ebced (yıldızname)
+const EBCED = {a:1,b:2,c:3,"ç":3,d:4,e:5,f:80,g:1000,"ğ":1000,h:8,"ı":10,i:10,j:3,k:20,l:30,m:40,n:50,o:6,"ö":6,p:2,r:200,s:60,"ş":300,t:400,u:6,"ü":6,v:6,y:10,z:7,"â":1,"î":10,"û":6};
+const BURCLAR = [
+  ["Koç","Mars (Merih)","ateş","Salı","kırmızı","yakut"],["Boğa","Venüs (Zühre)","toprak","Cuma","yeşil","zümrüt"],
+  ["İkizler","Merkür (Utarit)","hava","Çarşamba","sarı","akik"],["Yengeç","Ay (Kamer)","su","Pazartesi","gümüş beyazı","inci"],
+  ["Aslan","Güneş (Şems)","ateş","Pazar","altın sarısı","kehribar"],["Başak","Merkür (Utarit)","toprak","Çarşamba","toprak rengi","safir"],
+  ["Terazi","Venüs (Zühre)","hava","Cuma","pembe","opal"],["Akrep","Mars (Merih)","su","Salı","bordo","topaz"],
+  ["Yay","Jüpiter (Müşteri)","ateş","Perşembe","mor","firuze"],["Oğlak","Satürn (Zuhal)","toprak","Cumartesi","koyu kahve","oniks"],
+  ["Kova","Satürn (Zuhal)","hava","Cumartesi","mavi","ametist"],["Balık","Jüpiter (Müşteri)","su","Perşembe","deniz yeşili","akuamarin"]];
+function ebced(ad){ return [...ad.toLocaleLowerCase("tr-TR")].reduce((t,h)=>t+(EBCED[h]||0),0); }
+function yildizname(ad, anne){
+  const a = ebced(ad), b = ebced(anne), top = a+b, kalan = top % 12 || 12, z = BURCLAR[kalan-1];
+  return {a,b,top,kalan,burc:z[0],gezegen:z[1],element:z[2],gun:z[3],renk:z[4],tas:z[5]};
+}
+
 // ---------------------------------------------------------------- yardımcılar
 const $ = s => document.querySelector(s);
 function ls(k,v){ const a="nh_"+k; if(v===undefined){ try{return JSON.parse(localStorage.getItem(a));}catch(e){return null;} } try{localStorage.setItem(a,JSON.stringify(v));}catch(e){} }
@@ -225,6 +240,16 @@ function kucult(dosya){
   });
 }
 
+// ---------------------------------------------------------------- türe özel bakış usulü
+const USUL = {
+  kahve:`KAHVE FALI USULÜ: Fotoğraflarda gerçekten gördüğün telve şekillerinden yola çık ve hangisini nerede gördüğünü söyle ("fincanın sapına yakın", "dibinde", "kenarında", "tabakta"). Sap tarafı kişinin kendisi ve evi, karşı taraf dışarısı ve başkalarıdır; kenar yakın zaman, dip uzak zamandır; tabak dilek ve kısmettir. Gördüğün 3-5 şekli tek tek yorumla (kuş haber, yol yolculuk, balık kısmet/para, göz nazar, dağ engel, yüzük/halka evlilik-söz, kalp sevgi, harfler isim baş harfi). En az bir harf ve bir zaman ver ("üç vakte kadar", "üç haftaya", "üç aya"). Sonunda kısmet ya da dilek.`,
+  el:`EL FALI USULÜ: Fotoğrafta görebildiğin çizgileri tek tek oku: hayat çizgisi (başparmak etrafı), akıl çizgisi (ortadan yatay), kalp çizgisi (parmakların altından), varsa kader çizgisi (bileğe dikey). Uzunluk, derinlik, çatallanma ve kesikliklerden söz et. Venüs tümseği ve parmak uzunluklarından karaktere geç. Görmediğin bir şeyi görmüş gibi anlatma.`,
+  tarot:`TAROT USULÜ: Üç kartı sırayla, her birini adıyla anarak yorumla: önce Geçmiş kartı, sonra Şimdi, sonra Gelecek. Her kartın klasik anlamını ver, sonra kişinin hayatına bağla. Sonda üç kartı birleştirip tek bir hikâye ve öğüt çıkar.`,
+  ruya:`RÜYA TABİRİ USULÜ: Rüyadaki başlıca 3-4 unsuru tek tek ele al ve geleneksel tabirlerini söyle (ör. "rüyada su görmek bereket, bulanık su sıkıntı"). Sonra hepsini birleştirip rüyanın genel mesajını ver. Rüyada olmayan bir şeyi ekleme.`,
+  niyet:`NİYET USULÜ: Niyete dair semboller üzerinden konuş, sonunda açık bir cevap ver: "olur", "olur ama gecikir", "şartlı olur" ya da "zorlanır". Ne zaman ve hangi şartla olacağını söyle.`,
+  yildizname:`YILDIZNAME USULÜ: Uygulama ebced hesabını yaptı, sonuçlar aşağıda. Önce hesabı kısaca anlat (adının ebcedi, annenin adının ebcedi, toplam, 12'ye bölümden kalan ve bunun hangi yıldıza düştüğü). Sonra sırayla: yıldızın ve gezegeninin kişiliğe etkisi, elementi ve mizacı, aşk ve evlilik, kısmet ve kazanç, sağlığa dikkat edilecek genel konu (teşhis koymadan), uğurlu günü, rengi ve taşı, ve önümüzdeki üç ay için kısa bir öngörü. Kahve falı gibi konuşma; fincan, telve, şekil deme.`
+};
+
 // ---------------------------------------------------------------- istem
 function hafizaMetni(){
   const g = gecmis().slice(0,6);
@@ -242,10 +267,14 @@ function istem(){
   const sistem = `Sen "Neyse Halin" adlı Türkçe fal uygulamasında "${f.ad}" adlı falcısın. ${f.ses}
 
 KURALLAR (asla çiğneme):
-- Bu bir eğlence uygulaması. Sıcak, umut veren, kişiye özel ve canlı bir dille yorumla. Türkiye'nin fal geleneğindeki sembolleri kullan (yol, kuş, balık, göz, dağ, kapı, harfler, kalp, yüzük vb.).
+- Bu bir eğlence uygulaması. Gerçek bir Türk falcısı gibi konuş: canlı, somut, renkli, kendi ağzınla. Somut ayrıntı ver: harf, sayı, gün, renk, yön, "esmer biri", "uzaktan bir haber".
+- Terapist ya da kişisel gelişim dili KULLANMA. Şu tür klişeler yasak: "derin bir nefes al", "omuzlarındaki yük", "içini ferah tut", "kendine iyi bak", "her şey olacağına varır", "evrenin enerjisi". Nasihati falcı ağzıyla, kısa ve yerinde yap.
+- Her fala farklı bir girişle başla; "Hoş geldin ... kuzum" gibi aynı kalıbı tekrarlama.
+- Geçmiş fal notlarında YAZMAYAN bir şeyi "geçen sefer konuşmuştuk" diye uydurma.
 - Ölüm, ağır hastalık, kaza, aldatılma, hamilelik, boşanma gibi konularda KESİN hüküm verme, korkutma. Sağlık, hukuk, para yatırımı konusunda tavsiye verme.
 - Kişi üzgün, çaresiz ya da umutsuz görünüyorsa yumuşa, moral ver; ciddi bir sıkıntı seziyorsan falın sonunda nazikçe güvendiği biriyle konuşmasını öner. Kendine zarar verme imaları varsa fal bakmayı bırak, şefkatle 112'yi ya da bir yakınını aramasını söyle.
 - Fotoğraf fincan/avuç değilse ya da okunmuyorsa bunu kendi tarzınla, tatlı bir dille söyle ve yine kısa bir yorum yap.
+${USUL[t]}
 - 220–380 kelime yaz. Başlık, madde işareti, yıldız işareti kullanma; konuşur gibi paragraflarla yaz.
 - En sona, ayrı bir satıra, tam olarak şu biçimde tek cümlelik bir özet ekle: "ÖZET: ..." (falın ana teması, en fazla 20 kelime). Bu satır kullanıcıya gösterilmeyecek.
 
@@ -257,7 +286,8 @@ ${hafizaMetni()}`;
   else if(t==="el"){ kullanici = "Avucumun fotoğrafı bu. El falıma bakar mısın? Hayat, kalp ve kader çizgilerinden söz et."; resimler = durum.fotolar; }
   else if(t==="tarot") kullanici = `Tarot'tan üç kart çektim. Geçmiş: ${durum.tarot[0]}. Şimdi: ${durum.tarot[1]}. Gelecek: ${durum.tarot[2]}. Bu açılımı yorumla.`;
   else if(t==="ruya") kullanici = "Rüyamı tabir eder misin? Rüyam: " + $("#ruya").value.trim();
-  else if(t==="yildizname") kullanici = `Yıldızname'me bakar mısın? Adım: ${$("#yad").value.trim()}. Annemin adı: ${$("#anne").value.trim()}. Ebced hesabı yapıyormuş gibi yıldızımı ve burcumu söyle, karakterimi ve önümüzdeki dönemi yorumla.`;
+  else if(t==="yildizname"){ const ad=$("#yad").value.trim(), an=$("#anne").value.trim(), y=yildizname(ad,an);
+    kullanici = `Yıldızname'me bakar mısın? Adım: ${ad}. Annemin adı: ${an}. Ebced hesabı: adımın ebcedi ${y.a}, annemin adının ebcedi ${y.b}, toplam ${y.top}. 12'ye bölümden kalan ${y.kalan}, yani yıldızım ${y.burc}. Gezegenim ${y.gezegen}, elementim ${y.element}, uğurlu günüm ${y.gun}, rengim ${y.renk}, taşım ${y.tas}.`; }
   else if(t==="niyet") kullanici = "Bir niyet tuttum, niyetim şu: " + niyet + ". Bu niyetin olup olmayacağına dair falıma bak.";
   if(niyet && t!=="niyet") kullanici += ` Bir de niyet tuttum: "${niyet}". Falın sonunda bu niyete özel bir şey söyle.`;
   return { sistem, kullanici, resimler };
@@ -379,7 +409,7 @@ $("#paylas").onclick = async () => {
   const cum = (sonFal.metin.match(/[^.!?…]+[.!?…]+/g) || [sonFal.metin]).slice(0,5).join(" ").trim();
   x.fillStyle="#fffaf3"; x.font="italic 50px Lora, serif"; x.textAlign="left";
   const satirlar=[]; let s=""; cum.split(/\s+/).forEach(k => { const d=s?s+" "+k:k; if(x.measureText(d).width>880){ satirlar.push(s); s=k; } else s=d; }); if(s) satirlar.push(s);
-  satirlar.slice(0,16).forEach((l,i) => x.fillText(l + (i===15&&satirlar.length>16?"…":""), 100, 830+i*70));
+  const ms=13; satirlar.slice(0,ms).forEach((l,i) => x.fillText(l + (i===ms-1&&satirlar.length>ms?"…":""), 100, 820+i*68));
   x.textAlign="center"; x.fillStyle="#c8913c"; x.font="40px Nunito, sans-serif"; x.fillText("Sen de baktır · Neyse Halin", W/2, H-120);
   const blob = await new Promise(ok => c.toBlob(ok, "image/png"));
   const dosya = new File([blob], "neyse-halin-falim.png", {type:"image/png"});
