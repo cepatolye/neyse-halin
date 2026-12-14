@@ -34,13 +34,15 @@ async function modelListesi(env, suzgec) {
 }
 
 // Sırayla modelleri dener; hepsi düşerse Google'ın güncel listesinden uygunları ekler. Toplam süre sınırlı.
-async function dene(env, ilk, suzgec, govde, butce = 75000) {
+async function dene(env, ilk, suzgec, govde, butce = 150000) {
   const son = [], adaylar = [...ilk], bitis = Date.now() + butce; let liste = false;
   for (let i = 0; i < adaylar.length && i < 7 && Date.now() < bitis; i++) {
     const m = adaylar[i];
     let r, j;
     try {
-      r = await fetch(`${API}/models/${m}:generateContent`, { method: "POST", signal: AbortSignal.timeout(Math.max(5000, bitis - Date.now())),
+      // ilk model en fazla 100 sn düşünebilir; geri kalan süre yedek (daha hızlı) modellere kalır
+      const sure = Math.max(8000, Math.min(i === 0 ? 100000 : 60000, bitis - Date.now()));
+      r = await fetch(`${API}/models/${m}:generateContent`, { method: "POST", signal: AbortSignal.timeout(sure),
         headers: { "Content-Type": "application/json", "x-goog-api-key": env.GEMINI_KEY }, body: JSON.stringify(govde) });
       j = await r.json().catch(() => ({}));
     } catch (e) { son.push(`zaman · ${m}`); continue; }
@@ -128,7 +130,7 @@ async function isle(req, env, ctx) {
   if (top.n + top.sohbet >= TOPLAM_GUNLUK) return yanit({ hata: "tavan" }, 429);
 
   const s = await dene(env, MODELLER, n => /flash/.test(n) && !/(image|tts|live|audio|preview|exp)/.test(n), govde);
-  if (!s.ok) { console.log("fal", s.son.join(" | ")); return yanit({ hata: "gemini" }, s.son.every(x => x.startsWith("429")) ? 429 : 502); }
+  if (!s.ok) { console.log("fal", s.son.join(" | ")); return yanit({ hata: "gemini", ayrinti: s.son.join(" | ").slice(0, 600) }, s.son.every(x => x.startsWith("429")) ? 429 : 502); }
 
   const aday = s.j.candidates?.[0];
   const metin = (aday?.content?.parts || []).filter(p => !p.thought).map(p => p.text || "").join("").trim();

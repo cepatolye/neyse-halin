@@ -268,7 +268,7 @@ nav button.aktif{color:var(--kahve);background:#f3e2cc}
       <label for="model">Model</label><input id="model" placeholder="gemini-2.5-flash">
     </details>
   </div>
-  <p class="uyari">Sürüm 22 · Neyse Halin eğlence amaçlıdır. Fallar yapay zekayla yorumlanır; sağlık, hukuk ya da para kararlarını fala göre vermeyin.<br>Rüya tabiri ve yıldızname gelenekten derlenmiş yorumlardır, dinî hüküm değildir.</p>
+  <p class="uyari">Sürüm 23 · Neyse Halin eğlence amaçlıdır. Fallar yapay zekayla yorumlanır; sağlık, hukuk ya da para kararlarını fala göre vermeyin.<br>Rüya tabiri ve yıldızname gelenekten derlenmiş yorumlardır, dinî hüküm değildir.</p>
 </section>
 </main>
 
@@ -674,7 +674,7 @@ async function sor(p){
     generationConfig:{temperature:1.0,maxOutputTokens:30000} };
   let r, o;
   try{ r = await zamanli(WORKER + "/fal", {method:"POST", headers:{"Content-Type":"application/json"},
-         body:JSON.stringify({govde, cihaz:cihazNo(), tur:durum.tur, falci:durum.falci})}, 100000);
+         body:JSON.stringify({govde, cihaz:cihazNo(), tur:durum.tur, falci:durum.falci})}, 175000);
        o = await r.json().catch(()=>({})); }
   catch(e){ throw new Error(e.name==="AbortError" ? "Falcı çok uzun düşündü, bir daha dene ☕" : "İnternet bağlantını kontrol et, sonra tekrar dene ☕"); }
   if(r.ok && o.metin) return o.metin + (o.bitti==="MAX_TOKENS" ? "…" : "");
@@ -682,7 +682,7 @@ async function sor(p){
   if(o.hata==="limit") throw new Error(`Bugünlük fal hakkın doldu (günde ${o.hak} fal). Yarın yine gel, falcılar seni bekler ☕`);
   if(o.hata==="tavan") throw new Error("Bugün falcıların önünde çok sıra var, günün kotası doldu. Yarın yine gel ☕");
   if(r.status===429) throw new Error("Falcılar şu an çok yoğun, biraz sonra tekrar dene ☕");
-  throw new Error("Falcılar şu an cevap veremiyor. Biraz sonra tekrar dene ☕");
+  const e = new Error("Falcılar şu an cevap veremiyor. Biraz sonra tekrar dene ☕"); e.ayrinti = o.ayrinti || ("HTTP " + r.status); throw e;
 }
 
 // ---------------------------------------------------------------- fala bak
@@ -720,7 +720,7 @@ $("#bak").onclick = async () => {
     sonFal = yeniFal; sonucCiz(sonFal, true);
   }catch(err){ clearInterval(zam);
     if(benim !== istekNo) return;
-    $("#sonuc").innerHTML = `<div class="hata" style="white-space:pre-wrap">${esc(/[a-z]\w+ is not|undefined|Cannot/.test(err.message) ? "Bir şeyler ters gitti, bir daha dene ☕" : err.message)}</div>${krizFal ? yardimKarti() : ""}<button class="btn" id="tekrar">Geri dön, tekrar dene</button>`;
+    $("#sonuc").innerHTML = `<div class="hata" style="white-space:pre-wrap">${esc(/[a-z]\w+ is not|undefined|Cannot/.test(err.message) ? "Bir şeyler ters gitti, bir daha dene ☕" : err.message)}</div>${err.ayrinti ? `<details style="margin-top:8px"><summary class="ipucu">Teknik ayrıntı</summary><p class="ipucu" style="word-break:break-all">${esc(err.ayrinti)}</p></details>` : ""}${krizFal ? yardimKarti() : ""}<button class="btn" id="tekrar">Geri dön, tekrar dene</button>`;
     krizFal = false;
     $("#tekrar").onclick = () => { sekme("fal"); adimGit(3); };
   }
@@ -879,7 +879,7 @@ async function sohbetSor(soru){
   } else {
     let r, o;
     try{ r = await zamanli(WORKER + "/fal", {method:"POST", headers:{"Content-Type":"application/json"},
-      body:JSON.stringify({govde, mod:"sohbet", cihaz:cihazNo(), tur:x.tur, falci:x.falci})}, 90000); o = await r.json().catch(()=>({})); }
+      body:JSON.stringify({govde, mod:"sohbet", cihaz:cihazNo(), tur:x.tur, falci:x.falci})}, 150000); o = await r.json().catch(()=>({})); }
     catch(e){ throw new Error(e.name==="AbortError" ? "Falcı çok uzun düşündü, bir daha sor ☕" : "İnternet bağlantını kontrol et ☕"); }
     if(o.hata==="limit") throw new Error(`Bugünlük toplam soru hakkın doldu (günde ${o.hak} soru). Yarın yine konuşuruz.`);
     if(!r.ok) throw new Error(r.status===429 ? "Falcılar şu an çok yoğun, biraz sonra tekrar sor ☕" : "Bağlantı sorunu, bir daha dene ☕");
