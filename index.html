@@ -216,7 +216,7 @@ nav button.aktif{color:var(--kahve);background:#f3e2cc}
       <label for="model">Model</label><input id="model" placeholder="gemini-2.5-flash">
     </details>
   </div>
-  <p class="uyari">Sürüm 14 · Neyse Halin eğlence amaçlıdır. Fallar yapay zekayla yorumlanır; sağlık, hukuk ya da para kararlarını fala göre vermeyin.<br>Fallarınız yalnızca bu telefonda saklanır.</p>
+  <p class="uyari">Sürüm 15 · Neyse Halin eğlence amaçlıdır. Fallar yapay zekayla yorumlanır; sağlık, hukuk ya da para kararlarını fala göre vermeyin.<br>Fallarınız yalnızca bu telefonda saklanır.</p>
 </section>
 </main>
 
@@ -228,14 +228,8 @@ nav button.aktif{color:var(--kahve);background:#f3e2cc}
 
 <script>
 // ---------------------------------------------------------------- anahtar
-// Anahtar parçalı ve ters saklanır (tarayıcı botları düz metin arar). Asıl koruma: Google'da site kilidi.
-const _P = ["uJWTxIUY1kHT24kU4IWQuEVQ", "CNTeTBTNqFXcupHR2dzSC1ET", "=EVdlFDOTJ0NBljVyhWUOp1b"];
-function anahtar(){
-  const o = (ls("ayar")||{}).ozelAnahtar;
-  if (o) return o.trim();
-  const s = _P.map(x => x.split("").reverse().join("")).join("");
-  try { return atob(s); } catch(e){ return ""; }
-}
+// Gemini anahtarı artık Cloudflare Worker'da gizli duruyor. Burada sadece Ayarlar > Gelişmiş'e girilen özel anahtar kullanılır.
+function anahtar(){ return ((ls("ayar")||{}).ozelAnahtar || "").trim(); }
 
 // ---------------------------------------------------------------- veri
 const TURLER = {
