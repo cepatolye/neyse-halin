@@ -1,4 +1,5 @@
-// Neyse Halin aracı sunucusu: Gemini anahtarı burada gizli durur.
+// Neyse Halin aracı sunucusu: Gemini anahtarı ve falcı talimatları burada gizli durur.
+import { falSistemi, sohbetSistemi, TUR_AD } from "./istemler.js";
 const IZINLI = ["https://cepatolye.github.io"];
 const MODELLER = ["gemini-3.5-flash", "gemini-2.5-flash", "gemini-3.5-flash-lite", "gemini-2.5-flash-lite"];
 const SES_MODELLER = ["gemini-3.5-flash-tts", "gemini-2.5-flash-tts", "gemini-2.5-flash-preview-tts", "gemini-2.5-flash-lite-preview-tts"];
@@ -57,21 +58,35 @@ async function dene(env, ilk, suzgec, govde, butce = 150000) {
   return { ok: false, son };
 }
 
-// İstemciden gelen gövdeyi süz: sadece metin ve küçük resim, sabit ayarlar, araç yok.
-function govdeSuz(g, resimSerbest) {
-  const contents = (Array.isArray(g.contents) ? g.contents : []).slice(-14).map(m => ({
-    role: m && m.role === "model" ? "model" : "user",
-    parts: (Array.isArray(m && m.parts) ? m.parts : []).slice(0, 5).map(p => {
-      if (p && typeof p.text === "string") return { text: p.text.slice(0, 12000) };
-      const d = p && (p.inline_data || p.inlineData);
-      if (resimSerbest && d && /^image\/(jpeg|png|webp|heic|heif)$/.test(d.mime_type || d.mimeType || "") && typeof d.data === "string" && d.data.length < 6e6)
-        return { inline_data: { mime_type: d.mime_type || d.mimeType, data: d.data } };
-      return null;
-    }).filter(Boolean)
-  })).filter(m => m.parts.length);
-  const sys = String(g.systemInstruction?.parts?.[0]?.text || "").slice(0, 9000);
-  return { contents, ...(sys ? { systemInstruction: { parts: [{ text: sys }] } } : {}),
-    generationConfig: { temperature: resimSerbest ? 1.0 : 0.95, maxOutputTokens: 12000 } };
+const IHTISAS = { kahve: ["fatos", "telve", "mualla", "sevda"], el: ["elaldi"], yildizname: ["elaldi"], ruya: ["elaldi", "telve"],
+  tarot: ["kadir", "haticegul", "sevda"], niyet: ["haticegul", "mualla", "fatos"] };
+const metin = (v, n) => String(v ?? "").slice(0, n);
+
+// Fal ve sohbet gövdesini sunucu kurar: istemci sadece veriyi yollar, talimatı göremez ve değiştiremez.
+function falGovdesi(b) {
+  const tur = TUR_AD[b.tur] ? b.tur : null; if (!tur) return null;
+  const falci = IHTISAS[tur].includes(b.falci) ? b.falci : IHTISAS[tur][0];
+  const resimler = (Array.isArray(b.resimler) ? b.resimler : []).slice(0, 4)
+    .filter(r => r && /^image\/(jpeg|png|webp|heic|heif)$/.test(r.mime || "") && typeof r.data === "string" && r.data.length < 6e6);
+  if ((tur === "kahve" || tur === "el") && !resimler.length) return null;
+  const kullanici = metin(b.kullanici, 4000); if (!kullanici.trim()) return null;
+  return { tur, falci, govde: {
+    systemInstruction: { parts: [{ text: falSistemi({ tur, falci, ad: b.ad, dogum: b.dogum, hafizaListe: Array.isArray(b.hafiza) ? b.hafiza.slice(0, 6) : [] }) }] },
+    contents: [{ role: "user", parts: [...resimler.map(r => ({ inline_data: { mime_type: r.mime, data: r.data } })), { text: kullanici }] }],
+    generationConfig: { temperature: 1.0, maxOutputTokens: 12000 } } };
+}
+function sohbetGovdesi(b) {
+  const tur = TUR_AD[b.tur] ? b.tur : null; if (!tur) return null;
+  const falci = IHTISAS[tur].includes(b.falci) ? b.falci : IHTISAS[tur][0];
+  const fal = metin(b.fal, 12000), soru = metin(b.soru, 400);
+  if (!fal.trim() || !soru.trim()) return null;
+  const gecmis = (Array.isArray(b.gecmis) ? b.gecmis : []).slice(0, 4);
+  return { tur, falci, govde: {
+    systemInstruction: { parts: [{ text: sohbetSistemi({ tur, falci, ad: b.ad }) }] },
+    contents: [ { role: "user", parts: [{ text: `${TUR_AD[tur]} için falıma bakar mısın?` }] }, { role: "model", parts: [{ text: fal }] },
+      ...gecmis.flatMap(m => [{ role: "user", parts: [{ text: metin(m && m.s, 400) || "..." }] }, { role: "model", parts: [{ text: metin(m && m.c, 4000) || "..." }] }]),
+      { role: "user", parts: [{ text: soru + (b.son ? "\n\n(Uygulama notu: bu, bu fal için son sorusu. Cevabını sıcak bir şekilde kapat; 'yeni fal' önerme.)" : "") }] } ],
+    generationConfig: { temperature: 0.95, maxOutputTokens: 8000 } } };
 }
 
 async function isle(req, env, ctx) {
@@ -118,9 +133,9 @@ async function isle(req, env, ctx) {
 
   // ---------------------------------------------------------------- fal ve sohbet
   const sohbet = b.mod === "sohbet";
-  if (!b.govde || !Array.isArray(b.govde.contents)) return yanit({ hata: "bozuk" }, 400);
-  const govde = govdeSuz(b.govde, !sohbet);
-  if (!govde.contents.length) return yanit({ hata: "bozuk" }, 400);
+  const kur = sohbet ? sohbetGovdesi(b) : falGovdesi(b);
+  if (!kur) return yanit({ hata: "bozuk" }, 400);
+  const govde = kur.govde;
 
   const ck = `${sohbet ? "s" : "c"}:${g}:${cihaz}`, tk = `t:${g}`, hak = sohbet ? SOHBET_GUNLUK : CIHAZ_GUNLUK;
   const [cs, ts] = await Promise.all([env.SAYAC.get(ck), env.SAYAC.get(tk)]);
@@ -137,7 +152,7 @@ async function isle(req, env, ctx) {
   if (!metin) return yanit({ hata: "bos", neden: aday?.finishReason || s.j.promptFeedback?.blockReason || "?" }, 502);
 
   // Hak sadece gerçek bir cevap geldiyse düşer
-  const tur = TURLER.includes(b.tur) ? b.tur : "?", falci = FALCILAR.includes(b.falci) ? b.falci : "?";
+  const tur = kur.tur, falci = kur.falci;
   if (sohbet) top.sohbet++;
   else { top.n++; top.tur[tur] = (top.tur[tur] || 0) + 1; top.falci[falci] = (top.falci[falci] || 0) + 1; }
   ctx.waitUntil(Promise.all([
