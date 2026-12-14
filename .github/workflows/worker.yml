@@ -37,4 +37,4 @@ jobs:
           curl -s https://neyse-halin.cepatolyeapp.workers.dev/durum; echo
           curl -s -X POST -H "Origin: https://cepatolye.github.io" -H "Content-Type: application/json" \
             -d '{"cihaz":"deneme-github-actions","tur":"deneme","falci":"deneme","govde":{"contents":[{"role":"user","parts":[{"text":"Tek kelimeyle merhaba de."}]}]}}' \
-            https://neyse-halin.cepatolyeapp.workers.dev/fal | head -c 600; echo
+            https://neyse-halin.cepatolyeapp.workers.dev/fal | head -c 1500; echo

@@ -1,6 +1,6 @@
 // Neyse Halin aracı sunucusu: Gemini anahtarı burada gizli durur.
 const IZINLI = ["https://cepatolye.github.io"];
-const MODELLER = ["gemini-2.5-flash", "gemini-2.5-flash-lite", "gemini-2.0-flash", "gemini-2.0-flash-lite"];
+const MODELLER = ["gemini-3.5-flash", "gemini-2.5-flash", "gemini-3.5-flash-lite", "gemini-2.5-flash-lite"];
 const CIHAZ_GUNLUK = 5;      // bir telefona günde fal hakkı
 const TOPLAM_GUNLUK = 450;   // herkes için günlük tavan (KV ücretsiz yazma sınırına göre)
 
@@ -34,8 +34,9 @@ export default {
     if (cn >= CIHAZ_GUNLUK) return yanit({ hata: "limit", hak: CIHAZ_GUNLUK }, 429);
     if (top.n >= TOPLAM_GUNLUK) return yanit({ hata: "tavan" }, 429);
 
-    let son = "";
-    for (const m of MODELLER) {
+    let son = [], adaylar = [...MODELLER], liste = false;
+    for (let i = 0; i < adaylar.length && i < 8; i++) {
+      const m = adaylar[i];
       const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${m}:generateContent`,
         { method: "POST", headers: { "Content-Type": "application/json", "x-goog-api-key": env.GEMINI_KEY }, body: JSON.stringify(b.govde) });
       const j = await r.json().catch(() => ({}));
@@ -46,9 +47,18 @@ export default {
         await Promise.all([env.SAYAC.put(ck, String(cn + 1), { expirationTtl: 172800 }), env.SAYAC.put(tk, JSON.stringify(top))]);
         return yanit({ j, model: m, kalan: CIHAZ_GUNLUK - cn - 1 });
       }
-      son = `${r.status} · ${m} · ${(j.error && j.error.message || "").slice(0, 160)}`;
+      son.push(`${r.status} · ${m} · ${(j.error && j.error.message || "").slice(0, 120)}`);
       if (![429, 404, 500, 503].includes(r.status)) break;
+      if (!liste && i === adaylar.length - 1) {   // hepsi düştü: Google'ın güncel model listesinden flash'ları dene
+        liste = true;
+        const lr = await fetch("https://generativelanguage.googleapis.com/v1beta/models?pageSize=200", { headers: { "x-goog-api-key": env.GEMINI_KEY } });
+        const lj = await lr.json().catch(() => ({}));
+        (lj.models || []).filter(x => (x.supportedGenerationMethods || []).includes("generateContent")).map(x => x.name.replace("models/", ""))
+          .filter(n => /flash/.test(n) && !/(image|tts|live|audio|preview|exp)/.test(n)).sort((x, y) => y.localeCompare(x))
+          .forEach(n => { if (!adaylar.includes(n)) adaylar.push(n); });
+      }
     }
-    return yanit({ hata: "gemini", ayrinti: son }, /429/.test(son) ? 429 : 502);
+    const ay = son.join(" | ");
+    return yanit({ hata: "gemini", ayrinti: ay }, son.every(x => x.startsWith("429")) ? 429 : 502);
   }
 };
