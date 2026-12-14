@@ -540,7 +540,6 @@ function eksikMi(){
   if(t==="ruya" && !$("#ruya").value.trim()) return "Rüyanı yazmadın 🌙";
   if(t==="yildizname" && (!$("#yad").value.trim() || !$("#anne").value.trim())) return "Adını ve annenin adını yaz ✨";
   if(t==="niyet" && !$("#niyet").value.trim()) return "Niyetini yazmadın 🕊️";
-  if(!anahtar()) return "Uygulamanın anahtarı henüz takılmamış. Kurana haber ver 🙂";
   return "";
 }
 
@@ -559,7 +558,7 @@ async function dene(model, k, govde){
   const j = await r.json().catch(()=>({}));
   return { ok:r.ok, durum:r.status, j };
 }
-async function sor(p){
+async function sorDogrudan(p){
   const k = anahtar(), a = ls("ayar")||{};
   const govde = { systemInstruction:{parts:[{text:p.sistem}]},
     contents:[{role:"user",parts:[...p.resimler.map(b=>({inline_data:{mime_type:b.mime,data:b.data}})),{text:p.kullanici}]}],
@@ -585,6 +584,28 @@ async function sor(p){
   }
   if(/429|quota|RESOURCE_EXHAUSTED/i.test(sonHata)) throw new Error("Falcılar şu an çok yoğun, birkaç dakika sonra tekrar dene ☕\n\n" + sonHata);
   throw new Error("Bağlantı sorunu: " + sonHata);
+}
+
+const WORKER = "https://neyse-halin.cepatolyeapp.workers.dev";
+function cihazNo(){ let c = ls("cihaz"); if(!c){ c = crypto.randomUUID ? crypto.randomUUID() : (Date.now().toString(36) + "-" + Math.random().toString(36).slice(2)); ls("cihaz", c); } return c; }
+async function sor(p){
+  const a = ls("ayar")||{};
+  if(a.ozelAnahtar) return sorDogrudan(p);
+  const govde = { systemInstruction:{parts:[{text:p.sistem}]},
+    contents:[{role:"user",parts:[...p.resimler.map(b=>({inline_data:{mime_type:b.mime,data:b.data}})),{text:p.kullanici}]}],
+    generationConfig:{temperature:1.0,maxOutputTokens:30000} };
+  let r, o;
+  try{ r = await fetch(WORKER + "/fal", {method:"POST", headers:{"Content-Type":"application/json"},
+         body:JSON.stringify({govde, cihaz:cihazNo(), tur:durum.tur, falci:durum.falci})});
+       o = await r.json().catch(()=>({})); }
+  catch(e){ if(anahtar()) return sorDogrudan(p); throw new Error("İnternet bağlantını kontrol et, sonra tekrar dene ☕"); }
+  if(r.ok){ const c = o.j?.candidates?.[0]; const metin = (c?.content?.parts||[]).map(x=>x.text||"").join("").trim();
+    if(metin) return metin + (c.finishReason==="MAX_TOKENS" ? "…" : "");
+    throw new Error("Falcı bu sefer bir şey diyemedi, bir daha dene ☕"); }
+  if(o.hata==="limit") throw new Error(`Bugünlük fal hakkın doldu (günde ${o.hak} fal). Yarın yine gel, falcılar seni bekler ☕`);
+  if(o.hata==="tavan" || r.status===429) throw new Error("Falcılar şu an çok yoğun, biraz sonra tekrar dene ☕");
+  if(r.status===404 && anahtar()) return sorDogrudan(p);
+  throw new Error("Bağlantı sorunu: " + (o.ayrinti || r.status));
 }
 
 // ---------------------------------------------------------------- fala bak

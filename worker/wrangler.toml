@@ -1,0 +1,9 @@
+name = "neyse-halin"
+main = "index.js"
+compatibility_date = "2026-12-01"
+account_id = "ef2b56e0551b1c16f746553196bf1b5a"
+workers_dev = true
+
+[[kv_namespaces]]
+binding = "SAYAC"
+id = "KV_ID"
