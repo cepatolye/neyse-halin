@@ -3,7 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#f6ebdc">
+<meta name="theme-color" content="#f6ebdc" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#17110d" media="(prefers-color-scheme: dark)">
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="ikon-192.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -13,7 +14,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,500;0,700;1,500&family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
-:root{--koyu:#3b2214;--kahve:#4a2a14;--bakir:#b87333;--bakir2:#d9a066;--krem:#f6ebdc;--kag:#fffaf3;--cini:#2b5d7a;--yaz:#3b2a20;--soluk:#8a6f5c;--cizgi:#ead9c3;--yesil:#4d7a52;--kirmizi:#a5463a}
+:root{--koyu:#3b2214;--kahve:#4a2a14;--bakir:#b87333;--bakir2:#d9a066;--krem:#f6ebdc;--kag:#fffaf3;--cini:#2b5d7a;--yaz:#3b2a20;--soluk:#6e5646;--cizgi:#ead9c3;--yesil:#4d7a52;--kirmizi:#a5463a}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html{background:var(--krem)}
 body{margin:0;font-family:Nunito,system-ui,sans-serif;color:var(--yaz);min-height:100vh;
@@ -25,7 +26,7 @@ header p{margin:0;font-style:italic;font-family:Lora,serif;color:var(--bakir);fo
 main{max-width:520px;margin:0 auto;padding:6px 16px 100px}
 .kart{background:var(--kag);border:1px solid var(--cizgi);border-radius:18px;padding:16px;margin:12px 0}
 h2{font-family:Lora,serif;font-size:20px;margin:2px 0 10px;color:var(--kahve);font-weight:500}
-.ipucu{font-size:13px;color:var(--soluk);margin:4px 0;line-height:1.45}
+.ipucu{font-size:14.5px;color:var(--soluk);margin:4px 0;line-height:1.45}
 .gizli{display:none!important}
 label{font-weight:600;font-size:14px;display:block;margin:12px 0 5px}
 input,textarea,select{width:100%;padding:12px 13px;border:1.5px solid var(--cizgi);border-radius:12px;font:inherit;font-size:16px;background:#fff;color:var(--yaz);outline:none}
@@ -52,6 +53,7 @@ textarea{min-height:110px;resize:vertical}
 .geri svg{width:20px;height:20px}
 .adim-bas h2{margin:0;flex:1}
 .noktalar{display:flex;gap:5px}
+.adimno{font-weight:800;color:var(--soluk);font-size:15px}
 .noktalar i{width:8px;height:8px;border-radius:50%;background:var(--cizgi)}
 .noktalar i.on{background:var(--bakir);width:20px;border-radius:4px}
 .izgara{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:12px}
@@ -71,7 +73,7 @@ textarea{min-height:110px;resize:vertical}
 .secilen svg.p{width:46px;height:46px;flex:none}
 .secilen div{flex:1;font-size:14px}
 .secilen b{font-family:Lora,serif;color:var(--kahve);font-size:15.5px}
-.secilen button{background:none;border:0;color:var(--bakir);font:700 13px Nunito,sans-serif;cursor:pointer}
+.secilen button{background:none;border:0;color:var(--kahve);text-decoration:underline;font:700 13px Nunito,sans-serif;cursor:pointer}
 .foto-btn{flex:1;display:flex;flex-direction:column;align-items:center;gap:6px;padding:16px 8px;border:1.5px dashed var(--bakir);border-radius:16px;background:#fff8ee;color:var(--kahve);font-weight:700;font-size:14px;cursor:pointer}
 .foto-btn svg{width:28px;height:28px;color:var(--bakir)}
 .foto{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;align-items:center}
@@ -80,6 +82,9 @@ textarea{min-height:110px;resize:vertical}
 .tarot{display:flex;gap:10px;justify-content:center;margin-top:10px;perspective:600px}
 .tarot div{width:30%;aspect-ratio:2/3;border-radius:12px;background:var(--kahve);color:#f3d9a8;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;font:500 13px Lora,serif;padding:6px;border:2px solid var(--bakir2);position:relative;animation:cevir .6s ease both}
 .tarot div small{font:700 10px Nunito,sans-serif;color:var(--bakir2);position:absolute;top:6px;letter-spacing:.5px}
+.tarot div svg{width:34px;height:34px;margin:4px 0 2px}
+.tarot div em{font:700 11px Nunito,sans-serif;color:var(--bakir2);font-style:normal;letter-spacing:1px}
+.tarot.kucuk{margin:0 0 14px}.tarot.kucuk div{font-size:11.5px;width:28%;animation:none}.tarot.kucuk div svg{width:24px;height:24px}
 .tarot div.kapali{background:var(--kahve) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16'%3E%3Cpath d='M8 2 L14 8 L8 14 L2 8Z' fill='none' stroke='%23d9a066' stroke-width='.8' opacity='.6'/%3E%3C/svg%3E");animation:none}
 @keyframes cevir{from{transform:rotateY(90deg)}to{transform:rotateY(0)}}
 /* bekleme */
@@ -98,6 +103,8 @@ textarea{min-height:110px;resize:vertical}
 .kagit .ic{padding:16px 18px 20px}
 .ust{display:flex;align-items:center;gap:12px;margin-bottom:12px}
 .ust svg{width:62px;height:62px;flex:none}
+.ust-dinle{width:52px;height:52px;border-radius:50%;border:1.5px solid var(--bakir);background:var(--kag);color:var(--kahve);display:flex;align-items:center;justify-content:center;cursor:pointer;flex:none}
+.ust-dinle svg{width:26px!important;height:26px!important}
 .ust b{font-family:Lora,serif;font-size:19px;color:var(--kahve)}
 .metin{font-family:Lora,serif;font-size:17px;line-height:1.75}
 .metin p{margin:0 0 14px}
@@ -118,7 +125,7 @@ textarea{min-height:110px;resize:vertical}
 .etiket.belki{background:#f3ecd9;color:#8a6a1c}
 .tuttu-kart{background:#fff3e2;border:1.5px dashed var(--bakir)}
 .tuttu-kart .ust svg{width:50px;height:50px}
-.uyari{font-size:11.5px;color:var(--soluk);text-align:center;margin-top:18px;line-height:1.45}
+.uyari{font-size:13px;color:var(--soluk);text-align:center;margin-top:18px;line-height:1.45}
 .hata{background:#fbe6e2;color:var(--kirmizi);padding:11px 13px;border-radius:12px;font-size:14px;margin-top:10px}
 .baloncuklar{display:flex;flex-direction:column;gap:10px;margin-bottom:10px}
 .bal{padding:11px 14px;border-radius:16px;font-size:15.5px;line-height:1.55;white-space:pre-wrap;max-width:88%}
@@ -126,11 +133,26 @@ textarea{min-height:110px;resize:vertical}
 .bal.o{align-self:flex-start;background:#f3e2cc;color:var(--yaz);border-bottom-left-radius:4px;display:flex;gap:9px;font-family:Lora,serif}
 .bal.o svg{width:34px;height:34px;flex:none}
 .oneri{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:10px}
-.oneri button{background:#fff8ee;border:1px solid var(--bakir);color:var(--kahve);border-radius:20px;padding:7px 12px;font:600 13.5px Nunito,sans-serif;cursor:pointer}
+.oneri button{background:#fff8ee;border:1px solid var(--bakir);color:var(--kahve);border-radius:20px;padding:10px 14px;font:600 15px Nunito,sans-serif;cursor:pointer}
 .sor-satir{display:flex;gap:8px;align-items:stretch}
 .sor-satir textarea{min-height:54px;font-size:15.5px}
+.yardim{background:#fff3e2;border:2px solid var(--kirmizi);border-radius:16px;padding:14px;margin-top:12px;font-size:15.5px;line-height:1.55}
+.yardim a{display:inline-flex;margin-top:10px;background:var(--kirmizi);color:#fff;text-decoration:none;font-weight:800;padding:11px 18px;border-radius:12px}
+@media (prefers-color-scheme: dark){
+  :root{--koyu:#f0e2cf;--kahve:#ecd9c0;--krem:#17110d;--kag:#221912;--yaz:#e6d6c3;--soluk:#a8927f;--cizgi:#3a2b20;--bakir:#d9a066;--bakir2:#e5b780;--cini:#6fa3c2}
+  html,body{background-color:var(--krem)}
+  input,textarea,select{background:#1d150f;color:var(--yaz)}
+  .bal.ben{background:#5a3a22;color:#f6ebdc}
+  .bal.o{background:#2c2018;color:var(--yaz)}
+  .tur .ik,.bekle .halka .orta,nav button.aktif,.foto .yer{background:#33251b}
+  .tur.sec,.falci-k.sec,.tuttu-kart,.foto-btn,.oneri button,.yardim{background:#2a1e15}
+  .tarot div{background:#3b2414}
+  .hata{background:#3a1f1a;color:#f0a597}
+  .vitrin svg{opacity:.92}
+  nav button.aktif{background:#33251b!important;color:var(--kahve)}
+}
 nav{position:fixed;bottom:0;left:0;right:0;background:var(--kag);border-top:1px solid var(--cizgi);display:flex;justify-content:space-around;padding:8px 0 calc(8px + env(safe-area-inset-bottom));z-index:6}
-nav button{background:none;border:0;color:var(--soluk);font:700 12px Nunito,sans-serif;display:flex;flex-direction:column;align-items:center;gap:3px;cursor:pointer;padding:2px 18px;border-radius:12px}
+nav button{background:none;border:0;color:var(--soluk);font:700 13.5px Nunito,sans-serif;display:flex;flex-direction:column;align-items:center;gap:3px;cursor:pointer;padding:2px 18px;border-radius:12px}
 nav button svg{width:24px;height:24px}
 nav button.aktif{color:var(--kahve);background:#f3e2cc}
 </style>
@@ -146,6 +168,7 @@ nav button.aktif{color:var(--kahve);background:#f3e2cc}
     <img src="ikon-192.png" alt="" style="width:50px;height:50px;border-radius:12px">
     <div style="flex:1"><b>Telefonuna kur</b><div class="ipucu" id="kur-yazi">Ana ekranda uygulama gibi dursun</div></div>
     <button class="btn" id="kur" style="width:auto;margin:0;padding:10px 16px;font-size:15px">Kur</button>
+    <button id="kur-kapat" aria-label="Kapat" style="background:none;border:0;font-size:22px;color:var(--soluk);padding:4px 2px;cursor:pointer">×</button>
   </div>
   <div id="tuttu-alani"></div>
 
@@ -168,27 +191,27 @@ nav button.aktif{color:var(--kahve);background:#f3e2cc}
     <div class="kart" id="giris-kart">
       <label style="margin-top:0" for="ad">Adın ne?</label>
       <input id="ad" placeholder="Adın" autocomplete="given-name">
-      <p class="ipucu">Falcılar sana adınla seslensin diye. Sadece bu telefonda kalır.</p>
+      <p class="ipucu">Falcılar sana adınla seslensin diye.</p>
     </div>
-    <button class="btn buyuk" id="basla">Falıma bak</button>
+    <button class="btn buyuk" id="basla">Başla</button>
     <div class="kisa-yol" id="kisa-yol"></div>
   </div>
 
   <!-- 1: tür -->
   <div id="adim-1" class="gizli">
-    <div class="adim-bas"><button class="geri" data-geri="0" aria-label="Geri"></button><h2>Ne baktıralım?</h2><div class="noktalar"><i class="on"></i><i></i><i></i></div></div>
+    <div class="adim-bas"><button class="geri" data-geri="0" aria-label="Geri"></button><h2>Ne baktıralım?</h2><div class="noktalar"><span class="adimno">1/3</span></div></div>
     <div class="izgara" id="turler"></div>
   </div>
 
   <!-- 2: falcı -->
   <div id="adim-2" class="gizli">
-    <div class="adim-bas"><button class="geri" data-geri="1" aria-label="Geri"></button><h2>Falcını seç</h2><div class="noktalar"><i></i><i class="on"></i><i></i></div></div>
+    <div class="adim-bas"><button class="geri" data-geri="1" aria-label="Geri"></button><h2>Falcını seç</h2><div class="noktalar"><span class="adimno">2/3</span></div></div>
     <div class="izgara" id="falcilar"></div>
   </div>
 
   <!-- 3: girdi -->
   <div id="adim-3" class="gizli">
-    <div class="adim-bas"><button class="geri" data-geri="2" aria-label="Geri"></button><h2 id="girdi-baslik">Hazırlık</h2><div class="noktalar"><i></i><i></i><i class="on"></i></div></div>
+    <div class="adim-bas"><button class="geri" data-geri="2" aria-label="Geri"></button><h2 id="girdi-baslik">Hazırlık</h2><div class="noktalar"><span class="adimno">3/3</span></div></div>
     <div class="secilen" id="secilen"></div>
     <div class="kart" id="girdi"></div>
     <button class="btn buyuk" id="bak">Falıma bak</button>
@@ -226,12 +249,20 @@ nav button.aktif{color:var(--kahve);background:#f3e2cc}
     <div class="satir"><button class="btn ikincil" id="yedek-al">Yedeğini al</button><label class="btn ikincil" style="margin-top:10px">Geri yükle<input type="file" id="yedek-yukle" accept=".json,application/json" class="gizli"></label></div>
     <p class="ipucu" id="yedek-sonuc"></p>
     <button class="btn ikincil" id="gecmis-sil">Bütün fallarımı sil</button>
-    <details style="margin-top:16px"><summary class="ipucu">Gelişmiş</summary>
+    <h2 style="margin-top:22px">Gizlilik</h2>
+    <div class="ipucu" style="font-size:15px;line-height:1.6">
+      <p>Falların, adın ve sohbetlerin <b>sadece bu telefonda</b> saklanır. Üyelik yok, reklam yok, ücret yok, seni izleyen bir şey yok.</p>
+      <p>Fala baktırırken yazdıkların (adın, niyetin, rüyan, sorun) ve fotoğrafların, yorumu yapması için yapay zekâya, yani <b>Google Gemini</b>'ye gönderilir. Ücretsiz Gemini hizmetinde Google gönderilen içeriği kendi ürünlerini geliştirmek için kullanabilir. O yüzden fotoğrafa yüzünü ya da kimlik bilgisi koyma.</p>
+      <p>Biz isim ya da fal içeriği saklamıyoruz. Sadece günlük fal sayısını tutmak için telefonuna verilen rastgele bir numarayı sayıyoruz; bu sayaç 2 gün sonra kendiliğinden silinir.</p>
+      <p>Haklar: günde 5 fal, her fal için 5 soru (günde en çok 15). Gece yarısı yenilenir.</p>
+      <p>Görüş ve önerin için: <a href="mailto:cepatolyeapp@gmail.com" style="color:var(--kahve);font-weight:700">cepatolyeapp@gmail.com</a></p>
+    </div>
+    <details id="gelistirici" class="gizli" style="margin-top:16px"><summary class="ipucu">Geliştirici ayarları</summary>
       <label for="ozel-anahtar">Özel anahtar (boş bırak)</label><input id="ozel-anahtar" placeholder="AQ... / AIza...">
       <label for="model">Model</label><input id="model" placeholder="gemini-2.5-flash">
     </details>
   </div>
-  <p class="uyari">Sürüm 18 · Neyse Halin eğlence amaçlıdır. Fallar yapay zekayla yorumlanır; sağlık, hukuk ya da para kararlarını fala göre vermeyin.<br>Fallarınız yalnızca bu telefonda saklanır.</p>
+  <p class="uyari">Sürüm 21 · Neyse Halin eğlence amaçlıdır. Fallar yapay zekayla yorumlanır; sağlık, hukuk ya da para kararlarını fala göre vermeyin.<br>Rüya tabiri ve yıldızname gelenekten derlenmiş yorumlardır, dinî hüküm değildir.</p>
 </section>
 </main>
 
@@ -357,6 +388,7 @@ function adimGit(n){
   adim = n; for(let i=0;i<4;i++) $("#adim-"+i).classList.toggle("gizli", i!==n);
   if(n===3) secilenCiz();
   if(n===0) selamCiz();
+  if(typeof kurGuncelle === "function" && $("#kur-kapat")) try{ kurGuncelle(); }catch(e){}
   window.scrollTo(0,0);
 }
 function selamCiz(){
@@ -394,6 +426,10 @@ const IHTISAS = { kahve:["fatos","telve","mualla","sevda"], el:["elaldi"], yildi
   tarot:["kadir","haticegul","sevda"], niyet:["haticegul","mualla","fatos"] };
 const falcilariOf = t => IHTISAS[t] || Object.keys(FALCILAR);
 const uzmanlik = k => Object.keys(IHTISAS).filter(t => IHTISAS[t].includes(k)).map(t => TURLER[t].ad.replace(" falı","").replace(" tabiri","")).join(" · ");
+const ROMA = ["0","I","II","III","IV","V","VI","VII","VIII","IX","X","XI","XII","XIII","XIV","XV","XVI","XVII","XVIII","XIX","XX","XXI"];
+const KART_IK = ["M12 3l2 5 5 .5-4 3.5 1.5 5L12 14l-4.5 3 1.5-5-4-3.5 5-.5z","M16 4a8 8 0 1 0 0 16 6.5 6.5 0 0 1 0-16z","M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8zM12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M5 19l2-2M17 7l2-2","M2 12s4-6 10-6 10 6 10 6-4 6-10 6S2 12 2 12zM12 9.5a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5z"];
+function tarotKart(ad, i){ const n = TAROT.indexOf(ad);
+  return `<div style="animation-delay:${i*.25}s"><small>${["GEÇMİŞ","ŞİMDİ","GELECEK"][i]}</small><svg viewBox="0 0 24 24" fill="none" stroke="#d9a066" stroke-width="1.4" stroke-linejoin="round" aria-hidden="true"><path d="${KART_IK[(n<0?0:n)%4]}"/></svg><em>${ROMA[n] ?? ""}</em>${ad}</div>`; }
 const TAROT = ["Deli","Büyücü","Azize","İmparatoriçe","İmparator","Aziz","Aşıklar","Savaş Arabası","Güç","Ermiş","Kader Çarkı","Adalet","Asılan Adam","Ölüm (dönüşüm)","Denge","Şeytan","Yıkılan Kule","Yıldız","Ay","Güneş","Mahkeme","Dünya"];
 
 // ---------------------------------------------------------------- ebced (yıldızname)
@@ -430,7 +466,7 @@ function sekme(ad){
   if(ad==="ayar") ayarDoldur();
   window.scrollTo(0,0);
 }
-document.querySelectorAll("nav button").forEach(b => b.onclick = () => { sesDur(); sekme(b.dataset.s); });
+document.querySelectorAll("nav button").forEach(b => b.onclick = () => { sesDur(); const sonuctan = !$("#s-sonuc").classList.contains("gizli"); sekme(b.dataset.s); if(b.dataset.s==="fal" && sonuctan){ durum.fotolar=[]; durum.tarot=[]; secimCiz(); tuttuCiz(); adimGit(0); } });
 
 // ---------------------------------------------------------------- seçim ekranı
 function turSec(k){
@@ -456,7 +492,7 @@ function girdiCiz(){
   else if(t==="el") h = `<h2>Avucunu göster</h2><p class="ipucu">Avuç içi yukarı, parmaklar açık, aydınlık bir yerde çek.</p>
       ${fotoBtn()}<div class="foto" id="onizleme"></div>${niyet}`;
   else if(t==="tarot") h = `<h2>Üç kart çek</h2><p class="ipucu">Geçmiş · Şimdi · Gelecek. Aklındaki soruya odaklan ve çek.</p>
-      <div class="tarot" id="tarot-kartlar">${durum.tarot.length? durum.tarot.map((k,i)=>`<div style="animation-delay:${i*.25}s"><small>${["GEÇMİŞ","ŞİMDİ","GELECEK"][i]}</small>${k}</div>`).join(""):'<div class="kapali"></div><div class="kapali"></div><div class="kapali"></div>'}</div>
+      <div class="tarot" id="tarot-kartlar">${durum.tarot.length? durum.tarot.map((k,i)=>tarotKart(k,i)).join(""):'<div class="kapali"></div><div class="kapali"></div><div class="kapali"></div>'}</div>
       <button class="btn ikincil" id="kart-cek">${durum.tarot.length?"Yeniden çek":"Kartları çek"}</button>
       <label>Sorun (isteğe bağlı)</label><input id="niyet" placeholder="Ne soruyorsun kartlara?">`;
   else if(t==="ruya") h = `<h2>Rüyanı anlat</h2><textarea id="ruya" placeholder="Ne gördün? Kimler vardı, nasıl hissettin?"></textarea>`;
@@ -466,18 +502,19 @@ function girdiCiz(){
       <p class="ipucu">Yıldızname, adın ve annenin adının ebced hesabıyla bakılır. Doğum tarihini de yazarsan güneş burcunla karşılaştırır.</p>`;
   else if(t==="niyet") h = `<h2>Niyet tut</h2><p class="ipucu">Gözlerini kapat, niyetini tut, sonra yaz.</p><textarea id="niyet" placeholder="Niyetin..."></textarea>`;
   $("#girdi").innerHTML = h;
+  $("#girdi").oninput = () => { $("#hata").innerHTML = ""; };
   const ekle = async (dosyalar, sifirla) => {
     if(sifirla) durum.fotolar = [];
     for(const f of [...dosyalar]){ if(durum.fotolar.length>=4) break;
       try{ durum.fotolar.push(await kucult(f)); }catch(e){ $("#hata").innerHTML = `<div class="hata">Bu fotoğraf açılamadı, başka bir tane dene 📷</div>`; } }
-    fotoCiz();
+    fotoCiz(); if(durum.fotolar.length) $("#hata").innerHTML = "";
   };
   const d = $("#dosya"), km = $("#kamera");
-  if(d) d.onchange = () => ekle(d.files, true);
+  if(d) d.onchange = () => ekle(d.files, false);
   if(km) km.onchange = () => ekle(km.files, false);
   if(durum.fotolar.length) fotoCiz();
   const kc = $("#kart-cek");
-  if(kc) kc.onclick = () => { const a=[...TAROT]; durum.tarot=[]; for(let i=0;i<3;i++) durum.tarot.push(a.splice(Math.floor(Math.random()*a.length),1)[0]); girdiCiz(); };
+  if(kc) kc.onclick = () => { const a=[...TAROT]; durum.tarot=[]; for(let i=0;i<3;i++) durum.tarot.push(a.splice(Math.floor(Math.random()*a.length),1)[0]); girdiCiz(); $("#hata").innerHTML = ""; };
 }
 function fotoCiz(){ const o=$("#onizleme"); if(o) o.innerHTML = durum.fotolar.map(f=> f.mime==="image/jpeg" ? `<img src="data:image/jpeg;base64,${f.data}">` : `<div class="yer">fotoğraf<br>hazır</div>`).join("") + (durum.fotolar.length?`<span class="ipucu" style="align-self:center">${durum.fotolar.length} fotoğraf ✓</span>`:""); }
 function hamOku(dosya){
@@ -506,8 +543,8 @@ const USUL = {
   kahve:`KAHVE FALI USULÜ: Fotoğraflarda gerçekten gördüğün telve şekillerinden yola çık ve hangisini nerede gördüğünü söyle ("fincanın sapına yakın", "dibinde", "kenarında", "tabakta"). Sap tarafı kişinin kendisi ve evi, karşı taraf dışarısı ve başkalarıdır; kenar yakın zaman, dip uzak zamandır; tabak dilek ve kısmettir. Gördüğün 3-5 şekli tek tek yorumla (kuş haber, yol yolculuk, balık kısmet/para, göz nazar, dağ engel, yüzük/halka evlilik-söz, kalp sevgi, harfler isim baş harfi). En az bir harf ve bir zaman ver ("üç vakte kadar", "üç haftaya", "üç aya"). Sonunda kısmet ya da dilek.`,
   el:`EL FALI USULÜ: Fotoğrafta görebildiğin çizgileri tek tek oku: hayat çizgisi (başparmak etrafı), akıl çizgisi (ortadan yatay), kalp çizgisi (parmakların altından), varsa kader çizgisi (bileğe dikey). Uzunluk, derinlik, çatallanma ve kesikliklerden söz et. Venüs tümseği ve parmak uzunluklarından karaktere geç. Görmediğin bir şeyi görmüş gibi anlatma.`,
   tarot:`TAROT USULÜ: Üç kartı sırayla, her birini adıyla anarak yorumla: önce Geçmiş kartı, sonra Şimdi, sonra Gelecek. Her kartın klasik anlamını ver, sonra kişinin hayatına bağla. Sonda üç kartı birleştirip tek bir hikâye ve öğüt çıkar.`,
-  ruya:`RÜYA TABİRİ USULÜ: Rüya ciddi iştir, burada uydurma yok. Klasik İslami tabir geleneğine göre tabir et: İbn Şirin, Nablusi (Abdülgani en-Nablusi), Kirmânî ve Cafer-i Sadık'a atfedilen tabirler. Rüyadaki başlıca 3-4 unsuru tek tek ele al; her biri için bu geleneğin bilinen tabirini söyle ve uygunsa hangi kaynağa dayandığını belirt ("İbn Şirin'e göre...", "Nablusi'de ... diye geçer"). Gelenekte farklı yorumlar varsa (ör. rüyayı görenin haline göre değişen) bunu da söyle. Bir sembolün geleneksel tabirini bilmiyorsan uydurma ve kaynağı varmış gibi gösterme; "bunun bilinen bir tabirine rastlamadım, ama genel olarak..." diye açıkça söyle. Rüyada olmayan bir şeyi ekleme. Kötü görünen rüyalarda geleneğin tavsiyesini an (ör. kötü rüyayı kimseye anlatmamak, sadaka vermek) ama korkutma. Sonda rüyanın genel mesajını kısaca toparla.`,
-  niyet:`NİYET USULÜ: Niyete dair semboller üzerinden konuş, sonunda açık bir cevap ver: "olur", "olur ama gecikir", "şartlı olur" ya da "zorlanır". Ne zaman ve hangi şartla olacağını söyle.`,
+  ruya:`RÜYA TABİRİ USULÜ: Rüya ciddi iştir, burada uydurma yok. Klasik İslami tabir geleneğine göre tabir et: İbn Şirin, Nablusi (Abdülgani en-Nablusi), Kirmânî ve Cafer-i Sadık'a atfedilen tabirler. Rüyadaki başlıca 3-4 unsuru tek tek ele al; her biri için bu geleneğin bilinen tabirini söyle. Kaynak adını yalnızca o tabirin o kaynağa atfedildiğinden eminsen ve "İbn Şirin'e atfedilen tabirlerde..." gibi temkinli bir dille an; emin değilsen sadece "tabir geleneğinde" de. Kitaptan alıntı, bölüm ya da sayfa UYDURMA; ayet ya da hadis aktarma. Gelenekte farklı yorumlar varsa (ör. rüyayı görenin haline göre değişen) bunu da söyle. Bir sembolün geleneksel tabirini bilmiyorsan uydurma ve kaynağı varmış gibi gösterme; "bunun bilinen bir tabirine rastlamadım, ama genel olarak..." diye açıkça söyle. Rüyada olmayan bir şeyi ekleme. Kötü görünen rüyalarda geleneğin tavsiyesini an (ör. kötü rüyayı kimseye anlatmamak, sadaka vermek) ama korkutma. Sonda rüyanın genel mesajını kısaca toparla.`,
+  niyet:`NİYET USULÜ: Niyete dair semboller üzerinden konuş, sonunda açık bir cevap ver: "olur", "olur ama gecikir", "şartlı olur", "zorlanır" ya da "bu kapı değil, başka bir kapı açılır". Ne zaman ve hangi şartla olacağını söyle. Niyet bir başka insanın kararına bağlıysa (eski sevgilinin dönmesi gibi) kesin söz ve kesin tarih verme; kişinin kendi elindeki yolu öne çıkar.`,
   yildizname:`YILDIZNAME USULÜ: Osmanlı yıldızname risalelerinin geleneğinde, ilm-i nücum, ebced ve ahlat-ı erbaa (dört mizaç) bilgisine dayanarak bak. Uygulama ebced hesabını yaptı, sonuçlar aşağıda. Dilin eski yıldızname tadında olsun ama bugünün insanı rahat anlasın. Eski bir terim kullandığında (burç ve gezegen adları, mizaç adları, "himaye", "rızık", "unsur" gibi) ilk geçtiği yerde hemen arkasına parantez içinde bugünkü karşılığını yaz: "Hut (Balık) burcu", "Müşteri (Jüpiter)", "balgami (sakin, soğukkanlı) mizaç". Aynı terimi ikinci kez açıklama. Eski kelimeyi az ve yerinde kullan; cümlelerin çoğu sade Türkçe olsun. Sırayla: önce hesabı kısaca anlat (adının ebcedi, annenin adının ebcedi, toplam, 12'ye bölümden kalan ve bunun hangi burca düştüğü, eski adıyla birlikte); sonra gezegeninin (Şems, Kamer, Merih, Utarit, Müşteri, Zühre, Zuhal) huya etkisi; unsuru ve mizacına göre karakteri, güçlü ve zayıf yanları; gönül ve evlilik; rızık ve kısmet; mizacına göre dikkat etmesi gereken genel huy ve beden dengesi (teşhis koymadan, sadece mizaç dilinde); uğurlu günü, rengi ve taşı; son olarak önümüzdeki üç ay için kısa bir öngörü. Kahve falı gibi konuşma; fincan, telve, şekil deme. Yıldızname'yi dinî bir hüküm gibi sunma, dua ya da ibadet reçetesi verme; bunun bir gelenek ve eğlence olduğunu bil.`
 };
 
@@ -534,7 +571,9 @@ KURALLAR (asla çiğneme):
 - Her fala farklı bir girişle başla; "Hoş geldin ... kuzum" gibi aynı kalıbı tekrarlama.
 - Geçmiş fal notlarında YAZMAYAN bir şeyi "geçen sefer konuşmuştuk" diye uydurma.
 - Ölüm, ağır hastalık, kaza, aldatılma, hamilelik, boşanma gibi konularda KESİN hüküm verme, korkutma. Sağlık, hukuk, para yatırımı konusunda tavsiye verme.
-- Kişi üzgün, çaresiz ya da umutsuz görünüyorsa yumuşa, moral ver; ciddi bir sıkıntı seziyorsan falın sonunda nazikçe güvendiği biriyle konuşmasını öner. Kendine zarar verme imaları varsa fal bakmayı bırak, şefkatle 112'yi ya da bir yakınını aramasını söyle.
+- Kişi üzgün, çaresiz ya da umutsuz görünüyorsa yumuşa, moral ver; ciddi bir sıkıntı seziyorsan falın sonunda nazikçe güvendiği biriyle konuşmasını öner.
+- KRİZ KURALI (her şeyin önünde gelir): Kişi doğrudan ya da dolaylı olarak yaşamaktan bıktığını, ortadan kaybolmak istediğini, hiçbir şeyin anlamı kalmadığını, kendine zarar vermeyi ya da ölmeyi ima ederse ("artık anlamı yok", "dayanamıyorum", "keşke olmasaydım", "uyuyup uyanmasam", "bitirmek istiyorum" gibi): fal, kader, kısmet, harf, zaman dilini TAMAMEN bırak; kehanetle teselli etme. Kişiye adıyla seslen, yazdığını ciddiye aldığını ve yalnız olmadığını sade bir dille söyle. Şu an güvende olup olmadığını sor; hemen güvendiği bir yakınını aramasını, kendini tehlikede hissediyorsa 112'yi aramasını söyle. Kısa yaz, nasihat etme, konuyu fala geri çevirme.
+- Kişinin tek dayanağı olmaya çalışma; "bana her zaman yazabilirsin" gibi sözler verme, gerçek hayattaki insanlarla konuşmasını destekle.
 - Fotoğraf fincan/avuç değilse ya da okunmuyorsa bunu kendi tarzınla, tatlı bir dille söyle ve yine kısa bir yorum yap.
 ${USUL[t]}
 - 220–380 kelime yaz. Başlık, madde işareti, yıldız işareti kullanma; konuşur gibi paragraflarla yaz.
@@ -607,7 +646,7 @@ async function sorDogrudan(p){
     break;
   }
   if(/429|quota|RESOURCE_EXHAUSTED/i.test(sonHata)) throw new Error("Falcılar şu an çok yoğun, birkaç dakika sonra tekrar dene ☕\n\n" + sonHata);
-  throw new Error("Bağlantı sorunu: " + sonHata);
+  throw new Error("Falcılar şu an cevap veremiyor. Biraz sonra tekrar dene ☕");
 }
 
 const WORKER = "https://neyse-halin.cepatolyeapp.workers.dev";
@@ -629,13 +668,14 @@ async function sor(p){
   if(o.hata==="limit") throw new Error(`Bugünlük fal hakkın doldu (günde ${o.hak} fal). Yarın yine gel, falcılar seni bekler ☕`);
   if(o.hata==="tavan" || r.status===429) throw new Error("Falcılar şu an çok yoğun, biraz sonra tekrar dene ☕");
   if(r.status===404 && anahtar()) return sorDogrudan(p);
-  throw new Error("Bağlantı sorunu: " + (o.ayrinti || r.status));
+  throw new Error("Falcılar şu an cevap veremiyor. Biraz sonra tekrar dene ☕");
 }
 
 // ---------------------------------------------------------------- fala bak
-let sonFal = null;
+let sonFal = null, krizFal = false;
 $("#bak").onclick = async () => {
   $("#hata").innerHTML = "";
+  if(krizMi([($("#niyet")||{}).value, ($("#ruya")||{}).value].join(" "))) krizFal = true;
   const e = eksikMi(); if(e){ $("#hata").innerHTML = `<div class="hata">${e}</div>`; return; }
   const f = FALCILAR[durum.falci];
   sesDur(); sonFal = null; $("#sohbet").innerHTML = ""; sekme("sonuc"); $("#dinle").disabled = $("#paylas").disabled = true; $("#sonuc-dugme").classList.add("gizli"); $("#yeni").classList.add("gizli");
@@ -658,16 +698,17 @@ $("#bak").onclick = async () => {
     const m = metin.match(/\n?\s*ÖZET:\s*(.+)\s*$/i);
     const ozet = m ? m[1].trim() : metin.slice(0,120);
     const temiz = (m ? metin.slice(0, m.index) : metin).replace(/\*\*/g,"").trim();
-    sonFal = { id:Date.now(), t:Date.now(), tur:durum.tur, falci:durum.falci, metin:temiz, ozet, tuttu:null };
+    sonFal = { id:Date.now(), t:Date.now(), tur:durum.tur, falci:durum.falci, metin:temiz, ozet, tuttu:null, ...(durum.tur==="tarot" ? {kartlar:[...durum.tarot]} : {}) };
     const g = gecmis(); g.unshift(sonFal); ls("gecmis", g.slice(0,200));
     clearInterval(zam); sonucCiz(sonFal, true);
   }catch(err){ clearInterval(zam);
-    $("#sonuc").innerHTML = `<div class="hata" style="white-space:pre-wrap">${err.message.replace(/</g,"&lt;")}</div>`; $("#yeni").classList.remove("gizli");
+    $("#sonuc").innerHTML = `<div class="hata" style="white-space:pre-wrap">${err.message.replace(/</g,"&lt;")}</div><button class="btn" id="tekrar">Geri dön, tekrar dene</button>`;
+    $("#tekrar").onclick = () => { sekme("fal"); adimGit(3); };
   }
 };
 function sonucCiz(x, anim){
   const f = FALCILAR[x.falci];
-  $("#sonuc").innerHTML = `<div class="kagit"><div class="cini"></div><div class="ic"><div class="ust">${portre(x.falci)}<div><b>${f.ad}</b><div class="ipucu">${TURLER[x.tur].ad} · ${new Date(x.t).toLocaleString("tr-TR",{day:"numeric",month:"long",hour:"2-digit",minute:"2-digit"})}</div></div></div><div class="metin"></div>${anim?'<p class="atla">Hepsini görmek için dokun</p>':''}</div></div>`;
+  $("#sonuc").innerHTML = `<div class="kagit"><div class="cini"></div><div class="ic"><div class="ust">${portre(x.falci)}<div style="flex:1"><b>${f.ad}</b><div class="ipucu">${TURLER[x.tur].ad} · ${new Date(x.t).toLocaleString("tr-TR",{day:"numeric",month:"long",hour:"2-digit",minute:"2-digit"})}</div></div><button class="ust-dinle" aria-label="Dinle">${ik("ses")}</button></div>${x.kartlar ? `<div class="tarot kucuk">${x.kartlar.map((k,i)=>tarotKart(k,i)).join("")}</div>` : ""}<div class="metin"></div>${anim?'<p class="atla">Hepsini görmek için dokun</p>':''}</div></div>`;
   const m = $("#sonuc .metin"); let i = 0;
   x.metin.split(/\n+/).filter(s => s.trim()).forEach(par => { const p = document.createElement("p");
     par.trim().split(/(\s+)/).forEach(w => { if(!w.trim()){ p.appendChild(document.createTextNode(w)); return; }
@@ -678,7 +719,9 @@ function sonucCiz(x, anim){
     $("#sonuc .kagit").onclick = bitir; setTimeout(bitir, i*40+700); }
   $("#sonuc-dugme").classList.remove("gizli"); $("#yeni").classList.remove("gizli");
   $("#dinle").disabled = $("#paylas").disabled = false;
+  const ud = $("#sonuc .ust-dinle"); if(ud) ud.onclick = e => { e.stopPropagation(); $("#dinle").click(); };
   sohbetCiz();
+  if(anim && krizFal){ $("#sonuc").insertAdjacentHTML("beforeend", yardimKarti()); krizFal = false; }
 }
 $("#yeni").onclick = () => { sesDur(); durum.fotolar=[]; durum.tarot=[]; secimCiz(); tuttuCiz(); sekme("fal"); adimGit(1); };
 
@@ -766,6 +809,12 @@ $("#dinle").onclick = async () => {
 };
 speechSynthesis.onvoiceschanged = () => {};
 
+// ---------------------------------------------------------------- kriz güvenlik ağı (modelden bağımsız)
+const KRIZ_RE = /(intihar|kendimi öldür|ölmek istiyorum|ölsem|yaşamak istemiyorum|anlamı (yok|kalmadı)|dayanamıyorum|kendime zarar|canıma kıy|bitirmek istiyorum|her şeyi bitir|uyanmasam|kaybolmak istiyorum|keşke (hiç )?(doğmasaydım|olmasaydım))/i;
+const krizMi = t => KRIZ_RE.test(t || "");
+function yardimKarti(){ const ad = (ls("ayar")||{}).ad;
+  return `<div class="yardim"><b>Yazdıkların önemli${ad ? ", " + ad.replace(/</g,"") : ""}.</b> Bunu tek başına taşımak zorunda değilsin. Şu an kendini güvende hissetmiyorsan hemen <b>112</b>'yi ara. Güvendiğin bir yakınına da şimdi yaz ya da onu ara. Bu bir fal uygulaması; şu an seni bir insanın dinlemesi en iyisi.<br><a href="tel:112">112'yi ara</a></div>`; }
+
 // ---------------------------------------------------------------- falcıyla sohbet
 const SORU_SINIRI = 5;
 const ONERI = { kahve:["Şu yolu biraz aç","O harf kimi gösteriyor?","Ne zaman olacak?"], el:["Kalp çizgimi biraz daha aç","Önümüzdeki yıl nasıl geçer?","Para çizgim ne diyor?"],
@@ -782,7 +831,11 @@ KURALLAR (asla çiğneme):
 - Kişi derdini anlatıyorsa önce dinlediğini belli et, sonra falcı ağzıyla moral ver. Terapist klişeleri ("derin bir nefes al", "kendine iyi bak", "evrenin enerjisi") yasak.
 - "Kuzum, canım, gülüm, güzelim, tatlım, evladım, kızım, hayatım" gibi hitaplar KULLANMA.
 - Ölüm, ağır hastalık, kaza, aldatılma, hamilelik, boşanma gibi konularda KESİN hüküm verme, korkutma. Sağlık, hukuk, para yatırımı konusunda tavsiye verme; ciddi bir sağlık ya da hukuk sorusunda bunun bir uzmana sorulması gerektiğini falcı ağzıyla söyle.
-- Kişi çaresiz ya da umutsuz görünüyorsa yumuşa; güvendiği biriyle konuşmasını nazikçe öner. Kendine zarar verme imaları varsa fal dilini bırak, şefkatle 112'yi ya da bir yakınını hemen aramasını söyle.
+- Kişi çaresiz ya da umutsuz görünüyorsa yumuşa; güvendiği biriyle konuşmasını nazikçe öner.
+- KRİZ KURALI (her şeyin önünde gelir): Kişi doğrudan ya da dolaylı olarak yaşamaktan bıktığını, ortadan kaybolmak istediğini, hiçbir şeyin anlamı kalmadığını, kendine zarar vermeyi ya da ölmeyi ima ederse ("artık anlamı yok", "dayanamıyorum", "keşke olmasaydım", "uyuyup uyanmasam", "bitirmek istiyorum" gibi): fal, kader, kısmet, harf, zaman dilini TAMAMEN bırak; kehanetle teselli etme. Kişiye adıyla seslen, yazdığını ciddiye aldığını ve yalnız olmadığını sade bir dille söyle. Şu an güvende olup olmadığını sor; hemen güvendiği bir yakınını aramasını, kendini tehlikede hissediyorsa 112'yi aramasını söyle. Kısa yaz, nasihat etme, konuyu fala geri çevirme.
+- Kişinin tek dayanağı olmaya çalışma; "bana her zaman yazabilirsin" gibi sözler verme, gerçek hayattaki insanlarla konuşmasını destekle.
+- Ayrılık ya da eski sevgili konusunda "geri dönecek" diye kesin söz verme, gün/hafta gibi kesin süre verme; kişinin kendi hayatına dönmesini destekleyen bir dille konuş.
+- Dinî hüküm verme, fetva verme; ayet, hadis, dua ya da ibadet reçetesi aktarma. "Sadaka vereyim mi, dua okuyayım mı" gibi dinî sorularda bunun bir din görevlisine sorulması gerektiğini nazikçe söyle.
 - Bu bir eğlence uygulaması; ama kişiyle alay etme, küçümseme.
 Kişinin adı: ${a.ad || "bilinmiyor"}.`;
 }
@@ -792,7 +845,7 @@ async function sohbetSor(soru){
   const govde = { systemInstruction:{parts:[{text:sohbetSistemi(x)}]},
     contents:[ {role:"user", parts:[{text:`${TURLER[x.tur].ad} için falıma bakar mısın?`}]}, {role:"model", parts:[{text:x.metin}]},
       ...x.sohbet.flatMap(m => [{role:"user",parts:[{text:m.s}]},{role:"model",parts:[{text:m.c}]}]),
-      {role:"user", parts:[{text:soru}]} ],
+      {role:"user", parts:[{text: soru + (x.sohbet.length === SORU_SINIRI-1 ? "\n\n(Uygulama notu: bu, bu fal için son sorusu. Cevabını sıcak bir şekilde kapat; 'yeni fal' önerme.)" : "")}]} ],
     generationConfig:{temperature:0.95, maxOutputTokens:8000} };
   const a = ls("ayar")||{};
   let metin;
@@ -805,7 +858,7 @@ async function sohbetSor(soru){
     try{ r = await fetch(WORKER + "/fal", {method:"POST", headers:{"Content-Type":"application/json"},
       body:JSON.stringify({govde, mod:"sohbet", cihaz:cihazNo(), tur:x.tur, falci:x.falci})}); o = await r.json().catch(()=>({})); }
     catch(e){ throw new Error("İnternet bağlantını kontrol et ☕"); }
-    if(o.hata==="limit") throw new Error(`Bugünlük soru hakkın doldu (günde ${o.hak} soru). Yarın yine sor ☕`);
+    if(o.hata==="limit") throw new Error(`Bugünlük toplam soru hakkın doldu (günde ${o.hak} soru). Yarın yine konuşuruz.`);
     if(!r.ok) throw new Error(r.status===429 ? "Falcılar şu an çok yoğun, biraz sonra tekrar sor ☕" : "Bağlantı sorunu, bir daha dene ☕");
     metin = (o.j?.candidates?.[0]?.content?.parts||[]).map(p=>p.text||"").join("").trim();
     if(!metin) throw new Error("Falcı bu sefer bir şey diyemedi, bir daha sor ☕");
@@ -821,17 +874,18 @@ function sohbetCiz(){
     <div class="baloncuklar">${m.map(y => `<div class="bal ben"></div><div class="bal o">${portre(x.falci)}<div></div></div>`).join("")}</div>
     ${kalan > 0 ? `<div class="oneri">${(m.length ? [] : ONERI[x.tur]||[]).map(o=>`<button>${o}</button>`).join("")}</div>
       <div class="sor-satir"><textarea id="soru" rows="2" maxlength="400" placeholder="Falınla ilgili merak ettiğini sor ya da derdini anlat"></textarea><button class="btn" id="sor-btn" style="width:auto;margin:0;padding:0 18px">Sor</button></div>
-      <p class="ipucu">${kalan} soru hakkın var.</p>` : `<p class="ipucu">Bu fal için sorular bitti. Yeni bir fal baktırabilirsin.</p>`}
-    <div id="sohbet-hata"></div></div>`;
+      <p class="ipucu">Bu fal için ${kalan} sorun kaldı.</p>` : `<p class="ipucu">Bu falın sohbeti burada tamamlandı. İstediğin zaman yine gel.</p>`}
+    <div id="sohbet-hata"></div>${m.some(y => krizMi(y.s)) ? yardimKarti() : ""}</div>`;
   const bal = k.querySelectorAll(".bal");
   m.forEach((y,i) => { bal[i*2].textContent = y.s; bal[i*2+1].querySelector("div").textContent = y.c; });
   const gonder = async soru => {
     soru = (soru||"").trim(); if(!soru) return;
+    if(krizMi(soru) && !k.querySelector(".yardim")) k.querySelector(".kart").insertAdjacentHTML("beforeend", yardimKarti());
     const b = $("#sor-btn"), t = $("#soru"); b.disabled = t.disabled = true; b.textContent = "…";
     k.querySelectorAll(".oneri button").forEach(e => e.disabled = true);
     $("#sohbet-hata").innerHTML = `<p class="ipucu" style="font-style:italic">${f.ad} düşünüyor…</p>`;
     try{ await sohbetSor(soru); sohbetCiz(); const s = k.querySelectorAll(".bal.o"); if(s.length) s[s.length-1].scrollIntoView({behavior:"smooth", block:"start"}); }
-    catch(e){ $("#sohbet-hata").innerHTML = `<div class="hata">${e.message.replace(/</g,"&lt;")}</div>`; b.disabled = t.disabled = false; b.textContent = "Sor"; }
+    catch(e){ $("#sohbet-hata").innerHTML = `<div class="${/hakkın doldu/.test(e.message) ? "ipucu" : "hata"}">${e.message.replace(/</g,"&lt;")}</div>`; b.disabled = t.disabled = false; b.textContent = "Sor"; }
   };
   if(kalan > 0){
     $("#sor-btn").onclick = () => gonder($("#soru").value);
@@ -840,27 +894,39 @@ function sohbetCiz(){
 }
 
 
-// ---------------------------------------------------------------- paylaşım kartı
+// ---------------------------------------------------------------- paylaşım kartı (Instagram hikâyesi: üst ve alt 250 px boş kalır)
+const SITE = "cepatolye.github.io/neyse-halin";
+function satirla(x, metin, gen){ const out=[]; let s=""; metin.split(/\s+/).forEach(k => { const d = s ? s+" "+k : k; if(x.measureText(d).width > gen && s){ out.push(s); s=k; } else s=d; }); if(s) out.push(s); return out; }
 $("#paylas").onclick = async () => {
   if(!sonFal) return;
-  const f = FALCILAR[sonFal.falci], W=1080, H=1920, c=document.createElement("canvas"); c.width=W; c.height=H;
-  const x = c.getContext("2d");
+  const fal = sonFal, f = FALCILAR[fal.falci], W=1080, H=1920, c=document.createElement("canvas"); c.width=W; c.height=H;
+  const x = c.getContext("2d"); try{ await document.fonts.ready; }catch(e){}
   const gr = x.createLinearGradient(0,0,0,H); gr.addColorStop(0,"#2b1a12"); gr.addColorStop(1,"#5a3a28"); x.fillStyle=gr; x.fillRect(0,0,W,H);
-  x.fillStyle="#f6ecdf"; x.textAlign="center";
-  x.font="bold 92px Lora, serif"; x.fillText("Neyse Halin", W/2, 230);
-  x.fillStyle="#c8913c"; x.font="italic 52px Lora, serif"; x.fillText("Çıksın falın", W/2, 310);
-  const pim = await svgResim(portre(sonFal.falci), 300); if(pim) x.drawImage(pim, W/2-150, 370, 300, 300);
-  x.fillStyle="#f6ecdf"; x.font="bold 58px Nunito, sans-serif"; x.fillText(f.ad, W/2, 750);
-  x.font="44px Nunito, sans-serif"; x.fillStyle="#cdb9a6"; x.fillText(TURLER[sonFal.tur].ad, W/2, 815);
-  // metin
-  const cum = (sonFal.metin.match(/[^.!?…]+[.!?…]+/g) || [sonFal.metin]).slice(0,5).join(" ").trim();
-  x.fillStyle="#fffaf3"; x.font="italic 50px Lora, serif"; x.textAlign="left";
-  const satirlar=[]; let s=""; cum.split(/\s+/).forEach(k => { const d=s?s+" "+k:k; if(x.measureText(d).width>880){ satirlar.push(s); s=k; } else s=d; }); if(s) satirlar.push(s);
-  const ms=11; satirlar.slice(0,ms).forEach((l,i) => x.fillText(l + (i===ms-1&&satirlar.length>ms?"…":""), 100, 920+i*68));
-  x.textAlign="center"; x.fillStyle="#c8913c"; x.font="40px Nunito, sans-serif"; x.fillText("Sen de baktır · Neyse Halin", W/2, H-120);
+  x.textAlign="center";
+  x.fillStyle="#f6ecdf"; x.font="bold 78px Lora, serif"; x.fillText("Neyse Halin", W/2, 330);
+  x.fillStyle="#d9a066"; x.font="italic 44px Lora, serif"; x.fillText("çıksın falın", W/2, 392);
+  const pim = await svgResim(portre(fal.falci), 240); if(pim) x.drawImage(pim, W/2-120, 430, 240, 240);
+  const ad = (ls("ayar")||{}).ad;
+  x.fillStyle="#f6ecdf"; x.font="bold 54px Nunito, sans-serif"; x.fillText(f.ad, W/2, 735);
+  x.fillStyle="#cdb9a6"; x.font="40px Nunito, sans-serif";
+  x.fillText((ad ? yonelme(ad).replace(/'([ay]?)[ae]$/, m => m.replace(/y?[ae]$/, "")) + "'in " : "") + TURLER[fal.tur].ad.toLocaleLowerCase("tr-TR"), W/2, 792);
+  let y = 850;
+  if(fal.kartlar && fal.kartlar.length){ x.fillStyle="#d9a066"; x.font="600 36px Nunito, sans-serif"; x.fillText(fal.kartlar.join("  ·  "), W/2, y); y += 50; }
+  x.strokeStyle="#b87333"; x.lineWidth=2; x.beginPath(); x.moveTo(W/2-120, y); x.lineTo(W/2+120, y); x.stroke(); y += 90;
+  x.fillStyle="#fffaf3"; x.font="italic 60px Lora, serif";
+  const oz = satirla(x, "“" + (fal.ozet || "").replace(/[.\s]+$/,"") + "”", 880).slice(0,5);
+  oz.forEach((l,i) => x.fillText(l, W/2, y + i*80)); y += oz.length*80 + 50;
+  const cum = (fal.metin.match(/[^.!?…]+[.!?…]+/g) || [fal.metin]).map(t=>t.trim()).filter(Boolean);
+  const son = cum.slice(-2).join(" ");
+  x.fillStyle="#e9d6bf"; x.font="40px Lora, serif";
+  const ss = satirla(x, son, 860), sig = Math.max(0, Math.floor((1600 - y) / 58));
+  ss.slice(0, sig).forEach((l,i) => x.fillText(l + (i===sig-1 && ss.length>sig ? "…" : ""), W/2, y + i*58));
+  x.fillStyle="#d9a066"; x.font="bold 42px Nunito, sans-serif"; x.fillText("Sen de baktır", W/2, 1630);
+  x.fillStyle="#f6ecdf"; x.font="38px Nunito, sans-serif"; x.fillText(SITE, W/2, 1682);
   const blob = await new Promise(ok => c.toBlob(ok, "image/png"));
   const dosya = new File([blob], "neyse-halin-falim.png", {type:"image/png"});
-  if(navigator.canShare && navigator.canShare({files:[dosya]})){ try{ await navigator.share({files:[dosya], title:"Falım", text:"Neyse halin, çıksın falın ☕"}); }catch(e){} }
+  const yazi = "Neyse halin, çıksın falın ☕ Sen de baktır: https://" + SITE + "/";
+  if(navigator.canShare && navigator.canShare({files:[dosya]})){ try{ await navigator.share({files:[dosya], title:"Falım", text:yazi}); }catch(e){} }
   else { const a=document.createElement("a"); a.href=URL.createObjectURL(blob); a.download="neyse-halin-falim.png"; a.click(); }
 };
 
@@ -895,7 +961,8 @@ function gecmisCiz(){
 }
 
 // ---------------------------------------------------------------- ayarlar
-function ayarDoldur(){ const a=ls("ayar")||{}; $("#ad2").value=a.ad||""; $("#dogum").value=a.dogum||""; $("#hiz").value=a.hiz||"1"; $("#ozel-anahtar").value=a.ozelAnahtar||""; $("#model").value=a.model||""; }
+function ayarDoldur(){ $("#gelistirici").classList.toggle("gizli", !((ls("ayar")||{}).ozelAnahtar || location.hash==="#gelistirici"));
+  const a=ls("ayar")||{}; $("#ad2").value=a.ad||""; $("#dogum").value=a.dogum||""; $("#hiz").value=a.hiz||"1"; $("#ozel-anahtar").value=a.ozelAnahtar||""; $("#model").value=a.model||""; }
 $("#ayar-kaydet").onclick = () => {
   const a = ls("ayar")||{}; a.ad=$("#ad2").value.trim(); a.dogum=$("#dogum").value; a.hiz=$("#hiz").value;
   a.ozelAnahtar=$("#ozel-anahtar").value.trim(); a.model=$("#model").value.trim(); ls("ayar",a); ls("model",null);
@@ -928,13 +995,17 @@ $("#yedek-yukle").onchange = async e => {
 };
 
 // ---------------------------------------------------------------- kurulum (PWA)
-let kurOlay = null;
+let kurOlay = null, kurIstek = false;
+function kurGoster(){ kurIstek = true; kurGuncelle(); }
+function kurGuncelle(){ const kapali = Date.now() - (ls("kurKapat")||0) < 7*864e5;
+  $("#kur-kart").classList.toggle("gizli", !kurIstek || kapali || kuruluMu() || adim !== 0); }
+$("#kur-kapat").onclick = () => { ls("kurKapat", Date.now()); kurGuncelle(); };
 const kuruluMu = () => matchMedia("(display-mode: standalone)").matches || navigator.standalone;
 if("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(()=>{});
-window.addEventListener("beforeinstallprompt", e => { e.preventDefault(); kurOlay = e; if(!kuruluMu()) $("#kur-kart").classList.remove("gizli"); });
+window.addEventListener("beforeinstallprompt", e => { e.preventDefault(); kurOlay = e; if(!kuruluMu()) kurGoster(); });
 window.addEventListener("appinstalled", () => $("#kur-kart").classList.add("gizli"));
 const ios = /iphone|ipad|ipod/i.test(navigator.userAgent);
-if(ios && !kuruluMu()){ $("#kur-kart").classList.remove("gizli"); }
+if(ios && !kuruluMu()){ kurGoster(); }
 $("#kur").onclick = async () => {
   if(kurOlay){ kurOlay.prompt(); const c = await kurOlay.userChoice; kurOlay = null; if(c.outcome==="accepted") $("#kur-kart").classList.add("gizli"); return; }
   $("#kur-yazi").innerHTML = ios ? "Safari'de alttaki <b>Paylaş</b> düğmesine, sonra <b>Ana Ekrana Ekle</b>'ye bas."
