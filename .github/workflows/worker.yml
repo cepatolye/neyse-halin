@@ -36,5 +36,9 @@ jobs:
           sleep 5
           curl -s https://neyse-halin.cepatolyeapp.workers.dev/durum; echo
           curl -s -X POST -H "Origin: https://cepatolye.github.io" -H "Content-Type: application/json" \
-            -d '{"cihaz":"deneme-github-actions","tur":"deneme","falci":"deneme","govde":{"contents":[{"role":"user","parts":[{"text":"Tek kelimeyle merhaba de."}]}]}}' \
-            https://neyse-halin.cepatolyeapp.workers.dev/fal | head -c 1500; echo
+            -d '{"cihaz":"deneme-github-actions","mod":"sohbet","tur":"deneme","falci":"deneme","govde":{"contents":[{"role":"user","parts":[{"text":"Tek kelimeyle merhaba de."}]}]}}' \
+            https://neyse-halin.cepatolyeapp.workers.dev/fal | head -c 400; echo
+          curl -s https://neyse-halin.cepatolyeapp.workers.dev/modeller; echo
+          curl -s -X POST -H "Origin: https://cepatolye.github.io" -H "Content-Type: application/json" \
+            -d '{"metin":"Merhaba, ben Falcı Fatoş.","ses":"Kore","tarz":"Sıcak bir tonla oku:"}' \
+            https://neyse-halin.cepatolyeapp.workers.dev/ses | head -c 300; echo
