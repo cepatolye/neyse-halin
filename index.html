@@ -65,6 +65,7 @@ textarea{min-height:110px;resize:vertical}
 .falci-k svg{width:84px;height:84px;display:block;margin:0 auto 6px}
 .falci-k b{display:block;font-family:Lora,serif;font-size:15.5px;color:var(--kahve)}
 .falci-k small{display:block;color:var(--soluk);font-size:12px;margin-top:3px;line-height:1.3}
+.falci-k small.uzman{color:var(--bakir);font-weight:700;margin-top:5px}
 .falci-k.sec{border-color:var(--bakir);background:#fff3e2}
 .secilen{display:flex;align-items:center;gap:10px;background:var(--kag);border:1px solid var(--cizgi);border-radius:16px;padding:8px 12px;margin-top:12px}
 .secilen svg.p{width:46px;height:46px;flex:none}
@@ -230,7 +231,7 @@ nav button.aktif{color:var(--kahve);background:#f3e2cc}
       <label for="model">Model</label><input id="model" placeholder="gemini-2.5-flash">
     </details>
   </div>
-  <p class="uyari">Sürüm 17 · Neyse Halin eğlence amaçlıdır. Fallar yapay zekayla yorumlanır; sağlık, hukuk ya da para kararlarını fala göre vermeyin.<br>Fallarınız yalnızca bu telefonda saklanır.</p>
+  <p class="uyari">Sürüm 18 · Neyse Halin eğlence amaçlıdır. Fallar yapay zekayla yorumlanır; sağlık, hukuk ya da para kararlarını fala göre vermeyin.<br>Fallarınız yalnızca bu telefonda saklanır.</p>
 </section>
 </main>
 
@@ -254,7 +255,7 @@ const FALCILAR = {
   fatos:{ad:"Falcı Fatoş",ik:"👩🏻‍🦱",kisa:"Sıcak, teselli eden mahalle ablası",
     ses:"Yıllardır mahallede fal bakan, ne gördüyse dosdoğru söyleyen bir kadınsın. Sohbet havasında, doğal konuşursun; lafı uzatmaz, gördüğünü söyleyip yorumunu yaparsın. Arada küçük bir espri ya da memleket lafı katarsın."},
   elaldi:{ad:"Hoca Elaldı",ik:"🧔🏻",kisa:"Ağırbaşlı, lafı dolandırmayan bilge",
-    ses:"Ağırbaşlı, bilge bir hocasın. Kısa ve öz konuşursun, eski sözlerden, atasözlerinden beslenirsin. Yıldızname ve rüya tabirinde ustasın. Abartmaz, ölçülü yorumlarsın."},
+    ses:"Ağırbaşlı, bilge bir hocasın. Kısa ve öz konuşursun, eski sözlerden, atasözlerinden beslenirsin. El falı, yıldızname ve rüya tabirinde ustasın; el falına ve yıldızname'ye senden başkası bakmaz. Abartmaz, ölçülü yorumlarsın."},
   haticegul:{ad:"Falcı Hatice",ik:"🌹",kisa:"Aşk ve kısmet uzmanı, romantik",
     ses:"Aşk ve kısmet işlerine bakan bir falcısın. Her falda gönül meselelerini, gelecek kişiyi, ilişkilerin seyrini ayrıntılı anlatırsın. Biraz şairanesin ama ayağın yere basar."},
   telve:{ad:"Telve Teyze",ik:"👵🏻",kisa:"Lafını esirgemez, iğneler ama haklıdır",
@@ -352,6 +353,7 @@ function svgResim(svg, w){
 // ---------------------------------------------------------------- adımlar
 let adim = 0;
 function adimGit(n){
+  if(n===2 && falcilariOf(durum.tur).length < 2) n = 1;
   adim = n; for(let i=0;i<4;i++) $("#adim-"+i).classList.toggle("gizli", i!==n);
   if(n===3) secilenCiz();
   if(n===0) selamCiz();
@@ -364,8 +366,9 @@ function selamCiz(){
 }
 function secilenCiz(){
   const f = FALCILAR[durum.falci];
-  $("#secilen").innerHTML = `${portre(durum.falci)}<div><b>${f.ad}</b><br><span class="ipucu">${TURLER[durum.tur].ad} bakacak</span></div><button>Değiştir</button>`;
-  $("#secilen button").onclick = () => adimGit(2);
+  const tek = falcilariOf(durum.tur).length < 2;
+  $("#secilen").innerHTML = `${portre(durum.falci)}<div><b>${f.ad}</b><br><span class="ipucu">${TURLER[durum.tur].ad} ${tek ? "sadece ona sorulur" : "bakacak"}</span></div>${tek ? "" : "<button>Değiştir</button>"}`;
+  if(!tek) $("#secilen button").onclick = () => adimGit(2);
   $("#girdi-baslik").textContent = TURLER[durum.tur].ad;
 }
 function fotoBtn(){
@@ -383,9 +386,14 @@ function arayuzKur(){
   $("#kisa-yol").innerHTML = ["kahve","tarot","ruya"].map(k => `<button data-k="${k}">${ik(k)}${TURLER[k].ad}</button>`).join("");
   $("#kisa-yol").querySelectorAll("button").forEach(b => b.onclick = () => {
     const ad = $("#ad").value.trim(); if(ad){ const a=ls("ayar")||{}; a.ad=ad; ls("ayar",a); }
-    if(durum.tur!==b.dataset.k){ durum.fotolar=[]; durum.tarot=[]; } durum.tur=b.dataset.k; secimCiz(); adimGit(2); });
+    turSec(b.dataset.k); });
 }
 
+// Her falcı sadece kendi ihtisasına bakar
+const IHTISAS = { kahve:["fatos","telve","mualla","sevda"], el:["elaldi"], yildizname:["elaldi"], ruya:["elaldi","telve"],
+  tarot:["kadir","haticegul","sevda"], niyet:["haticegul","mualla","fatos"] };
+const falcilariOf = t => IHTISAS[t] || Object.keys(FALCILAR);
+const uzmanlik = k => Object.keys(IHTISAS).filter(t => IHTISAS[t].includes(k)).map(t => TURLER[t].ad.replace(" falı","").replace(" tabiri","")).join(" · ");
 const TAROT = ["Deli","Büyücü","Azize","İmparatoriçe","İmparator","Aziz","Aşıklar","Savaş Arabası","Güç","Ermiş","Kader Çarkı","Adalet","Asılan Adam","Ölüm (dönüşüm)","Denge","Şeytan","Yıkılan Kule","Yıldız","Ay","Güneş","Mahkeme","Dünya"];
 
 // ---------------------------------------------------------------- ebced (yıldızname)
@@ -425,12 +433,18 @@ function sekme(ad){
 document.querySelectorAll("nav button").forEach(b => b.onclick = () => { sesDur(); sekme(b.dataset.s); });
 
 // ---------------------------------------------------------------- seçim ekranı
+function turSec(k){
+  if(durum.tur!==k){ durum.fotolar=[]; durum.tarot=[]; }
+  durum.tur = k; secimCiz(); adimGit(falcilariOf(k).length > 1 ? 2 : 3);
+}
 function secimCiz(){
   $("#turler").innerHTML = Object.entries(TURLER).map(([k,t]) =>
     `<div class="tur ${k===durum.tur?'sec':''}" data-k="${k}"><span class="ik">${ik(k)}</span><b>${t.ad}</b><small>${TUR_ACIK[k]}</small></div>`).join("");
-  $("#turler").querySelectorAll(".tur").forEach(e => e.onclick = () => { if(durum.tur!==e.dataset.k){ durum.fotolar=[]; durum.tarot=[]; } durum.tur=e.dataset.k; secimCiz(); adimGit(2); });
-  $("#falcilar").innerHTML = Object.entries(FALCILAR).map(([k,f]) =>
-    `<div class="falci-k ${k===durum.falci?'sec':''}" data-k="${k}">${portre(k)}<b>${f.ad}</b><small>${f.kisa}</small></div>`).join("");
+  $("#turler").querySelectorAll(".tur").forEach(e => e.onclick = () => turSec(e.dataset.k));
+  const liste = falcilariOf(durum.tur);
+  if(!liste.includes(durum.falci)) durum.falci = liste[0];
+  $("#falcilar").innerHTML = liste.map(k => { const f = FALCILAR[k];
+    return `<div class="falci-k ${k===durum.falci?'sec':''}" data-k="${k}">${portre(k)}<b>${f.ad}</b><small>${f.kisa}</small><small class="uzman">${uzmanlik(k)}</small></div>`; }).join("");
   $("#falcilar").querySelectorAll(".falci-k").forEach(e => e.onclick = () => { durum.falci=e.dataset.k; secimCiz(); adimGit(3); });
   girdiCiz();
 }
