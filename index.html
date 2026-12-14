@@ -261,10 +261,10 @@ nav button.aktif{color:var(--kahve);background:#f3e2cc}
       <p>Fala baktırırken yazdıkların (adın, niyetin, rüyan, sorun) ve fotoğrafların, yorumu yapması için yapay zekâya, yani <b>Google Gemini</b>'ye gönderilir. Ücretsiz Gemini hizmetinde Google gönderilen içeriği kendi ürünlerini geliştirmek için kullanabilir. O yüzden fotoğrafa yüzünü ya da kimlik bilgisi koyma.</p>
       <p>Biz isim ya da fal içeriği saklamıyoruz. Sadece günlük fal sayısını tutmak için telefonuna verilen rastgele bir numarayı sayıyoruz; bu sayaç 2 gün sonra kendiliğinden silinir.</p>
       <p>Haklar: günde 5 fal, her fal için 5 soru (günde en çok 15). Gece yarısı yenilenir.</p>
-      <p>Görüş ve önerin için: <a href="mailto:cepatolyeapp@gmail.com" style="color:var(--kahve);font-weight:700">cepatolyeapp@gmail.com</a></p>
+      <p>Görüş ve önerin için: <a href="mailto:cepatolyeapp@gmail.com" style="color:var(--kahve);font-weight:700">cepatolyeapp@gmail.com</a> · Instagram: <a href="https://instagram.com/neysehalinapp" target="_blank" rel="noopener" style="color:var(--kahve);font-weight:700">@neysehalinapp</a></p>
     </div>
   </div>
-  <p class="uyari">Sürüm 24 · Neyse Halin eğlence amaçlıdır. Fallar yapay zekayla yorumlanır; sağlık, hukuk ya da para kararlarını fala göre vermeyin.<br>Rüya tabiri ve yıldızname gelenekten derlenmiş yorumlardır, dinî hüküm değildir.</p>
+  <p class="uyari">Sürüm 25 · Neyse Halin eğlence amaçlıdır. Fallar yapay zekayla yorumlanır; sağlık, hukuk ya da para kararlarını fala göre vermeyin.<br>Rüya tabiri ve yıldızname gelenekten derlenmiş yorumlardır, dinî hüküm değildir.</p>
 </section>
 </main>
 
@@ -811,6 +811,7 @@ $("#paylas").onclick = async () => {
   ss.slice(0, sig).forEach((l,i) => x.fillText(l + (i===sig-1 && ss.length>sig ? "…" : ""), W/2, y + i*58));
   x.fillStyle="#d9a066"; x.font="bold 42px Nunito, sans-serif"; x.fillText("Sen de baktır", W/2, 1630);
   x.fillStyle="#f6ecdf"; x.font="38px Nunito, sans-serif"; x.fillText(SITE, W/2, 1682);
+  x.fillStyle="#d9a066"; x.font="34px Nunito, sans-serif"; x.fillText("@neysehalinapp", W/2, 1730);
   const blob = await new Promise(ok => c.toBlob(ok, "image/png"));
   const dosya = new File([blob], "neyse-halin-falim.png", {type:"image/png"});
   const yazi = "Neyse halin, çıksın falın ☕ Sen de baktır: https://" + SITE + "/";
