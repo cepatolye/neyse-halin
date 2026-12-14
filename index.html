@@ -407,7 +407,11 @@ function fotoBtn(){
   return `<div class="satir"><label class="foto-btn">${ik("kamera")}Fotoğraf çek<input type="file" id="kamera" accept="image/*" capture="environment" class="gizli"></label><label class="foto-btn">${ik("galeri")}Galeriden seç<input type="file" id="dosya" accept="image/*" multiple class="gizli"></label></div>`;
 }
 function dinleYaz(o, yazi){ $("#dinle").innerHTML = ik(o?"dur":"ses") + `<span>${yazi || (o?"Durdur":"Dinle")}</span>`; }
-function yonelme(ad){ const sv = (ad.match(/[aeıioöuü]/gi)||["a"]).pop().toLowerCase(), e = "eiöü".includes(sv) ? "e" : "a";
+const INCE_L = /(kemal|cemal|celal|hilal|bilal|ikbal|iclal|meral|neval|visal|vişal|resul|rasul|kemal|cemil|halil)$/i;
+function sonSesli(ad){ return INCE_L.test(ad) ? "e" : (ad.match(/[aeıioöuü]/gi)||["a"]).pop().toLocaleLowerCase("tr-TR"); }
+function tamlayan(ad){ const sv = sonSesli(ad), u = {a:"ı",ı:"ı",o:"u",u:"u",e:"i",i:"i",ö:"ü",ü:"ü"}[sv];
+  return ad + "'" + (/[aeıioöuü]$/i.test(ad) ? "n" : "") + u + "n"; }
+function yonelme(ad){ const sv = sonSesli(ad), e = "eiöü".includes(sv) ? "e" : "a";
   return ad + "'" + (/[aeıioöuü]$/i.test(ad) ? "y" : "") + e; }
 function arayuzKur(){
   document.querySelectorAll("nav button").forEach(b => { const s = b.dataset.s;
@@ -909,7 +913,8 @@ $("#paylas").onclick = async () => {
   const ad = (ls("ayar")||{}).ad;
   x.fillStyle="#f6ecdf"; x.font="bold 54px Nunito, sans-serif"; x.fillText(f.ad, W/2, 735);
   x.fillStyle="#cdb9a6"; x.font="40px Nunito, sans-serif";
-  x.fillText((ad ? yonelme(ad).replace(/'([ay]?)[ae]$/, m => m.replace(/y?[ae]$/, "")) + "'in " : "") + TURLER[fal.tur].ad.toLocaleLowerCase("tr-TR"), W/2, 792);
+  const tn = {kahve:"kahve falı", el:"el falı", tarot:"tarot falı", ruya:"rüya tabiri", yildizname:"yıldıznamesi", niyet:"niyet falı"}[fal.tur] || TURLER[fal.tur].ad;
+  x.fillText(ad ? tamlayan(ad) + " " + tn : tn.charAt(0).toLocaleUpperCase("tr-TR") + tn.slice(1), W/2, 792);
   let y = 850;
   if(fal.kartlar && fal.kartlar.length){ x.fillStyle="#d9a066"; x.font="600 36px Nunito, sans-serif"; x.fillText(fal.kartlar.join("  ·  "), W/2, y); y += 50; }
   x.strokeStyle="#b87333"; x.lineWidth=2; x.beginPath(); x.moveTo(W/2-120, y); x.lineTo(W/2+120, y); x.stroke(); y += 90;
