@@ -210,13 +210,17 @@ nav button.aktif{color:var(--kahve);background:#f3e2cc}
     <label for="hiz">Okuma hızı</label>
     <select id="hiz"><option value="0.9">Yavaş</option><option value="1" selected>Normal</option><option value="1.15">Hızlı</option></select>
     <button class="btn" id="ayar-kaydet">Kaydet</button>
+    <h2 style="margin-top:22px">Yedek</h2>
+    <p class="ipucu">Telefon değişirse ya da tarayıcı temizlenirse fallar silinir. Yedeği WhatsApp'ta kendine ya da Drive'a gönder, gerektiğinde geri yükle.</p>
+    <div class="satir"><button class="btn ikincil" id="yedek-al">Yedeğini al</button><label class="btn ikincil" style="margin-top:10px">Geri yükle<input type="file" id="yedek-yukle" accept=".json,application/json" class="gizli"></label></div>
+    <p class="ipucu" id="yedek-sonuc"></p>
     <button class="btn ikincil" id="gecmis-sil">Bütün fallarımı sil</button>
     <details style="margin-top:16px"><summary class="ipucu">Gelişmiş</summary>
       <label for="ozel-anahtar">Özel anahtar (boş bırak)</label><input id="ozel-anahtar" placeholder="AQ... / AIza...">
       <label for="model">Model</label><input id="model" placeholder="gemini-2.5-flash">
     </details>
   </div>
-  <p class="uyari">Sürüm 15 · Neyse Halin eğlence amaçlıdır. Fallar yapay zekayla yorumlanır; sağlık, hukuk ya da para kararlarını fala göre vermeyin.<br>Fallarınız yalnızca bu telefonda saklanır.</p>
+  <p class="uyari">Sürüm 16 · Neyse Halin eğlence amaçlıdır. Fallar yapay zekayla yorumlanır; sağlık, hukuk ya da para kararlarını fala göre vermeyin.<br>Fallarınız yalnızca bu telefonda saklanır.</p>
 </section>
 </main>
 
@@ -629,7 +633,7 @@ $("#bak").onclick = async () => {
     const ozet = m ? m[1].trim() : metin.slice(0,120);
     const temiz = (m ? metin.slice(0, m.index) : metin).replace(/\*\*/g,"").trim();
     sonFal = { id:Date.now(), t:Date.now(), tur:durum.tur, falci:durum.falci, metin:temiz, ozet, tuttu:null };
-    const g = gecmis(); g.unshift(sonFal); ls("gecmis", g.slice(0,60));
+    const g = gecmis(); g.unshift(sonFal); ls("gecmis", g.slice(0,200));
     clearInterval(zam); sonucCiz(sonFal, true);
   }catch(err){ clearInterval(zam);
     $("#sonuc").innerHTML = `<div class="hata" style="white-space:pre-wrap">${err.message.replace(/</g,"&lt;")}</div>`; $("#yeni").classList.remove("gizli");
@@ -731,6 +735,30 @@ $("#ayar-kaydet").onclick = () => {
   $("#ad").value=a.ad; sekme("fal"); selamCiz();
 };
 $("#gecmis-sil").onclick = () => { if(confirm("Bütün fallarını silmek istediğine emin misin?")){ ls("gecmis",[]); gecmisCiz(); tuttuCiz(); } };
+
+// ---------------------------------------------------------------- yedek
+$("#yedek-al").onclick = async () => {
+  const veri = { uygulama:"neyse-halin", surum:1, t:Date.now(), ayar:(()=>{ const a={...(ls("ayar")||{})}; delete a.ozelAnahtar; return a; })(), gecmis:gecmis() };
+  const ad = "neyse-halin-yedek-" + new Date().toISOString().slice(0,10) + ".json";
+  const dosya = new File([JSON.stringify(veri)], ad, {type:"application/json"});
+  if(navigator.canShare && navigator.canShare({files:[dosya]})){ try{ await navigator.share({files:[dosya], title:"Neyse Halin yedeği"}); }catch(e){} }
+  else { const a=document.createElement("a"); a.href=URL.createObjectURL(dosya); a.download=ad; a.click(); }
+  $("#yedek-sonuc").textContent = `${veri.gecmis.length} fal yedeklendi.`;
+};
+$("#yedek-yukle").onchange = async e => {
+  const f = e.target.files[0]; if(!f) return;
+  try{
+    const v = JSON.parse(await f.text());
+    if(v.uygulama!=="neyse-halin" || !Array.isArray(v.gecmis)) throw 0;
+    const g = gecmis(), varolan = new Set(g.map(x=>x.id));
+    const yeni = v.gecmis.filter(x => x && x.id && TURLER[x.tur] && FALCILAR[x.falci] && !varolan.has(x.id));
+    ls("gecmis", [...g, ...yeni].sort((a,b)=>b.t-a.t).slice(0,200));
+    const a = ls("ayar")||{}; ls("ayar", {...(v.ayar||{}), ...a, ad: a.ad || (v.ayar||{}).ad});
+    ayarDoldur(); selamCiz(); tuttuCiz();
+    $("#yedek-sonuc").textContent = `${yeni.length} fal geri yüklendi.`;
+  }catch(err){ $("#yedek-sonuc").textContent = "Bu dosya Neyse Halin yedeği değil."; }
+  e.target.value = "";
+};
 
 // ---------------------------------------------------------------- kurulum (PWA)
 let kurOlay = null;
