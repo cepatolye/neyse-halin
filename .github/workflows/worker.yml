@@ -30,7 +30,9 @@ jobs:
         run: wrangler deploy
       - name: Gemini anahtarını yükle
         working-directory: worker
-        run: printf '%s' "${{ secrets.GEMINI_KEY }}" | wrangler secret put GEMINI_KEY
+        env:
+          GEMINI_KEY: ${{ secrets.GEMINI_KEY }}
+        run: printf '%s' "$GEMINI_KEY" | wrangler secret put GEMINI_KEY
       - name: Deneme
         run: |
           sleep 5
@@ -38,7 +40,6 @@ jobs:
           curl -s -X POST -H "Origin: https://cepatolye.github.io" -H "Content-Type: application/json" \
             -d '{"cihaz":"deneme-github-actions","mod":"sohbet","tur":"deneme","falci":"deneme","govde":{"contents":[{"role":"user","parts":[{"text":"Tek kelimeyle merhaba de."}]}]}}' \
             https://neyse-halin.cepatolyeapp.workers.dev/fal | head -c 400; echo
-          curl -s https://neyse-halin.cepatolyeapp.workers.dev/modeller; echo
           curl -s -X POST -H "Origin: https://cepatolye.github.io" -H "Content-Type: application/json" \
             -d '{"metin":"Merhaba, ben Falcı Fatoş.","ses":"Kore","tarz":"Sıcak bir tonla oku:"}' \
             https://neyse-halin.cepatolyeapp.workers.dev/ses | head -c 300; echo

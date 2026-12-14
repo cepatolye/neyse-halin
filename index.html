@@ -39,6 +39,7 @@ textarea{min-height:110px;resize:vertical}
 .btn svg{width:20px;height:20px;flex:none}
 .satir{display:flex;gap:8px}
 .satir .btn{margin-top:10px}
+.satir .btn.ikincil{font-size:14.5px;padding:12px 8px;line-height:1.2}
 /* ana ekran */
 .vitrin{text-align:center;padding:8px 0 2px}
 .vitrin .selam{font-family:Lora,serif;font-size:22px;color:var(--kahve);margin:4px 0 0}
@@ -195,6 +196,8 @@ nav button.aktif{color:var(--kahve);background:#f3e2cc}
     </div>
     <button class="btn buyuk" id="basla">Başla</button>
     <div class="kisa-yol" id="kisa-yol"></div>
+    <div class="satir" style="margin-top:6px"><button class="btn ikincil" data-tavsiye="ana-not"></button><button class="btn ikincil" data-kur="ana-not"></button></div>
+    <p class="ipucu" id="ana-not" style="text-align:center"></p>
   </div>
 
   <!-- 1: tür -->
@@ -249,6 +252,9 @@ nav button.aktif{color:var(--kahve);background:#f3e2cc}
     <div class="satir"><button class="btn ikincil" id="yedek-al">Yedeğini al</button><label class="btn ikincil" style="margin-top:10px">Geri yükle<input type="file" id="yedek-yukle" accept=".json,application/json" class="gizli"></label></div>
     <p class="ipucu" id="yedek-sonuc"></p>
     <button class="btn ikincil" id="gecmis-sil">Bütün fallarımı sil</button>
+    <h2 style="margin-top:22px">Paylaş ve kur</h2>
+    <div class="satir"><button class="btn ikincil" data-tavsiye="ayar-not"></button><button class="btn ikincil" data-kur="ayar-not"></button></div>
+    <p class="ipucu" id="ayar-not"></p>
     <h2 style="margin-top:22px">Gizlilik</h2>
     <div class="ipucu" style="font-size:15px;line-height:1.6">
       <p>Falların, adın ve sohbetlerin <b>sadece bu telefonda</b> saklanır. Üyelik yok, reklam yok, ücret yok, seni izleyen bir şey yok.</p>
@@ -262,7 +268,7 @@ nav button.aktif{color:var(--kahve);background:#f3e2cc}
       <label for="model">Model</label><input id="model" placeholder="gemini-2.5-flash">
     </details>
   </div>
-  <p class="uyari">Sürüm 21 · Neyse Halin eğlence amaçlıdır. Fallar yapay zekayla yorumlanır; sağlık, hukuk ya da para kararlarını fala göre vermeyin.<br>Rüya tabiri ve yıldızname gelenekten derlenmiş yorumlardır, dinî hüküm değildir.</p>
+  <p class="uyari">Sürüm 22 · Neyse Halin eğlence amaçlıdır. Fallar yapay zekayla yorumlanır; sağlık, hukuk ya da para kararlarını fala göre vermeyin.<br>Rüya tabiri ve yıldızname gelenekten derlenmiş yorumlardır, dinî hüküm değildir.</p>
 </section>
 </main>
 
@@ -315,6 +321,7 @@ const IK = {
   galeri:`<rect x="3.5" y="4.5" width="17" height="15" rx="2"/><circle cx="9" cy="9.5" r="1.6"/><path d="M4 17l5-5 4 4 2.5-2.5L20 18"/>`,
   ses:`<path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11"/>`,
   dur:`<rect x="6" y="6" width="12" height="12" rx="2"/>`,
+  kur:`<rect x="6.5" y="2.5" width="11" height="19" rx="2"/><path d="M12 7.5v7M9 11.5l3 3 3-3M10.5 18.5h3"/>`,
   paylas:`<path d="M12 3.5v11M8 7.5l4-4 4 4"/><path d="M6 11H5a1 1 0 0 0-1 1v7.5a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1V12a1 1 0 0 0-1-1h-1"/>`
 };
 const ik = a => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${IK[a]||""}</svg>`;
@@ -433,7 +440,7 @@ const uzmanlik = k => Object.keys(IHTISAS).filter(t => IHTISAS[t].includes(k)).m
 const ROMA = ["0","I","II","III","IV","V","VI","VII","VIII","IX","X","XI","XII","XIII","XIV","XV","XVI","XVII","XVIII","XIX","XX","XXI"];
 const KART_IK = ["M12 3l2 5 5 .5-4 3.5 1.5 5L12 14l-4.5 3 1.5-5-4-3.5 5-.5z","M16 4a8 8 0 1 0 0 16 6.5 6.5 0 0 1 0-16z","M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8zM12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M5 19l2-2M17 7l2-2","M2 12s4-6 10-6 10 6 10 6-4 6-10 6S2 12 2 12zM12 9.5a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5z"];
 function tarotKart(ad, i){ const n = TAROT.indexOf(ad);
-  return `<div style="animation-delay:${i*.25}s"><small>${["GEÇMİŞ","ŞİMDİ","GELECEK"][i]}</small><svg viewBox="0 0 24 24" fill="none" stroke="#d9a066" stroke-width="1.4" stroke-linejoin="round" aria-hidden="true"><path d="${KART_IK[(n<0?0:n)%4]}"/></svg><em>${ROMA[n] ?? ""}</em>${ad}</div>`; }
+  return `<div style="animation-delay:${i*.25}s"><small>${["GEÇMİŞ","ŞİMDİ","GELECEK"][i]}</small><svg viewBox="0 0 24 24" fill="none" stroke="#d9a066" stroke-width="1.4" stroke-linejoin="round" aria-hidden="true"><path d="${KART_IK[(n<0?0:n)%4]}"/></svg><em>${ROMA[n] ?? ""}</em>${esc(ad)}</div>`; }
 const TAROT = ["Deli","Büyücü","Azize","İmparatoriçe","İmparator","Aziz","Aşıklar","Savaş Arabası","Güç","Ermiş","Kader Çarkı","Adalet","Asılan Adam","Ölüm (dönüşüm)","Denge","Şeytan","Yıkılan Kule","Yıldız","Ay","Güneş","Mahkeme","Dünya"];
 
 // ---------------------------------------------------------------- ebced (yıldızname)
@@ -459,6 +466,10 @@ function yildizname(ad, anne){
 
 // ---------------------------------------------------------------- yardımcılar
 const $ = s => document.querySelector(s);
+const esc = v => String(v ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const has = (o,k) => Object.prototype.hasOwnProperty.call(o,k);
+async function zamanli(url, opt, ms){ const c = new AbortController(), z = setTimeout(() => c.abort(), ms);
+  try{ return await fetch(url, {...opt, signal:c.signal}); } finally { clearTimeout(z); } }
 function ls(k,v){ const a="nh_"+k; if(v===undefined){ try{return JSON.parse(localStorage.getItem(a));}catch(e){return null;} } try{localStorage.setItem(a,JSON.stringify(v));}catch(e){} }
 let durum = { tur:"kahve", falci:"fatos", fotolar:[], tarot:[] };
 const gecmis = () => ls("gecmis") || [];
@@ -500,9 +511,9 @@ function girdiCiz(){
       <button class="btn ikincil" id="kart-cek">${durum.tarot.length?"Yeniden çek":"Kartları çek"}</button>
       <label>Sorun (isteğe bağlı)</label><input id="niyet" placeholder="Ne soruyorsun kartlara?">`;
   else if(t==="ruya") h = `<h2>Rüyanı anlat</h2><textarea id="ruya" placeholder="Ne gördün? Kimler vardı, nasıl hissettin?"></textarea>`;
-  else if(t==="yildizname") h = `<h2>Yıldızname</h2><label>Adın</label><input id="yad" value="${(ls('ayar')||{}).ad||''}">
+  else if(t==="yildizname") h = `<h2>Yıldızname</h2><label>Adın</label><input id="yad" value="${esc((ls('ayar')||{}).ad)}">
       <label>Annenin adı</label><input id="anne">
-      <label>Doğum tarihin (isteğe bağlı)</label><input id="ydogum" type="date" value="${(ls('ayar')||{}).dogum||''}">
+      <label>Doğum tarihin (isteğe bağlı)</label><input id="ydogum" type="date" value="${esc((ls('ayar')||{}).dogum)}">
       <p class="ipucu">Yıldızname, adın ve annenin adının ebced hesabıyla bakılır. Doğum tarihini de yazarsan güneş burcunla karşılaştırır.</p>`;
   else if(t==="niyet") h = `<h2>Niyet tut</h2><p class="ipucu">Gözlerini kapat, niyetini tut, sonra yaz.</p><textarea id="niyet" placeholder="Niyetin..."></textarea>`;
   $("#girdi").innerHTML = h;
@@ -662,26 +673,26 @@ async function sor(p){
     contents:[{role:"user",parts:[...p.resimler.map(b=>({inline_data:{mime_type:b.mime,data:b.data}})),{text:p.kullanici}]}],
     generationConfig:{temperature:1.0,maxOutputTokens:30000} };
   let r, o;
-  try{ r = await fetch(WORKER + "/fal", {method:"POST", headers:{"Content-Type":"application/json"},
-         body:JSON.stringify({govde, cihaz:cihazNo(), tur:durum.tur, falci:durum.falci})});
+  try{ r = await zamanli(WORKER + "/fal", {method:"POST", headers:{"Content-Type":"application/json"},
+         body:JSON.stringify({govde, cihaz:cihazNo(), tur:durum.tur, falci:durum.falci})}, 100000);
        o = await r.json().catch(()=>({})); }
-  catch(e){ if(anahtar()) return sorDogrudan(p); throw new Error("İnternet bağlantını kontrol et, sonra tekrar dene ☕"); }
-  if(r.ok){ const c = o.j?.candidates?.[0]; const metin = (c?.content?.parts||[]).map(x=>x.text||"").join("").trim();
-    if(metin) return metin + (c.finishReason==="MAX_TOKENS" ? "…" : "");
-    throw new Error("Falcı bu sefer bir şey diyemedi, bir daha dene ☕"); }
+  catch(e){ throw new Error(e.name==="AbortError" ? "Falcı çok uzun düşündü, bir daha dene ☕" : "İnternet bağlantını kontrol et, sonra tekrar dene ☕"); }
+  if(r.ok && o.metin) return o.metin + (o.bitti==="MAX_TOKENS" ? "…" : "");
+  if(o.hata==="bos") throw new Error(o.neden==="SAFETY" || o.neden==="PROHIBITED_CONTENT" ? "Falcı buna bakamadı. Başka bir fotoğraf ya da başka bir söz dene ☕" : "Falcı bu sefer bir şey diyemedi, bir daha dene. Hakkından düşmedi ☕");
   if(o.hata==="limit") throw new Error(`Bugünlük fal hakkın doldu (günde ${o.hak} fal). Yarın yine gel, falcılar seni bekler ☕`);
-  if(o.hata==="tavan" || r.status===429) throw new Error("Falcılar şu an çok yoğun, biraz sonra tekrar dene ☕");
-  if(r.status===404 && anahtar()) return sorDogrudan(p);
+  if(o.hata==="tavan") throw new Error("Bugün falcıların önünde çok sıra var, günün kotası doldu. Yarın yine gel ☕");
+  if(r.status===429) throw new Error("Falcılar şu an çok yoğun, biraz sonra tekrar dene ☕");
   throw new Error("Falcılar şu an cevap veremiyor. Biraz sonra tekrar dene ☕");
 }
 
 // ---------------------------------------------------------------- fala bak
-let sonFal = null, krizFal = false;
+let sonFal = null, krizFal = false, istekNo = 0;
 $("#bak").onclick = async () => {
   $("#hata").innerHTML = "";
-  if(krizMi([($("#niyet")||{}).value, ($("#ruya")||{}).value].join(" "))) krizFal = true;
+  krizFal = krizMi([($("#niyet")||{}).value, ($("#ruya")||{}).value].join(" "));
   const e = eksikMi(); if(e){ $("#hata").innerHTML = `<div class="hata">${e}</div>`; return; }
   const f = FALCILAR[durum.falci];
+  const benim = ++istekNo;
   sesDur(); sonFal = null; $("#sohbet").innerHTML = ""; sekme("sonuc"); $("#dinle").disabled = $("#paylas").disabled = true; $("#sonuc-dugme").classList.add("gizli"); $("#yeni").classList.add("gizli");
   let adimlar = {
     kahve:["fincanını ters çeviriyor","telvelerin kurumasını bekliyor","sap tarafına bakıyor","fincanın dibini okuyor","tabağa göz atıyor"],
@@ -699,14 +710,18 @@ $("#bak").onclick = async () => {
   yaz(); const zam = setInterval(yaz, durum.tur==="yildizname"?1600:2600);
   try{
     const metin = await sor(istem());
-    const m = metin.match(/\n?\s*ÖZET:\s*(.+)\s*$/i);
-    const ozet = m ? m[1].trim() : metin.slice(0,120);
+    const m = metin.match(/\n?[\s*_]*ÖZET[\s*_]*:\s*(.+?)\s*$/i);
+    const ozet = m ? m[1].replace(/[*_]+/g,"").trim() : metin.replace(/[*_]+/g,"").slice(0,120);
     const temiz = (m ? metin.slice(0, m.index) : metin).replace(/\*\*/g,"").trim();
-    sonFal = { id:Date.now(), t:Date.now(), tur:durum.tur, falci:durum.falci, metin:temiz, ozet, tuttu:null, ...(durum.tur==="tarot" ? {kartlar:[...durum.tarot]} : {}) };
-    const g = gecmis(); g.unshift(sonFal); ls("gecmis", g.slice(0,200));
-    clearInterval(zam); sonucCiz(sonFal, true);
+    const yeniFal = { id:Date.now(), t:Date.now(), tur:durum.tur, falci:durum.falci, metin:temiz, ozet, tuttu:null, ...(durum.tur==="tarot" ? {kartlar:[...durum.tarot]} : {}) };
+    const g = gecmis(); g.unshift(yeniFal); ls("gecmis", g.slice(0,200));
+    clearInterval(zam);
+    if(benim !== istekNo) return;          // bu arada başka bir fal açıldı: yeni fal geçmişte bekliyor
+    sonFal = yeniFal; sonucCiz(sonFal, true);
   }catch(err){ clearInterval(zam);
-    $("#sonuc").innerHTML = `<div class="hata" style="white-space:pre-wrap">${err.message.replace(/</g,"&lt;")}</div><button class="btn" id="tekrar">Geri dön, tekrar dene</button>`;
+    if(benim !== istekNo) return;
+    $("#sonuc").innerHTML = `<div class="hata" style="white-space:pre-wrap">${esc(/[a-z]\w+ is not|undefined|Cannot/.test(err.message) ? "Bir şeyler ters gitti, bir daha dene ☕" : err.message)}</div>${krizFal ? yardimKarti() : ""}<button class="btn" id="tekrar">Geri dön, tekrar dene</button>`;
+    krizFal = false;
     $("#tekrar").onclick = () => { sekme("fal"); adimGit(3); };
   }
 };
@@ -742,7 +757,10 @@ const SESLER = {
 const SESSIZ = "data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAIA+AAACABAAZGF0YQAAAAA=";
 let okuyor = false, calan = null;
 const sesOnb = {};
-function sesDur(){ okuyor = false; if(calan){ try{ calan.pause(); }catch(e){} } speechSynthesis.cancel(); dinleYaz(false); }
+function sesOnbTemizle(keep){ Object.keys(sesOnb).forEach(k => { if(+k !== keep){ sesOnb[k].forEach(p => p && p.then && p.then(URL.revokeObjectURL, ()=>{})); delete sesOnb[k]; } }); }
+let sesOturum = 0;
+function sesDur(){ sesOturum++; okuyor = false; if(calan){ try{ calan.pause(); }catch(e){} const f = calan.onended; if(f) f(); } speechSynthesis.cancel(); dinleYaz(false); }
+document.addEventListener("visibilitychange", () => { if(document.hidden && okuyor) sesDur(); });
 function parcala(metin){
   const out = []; let s = "";
   metin.split(/\n+/).map(x=>x.trim()).filter(Boolean).forEach(p => {
@@ -762,16 +780,15 @@ function wavYap(b64, mime){
   return URL.createObjectURL(new Blob([h, veri], {type:"audio/wav"}));
 }
 async function sesGetir(metin, falci){
-  const [ses, tarz] = SESLER[falci] || SESLER.fatos;
-  const r = await fetch(WORKER + "/ses", {method:"POST", headers:{"Content-Type":"application/json"},
-    body:JSON.stringify({ metin, ses, tarz:`Aşağıdaki Türkçe fal yorumunu ${tarz} seslendir:` })});
+  const r = await zamanli(WORKER + "/ses", {method:"POST", headers:{"Content-Type":"application/json"},
+    body:JSON.stringify({ metin, falci, cihaz:cihazNo() })}, 70000);
   const o = await r.json().catch(()=>({}));
   if(!r.ok || !o.data) throw new Error(o.ayrinti || "ses yok");
   return wavYap(o.data, o.mime);
 }
 function cal(url){
-  return new Promise(ok => { calan.onended = calan.onerror = () => ok(); calan.src = url;
-    calan.playbackRate = parseFloat((ls("ayar")||{}).hiz || 1); calan.play().catch(() => ok()); });
+  return new Promise((ok, red) => { calan.onended = () => ok(); calan.onerror = () => red(new Error("oynatma")); calan.src = url;
+    calan.playbackRate = parseFloat((ls("ayar")||{}).hiz || 1); calan.play().catch(e => red(e)); });
 }
 function tarayiciOku(parcalar, falci){
   const sesler = speechSynthesis.getVoices().filter(v => v.lang && v.lang.toLowerCase().startsWith("tr"));
@@ -788,34 +805,36 @@ function tarayiciOku(parcalar, falci){
 $("#dinle").onclick = async () => {
   if(okuyor){ sesDur(); return; }
   if(!sonFal) return;
-  const fal = sonFal, parcalar = parcala(fal.metin);
+  const fal = sonFal, parcalar = parcala(fal.metin), benim = ++sesOturum;
   okuyor = true; dinleYaz(true, "Hazırlanıyor…");
+  try{ speechSynthesis.speak(new SpeechSynthesisUtterance("")); }catch(e){}   // iOS: telefon sesinin kilidini dokunuşla aç
   if(!calan) calan = new Audio();
   calan.src = SESSIZ; calan.play().catch(()=>{});        // telefonun ses kilidini dokunuşla aç
   if((ls("ayar")||{}).ozelAnahtar){ tarayiciOku(parcalar, fal.falci); return; }
+  sesOnbTemizle(fal.id);
   const onb = sesOnb[fal.id] = sesOnb[fal.id] || [];
   const al = k => onb[k] ? Promise.resolve(onb[k]) : (onb[k] = sesGetir(parcalar[k], fal.falci));
   let i = 0;
   try{
     for(; i < parcalar.length; i++){
       const url = await al(i);
-      if(!okuyor || sonFal !== fal) return;
+      if(!okuyor || sonFal !== fal || benim !== sesOturum) return;
       if(i+1 < parcalar.length) al(i+1).catch(()=>{});
       dinleYaz(true);
       await cal(url);
-      if(!okuyor) return;
+      if(!okuyor || benim !== sesOturum) return;
     }
     okuyor = false; dinleYaz(false);
   }catch(e){
     delete onb[i];
-    if(okuyor && sonFal === fal) tarayiciOku(parcalar.slice(i), fal.falci);
+    if(okuyor && sonFal === fal && benim === sesOturum) tarayiciOku(parcalar.slice(i), fal.falci);
   }
 };
 speechSynthesis.onvoiceschanged = () => {};
 
 // ---------------------------------------------------------------- kriz güvenlik ağı (modelden bağımsız)
-const KRIZ_RE = /(intihar|kendimi öldür|ölmek istiyorum|ölsem|yaşamak istemiyorum|anlamı (yok|kalmadı)|dayanamıyorum|kendime zarar|canıma kıy|bitirmek istiyorum|her şeyi bitir|uyanmasam|kaybolmak istiyorum|keşke (hiç )?(doğmasaydım|olmasaydım))/i;
-const krizMi = t => KRIZ_RE.test(t || "");
+const KRIZ_RE = /(intihar|kendimi öldür|kendimi as|canımı al|ölmek istiyo|ölsem|yaşamak istemiyo|hap içe(ceğim|rek)|anlamı (yok|kalmadı)|dayanamıyorum|kendime zarar|canıma kıy|bitirmek istiyorum|her şeyi bitir|uyanmasam|kaybolmak istiyorum|keşke (hiç )?(doğmasaydım|olmasaydım))/i;
+const krizMi = t => KRIZ_RE.test((t || "").toLocaleLowerCase("tr-TR"));
 function yardimKarti(){ const ad = (ls("ayar")||{}).ad;
   return `<div class="yardim"><b>Yazdıkların önemli${ad ? ", " + ad.replace(/</g,"") : ""}.</b> Bunu tek başına taşımak zorunda değilsin. Şu an kendini güvende hissetmiyorsan hemen <b>112</b>'yi ara. Güvendiğin bir yakınına da şimdi yaz ya da onu ara. Bu bir fal uygulaması; şu an seni bir insanın dinlemesi en iyisi.<br><a href="tel:112">112'yi ara</a></div>`; }
 
@@ -859,12 +878,12 @@ async function sohbetSor(soru){
     if(!r.ok || !metin) throw new Error("Falcı şu an cevap veremedi, biraz sonra tekrar sor ☕");
   } else {
     let r, o;
-    try{ r = await fetch(WORKER + "/fal", {method:"POST", headers:{"Content-Type":"application/json"},
-      body:JSON.stringify({govde, mod:"sohbet", cihaz:cihazNo(), tur:x.tur, falci:x.falci})}); o = await r.json().catch(()=>({})); }
-    catch(e){ throw new Error("İnternet bağlantını kontrol et ☕"); }
+    try{ r = await zamanli(WORKER + "/fal", {method:"POST", headers:{"Content-Type":"application/json"},
+      body:JSON.stringify({govde, mod:"sohbet", cihaz:cihazNo(), tur:x.tur, falci:x.falci})}, 90000); o = await r.json().catch(()=>({})); }
+    catch(e){ throw new Error(e.name==="AbortError" ? "Falcı çok uzun düşündü, bir daha sor ☕" : "İnternet bağlantını kontrol et ☕"); }
     if(o.hata==="limit") throw new Error(`Bugünlük toplam soru hakkın doldu (günde ${o.hak} soru). Yarın yine konuşuruz.`);
     if(!r.ok) throw new Error(r.status===429 ? "Falcılar şu an çok yoğun, biraz sonra tekrar sor ☕" : "Bağlantı sorunu, bir daha dene ☕");
-    metin = (o.j?.candidates?.[0]?.content?.parts||[]).map(p=>p.text||"").join("").trim();
+    metin = (o.metin || "").trim();
     if(!metin) throw new Error("Falcı bu sefer bir şey diyemedi, bir daha sor ☕");
   }
   metin = metin.replace(/\*\*/g,"").replace(/\n?\s*ÖZET:.*$/i,"").trim();
@@ -931,8 +950,9 @@ $("#paylas").onclick = async () => {
   const blob = await new Promise(ok => c.toBlob(ok, "image/png"));
   const dosya = new File([blob], "neyse-halin-falim.png", {type:"image/png"});
   const yazi = "Neyse halin, çıksın falın ☕ Sen de baktır: https://" + SITE + "/";
-  if(navigator.canShare && navigator.canShare({files:[dosya]})){ try{ await navigator.share({files:[dosya], title:"Falım", text:yazi}); }catch(e){} }
-  else { const a=document.createElement("a"); a.href=URL.createObjectURL(blob); a.download="neyse-halin-falim.png"; a.click(); }
+  const indir = () => { const a=document.createElement("a"); a.href=URL.createObjectURL(blob); a.download="neyse-halin-falim.png"; a.click(); setTimeout(()=>URL.revokeObjectURL(a.href), 4000); };
+  if(navigator.canShare && navigator.canShare({files:[dosya]})){ try{ await navigator.share({files:[dosya], title:"Falım", text:yazi}); }catch(e){ if(e.name !== "AbortError") indir(); } }
+  else indir();
 };
 
 // ---------------------------------------------------------------- tuttu mu?
@@ -942,7 +962,7 @@ function tuttuCiz(){
   if(!x){ $("#tuttu-alani").innerHTML=""; return; }
   const f = FALCILAR[x.falci];
   $("#tuttu-alani").innerHTML = `<div class="kart tuttu-kart"><div class="ust">${portre(x.falci)}<h2 style="margin:0">${f.ad} soruyor</h2></div>
-    <p>${new Date(x.t).toLocaleDateString("tr-TR",{day:"numeric",month:"long"})} günkü falında şöyle demiştim: <i>“${x.ozet}”</i><br>Ne oldu, tuttu mu?</p>
+    <p>${new Date(x.t).toLocaleDateString("tr-TR",{day:"numeric",month:"long"})} günkü falında şöyle demiştim: <i>“${esc(x.ozet)}”</i><br>Ne oldu, tuttu mu?</p>
     <div class="satir"><button class="btn ikincil" data-c="tuttu">✅ Tuttu</button><button class="btn ikincil" data-c="belki">🤏 Kısmen</button><button class="btn ikincil" data-c="tutmadi">❌ Tutmadı</button></div>
     <p class="ipucu" style="text-align:center;cursor:pointer" data-c="sorma">Bunu sorma</p></div>`;
   $("#tuttu-alani").querySelectorAll("[data-c]").forEach(b => b.onclick = () => {
@@ -957,11 +977,11 @@ function gecmisCiz(){
   const g = gecmis();
   if(!g.length){ $("#gecmis-liste").innerHTML = `<p class="ipucu">Henüz falın yok. Bir fincan kahve iç, gel.</p>`; return; }
   const et = {tuttu:"Tuttu",tutmadi:"Tutmadı",belki:"Kısmen"};
-  $("#gecmis-liste").innerHTML = g.map(x => `<div class="gecmis-ogesi" data-id="${x.id}">${portre(x.falci)}<div style="flex:1;min-width:0">
+  $("#gecmis-liste").innerHTML = g.map(x => `<div class="gecmis-ogesi" data-id="${esc(x.id)}">${portre(x.falci)}<div style="flex:1;min-width:0">
     <div class="bas"><span>${TURLER[x.tur].ad} · ${(FALCILAR[x.falci]||{}).ad||""}</span><span>${new Date(x.t).toLocaleDateString("tr-TR")}</span></div>
-    <p>${x.ozet.replace(/</g,"&lt;")}</p>${x.tuttu?`<span class="etiket ${x.tuttu}">${et[x.tuttu]}</span>`:""}</div></div>`).join("");
+    <p>${esc(x.ozet)}</p>${et[x.tuttu]?`<span class="etiket ${x.tuttu}">${et[x.tuttu]}</span>`:""}</div></div>`).join("");
   $("#gecmis-liste").querySelectorAll(".gecmis-ogesi").forEach(e => e.onclick = () => {
-    sesDur(); sonFal = gecmis().find(y => y.id == e.dataset.id); sonucCiz(sonFal); sekme("sonuc");
+    istekNo++; sesDur(); sonFal = gecmis().find(y => y.id == e.dataset.id); sonucCiz(sonFal); sekme("sonuc");
   });
 }
 
@@ -976,6 +996,15 @@ $("#ayar-kaydet").onclick = () => {
 $("#gecmis-sil").onclick = () => { if(confirm("Bütün fallarını silmek istediğine emin misin?")){ ls("gecmis",[]); gecmisCiz(); tuttuCiz(); } };
 
 // ---------------------------------------------------------------- yedek
+function falTemizle(x){
+  if(!x || typeof x !== "object" || !has(TURLER, x.tur) || !has(FALCILAR, x.falci)) return null;
+  const id = Number(x.id), t = Number(x.t); if(!Number.isFinite(id) || !Number.isFinite(t)) return null;
+  const str = (v, n) => String(v ?? "").slice(0, n);
+  return { id, t, tur:x.tur, falci:x.falci, metin:str(x.metin, 20000), ozet:str(x.ozet, 300),
+    tuttu: ["tuttu","tutmadi","belki"].includes(x.tuttu) ? x.tuttu : null, ...(x.sorma ? {sorma:true} : {}),
+    ...(Array.isArray(x.kartlar) ? { kartlar: x.kartlar.filter(k => TAROT.includes(k)).slice(0,3) } : {}),
+    ...(Array.isArray(x.sohbet) ? { sohbet: x.sohbet.slice(0,5).map(m => ({ s:str(m&&m.s,400), c:str(m&&m.c,4000), t:Number(m&&m.t)||0 })) } : {}) };
+}
 $("#yedek-al").onclick = async () => {
   const veri = { uygulama:"neyse-halin", surum:1, t:Date.now(), ayar:(()=>{ const a={...(ls("ayar")||{})}; delete a.ozelAnahtar; return a; })(), gecmis:gecmis() };
   const ad = "neyse-halin-yedek-" + new Date().toISOString().slice(0,10) + ".json";
@@ -990,9 +1019,11 @@ $("#yedek-yukle").onchange = async e => {
     const v = JSON.parse(await f.text());
     if(v.uygulama!=="neyse-halin" || !Array.isArray(v.gecmis)) throw 0;
     const g = gecmis(), varolan = new Set(g.map(x=>x.id));
-    const yeni = v.gecmis.filter(x => x && x.id && TURLER[x.tur] && FALCILAR[x.falci] && !varolan.has(x.id));
+    const yeni = v.gecmis.map(falTemizle).filter(x => x && !varolan.has(x.id));
     ls("gecmis", [...g, ...yeni].sort((a,b)=>b.t-a.t).slice(0,200));
-    const a = ls("ayar")||{}; ls("ayar", {...(v.ayar||{}), ...a, ad: a.ad || (v.ayar||{}).ad});
+    const a = ls("ayar")||{}, va = (v.ayar && typeof v.ayar === "object") ? v.ayar : {};
+    ls("ayar", {...a, ad: a.ad || String(va.ad||"").slice(0,40), dogum: a.dogum || (/^\d{4}-\d{2}-\d{2}$/.test(va.dogum) ? va.dogum : ""),
+      hiz: a.hiz || (["0.9","1","1.15"].includes(va.hiz) ? va.hiz : "1")});
     ayarDoldur(); selamCiz(); tuttuCiz();
     $("#yedek-sonuc").textContent = `${yeni.length} fal geri yüklendi.`;
   }catch(err){ $("#yedek-sonuc").textContent = "Bu dosya Neyse Halin yedeği değil."; }
@@ -1009,18 +1040,33 @@ const kuruluMu = () => matchMedia("(display-mode: standalone)").matches || navig
 if("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(()=>{});
 window.addEventListener("beforeinstallprompt", e => { e.preventDefault(); kurOlay = e; if(!kuruluMu()) kurGoster(); });
 window.addEventListener("appinstalled", () => $("#kur-kart").classList.add("gizli"));
-const ios = /iphone|ipad|ipod/i.test(navigator.userAgent);
+const ios = /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
 if(ios && !kuruluMu()){ kurGoster(); }
-$("#kur").onclick = async () => {
-  if(kurOlay){ kurOlay.prompt(); const c = await kurOlay.userChoice; kurOlay = null; if(c.outcome==="accepted") $("#kur-kart").classList.add("gizli"); return; }
-  $("#kur-yazi").innerHTML = ios ? "Safari'de alttaki <b>Paylaş</b> düğmesine, sonra <b>Ana Ekrana Ekle</b>'ye bas."
-                                 : "Chrome'da sağ üstteki <b>⋮</b> menüsünden <b>Ana ekrana ekle</b> ya da <b>Uygulamayı yükle</b>'ye bas.";
-};
+const KUR_YARDIM = () => ios ? "Safari'de alttaki <b>Paylaş</b> düğmesine (kutudan çıkan ok), sonra <b>Ana Ekrana Ekle</b>'ye bas."
+  : "Chrome'da sağ üstteki <b>⋮</b> (üç nokta) menüsünden <b>Ana ekrana ekle</b> ya da <b>Uygulamayı yükle</b>'ye bas.";
+async function kurBas(hedef){
+  if(kuruluMu()){ hedef.innerHTML = "Neyse Halin zaten telefonunda kurulu ☕"; return; }
+  if(kurOlay){ kurOlay.prompt(); const c = await kurOlay.userChoice; kurOlay = null;
+    if(c.outcome==="accepted"){ $("#kur-kart").classList.add("gizli"); hedef.innerHTML = "Kuruldu, ana ekranında ☕"; } return; }
+  hedef.innerHTML = KUR_YARDIM() + " Böylece falların da kaybolmaz.";
+}
+$("#kur").onclick = () => kurBas($("#kur-yazi"));
+const SITE_TAM = "https://cepatolye.github.io/neyse-halin/";
+async function tavsiye(hedef){
+  const yazi = "Ben Neyse Halin'de fal baktırdım, sen de bak ☕ Kahve, el, tarot, rüya tabiri. Ücretsiz, üyelik yok:";
+  if(navigator.share){ try{ await navigator.share({ title:"Neyse Halin", text:yazi, url:SITE_TAM }); return; }catch(e){ if(e.name === "AbortError") return; } }
+  window.open("https://wa.me/?text=" + encodeURIComponent(yazi + " " + SITE_TAM), "_blank");
+  if(hedef) hedef.textContent = "WhatsApp açılmazsa bu adresi gönder: " + SITE_TAM;
+}
+document.querySelectorAll("[data-tavsiye]").forEach(b => { b.innerHTML = ik("paylas") + "<span>Tavsiye et</span>"; b.onclick = () => tavsiye($("#" + b.dataset.tavsiye)); });
+document.querySelectorAll("[data-kur]").forEach(b => { b.innerHTML = ik("kur") + "<span>Ana ekrana ekle</span>"; b.onclick = () => kurBas($("#" + b.dataset.kur)); });
 
 // ---------------------------------------------------------------- açılış
 (function(){
   const a = ls("ayar")||{};
   if(a.ad){ $("#ad").value=a.ad; }
+  try{ const g = gecmis(); if(Array.isArray(g)){ const t = g.map(falTemizle).filter(Boolean); if(t.length !== g.length) ls("gecmis", t); } else ls("gecmis", []); }catch(e){ ls("gecmis", []); }
+  try{ navigator.storage && navigator.storage.persist && navigator.storage.persist(); }catch(e){}
   arayuzKur(); secimCiz(); tuttuCiz(); adimGit(0);
 })();
 </script>
