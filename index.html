@@ -199,6 +199,7 @@ nav button{background:none;border:0;color:var(--soluk);font:700 13.5px Nunito,sa
 nav button svg{width:24px;height:24px}
 nav button.aktif{color:var(--kahve);background:#f3e2cc}
 </style>
+<script data-goatcounter="https://neysehalin.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </head>
 <body>
 <header><h1>Neyse Halin</h1><p>çıksın falın</p></header>
@@ -299,14 +300,14 @@ nav button.aktif{color:var(--kahve);background:#f3e2cc}
     <p class="ipucu" id="ayar-not"></p>
     <h2 style="margin-top:22px">Gizlilik</h2>
     <div class="ipucu" style="font-size:15px;line-height:1.6">
-      <p>Falların, adın ve sohbetlerin <b>sadece bu telefonda</b> saklanır. Üyelik yok, reklam yok, ücret yok, seni izleyen bir şey yok.</p>
+      <p>Falların, adın ve sohbetlerin <b>sadece bu telefonda</b> saklanır. Üyelik yok, reklam yok, ücret yok.</p>
       <p>Fala baktırırken yazdıkların (adın, niyetin, rüyan, sorun) ve fotoğrafların, yorumu yapması için yapay zekâya, yani <b>Google Gemini</b>'ye gönderilir. Ücretsiz Gemini hizmetinde Google gönderilen içeriği kendi ürünlerini geliştirmek için kullanabilir. O yüzden fotoğrafa yüzünü ya da kimlik bilgisi koyma.</p>
-      <p>Biz isim ya da fal içeriği saklamıyoruz. Sadece günlük fal sayısını tutmak için telefonuna verilen rastgele bir numarayı sayıyoruz; bu sayaç 2 gün sonra kendiliğinden silinir.</p>
+      <p>Biz isim ya da fal içeriği saklamıyoruz. Günlük hakları saymak için telefonuna rastgele bir numara verilir; bu sayaç 2 gün sonra kendiliğinden silinir. Kaç farklı telefonun fal baktırdığını bilmek için o rastgele numara ile ilk geldiği gün ayrıca saklanır; içinde senin hakkında hiçbir bilgi yoktur.</p><p>Kaç kişinin uygulamayı açtığını görmek için <b>GoatCounter</b> ziyaret sayacını kullanıyoruz: çerez kullanmaz, seni tanımaz, sadece sayfa ve fal türü sayılır (örneğin "bugün 3 kahve falı").</p>
       <p>Haklar: günde 5 fal, her fal için 5 soru (günde en çok 15). Gece yarısı yenilenir.</p>
       <p>Görüş ve önerin için: <a href="mailto:cepatolyeapp@gmail.com" style="color:var(--kahve);font-weight:700">cepatolyeapp@gmail.com</a> · Instagram: <a href="https://instagram.com/neysehalinapp" target="_blank" rel="noopener" style="color:var(--kahve);font-weight:700">@neysehalinapp</a></p>
     </div>
   </div>
-  <p class="uyari">Sürüm 26 · Neyse Halin eğlence amaçlıdır. Fallar yapay zekayla yorumlanır; sağlık, hukuk ya da para kararlarını fala göre vermeyin.<br>Rüya tabiri ve yıldızname gelenekten derlenmiş yorumlardır, dinî hüküm değildir.</p>
+  <p class="uyari">Sürüm 27 · Neyse Halin eğlence amaçlıdır. Fallar yapay zekayla yorumlanır; sağlık, hukuk ya da para kararlarını fala göre vermeyin.<br>Rüya tabiri ve yıldızname gelenekten derlenmiş yorumlardır, dinî hüküm değildir.</p>
 </section>
 </main>
 
@@ -471,6 +472,8 @@ function sahne(tur, falci){
   }
   return `<div class="sahne"><svg viewBox="0 0 200 200" aria-hidden="true">${ic}</svg><div class="sahne-p">${portre(falci)}</div></div>`;
 }
+// ziyaret ve olay sayacı (GoatCounter, kişisel veri yok)
+function olay(yol){ try{ if(window.goatcounter && goatcounter.count) goatcounter.count({ path: yol, title: yol, event: true }); }catch(e){} }
 function svgResim(svg, w){
   return new Promise(ok => { const s = svg.replace("<svg ", `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${w}" `);
     const im = new Image(); im.onload = () => ok(im); im.onerror = () => ok(null);
@@ -728,7 +731,7 @@ $("#bak").onclick = async () => {
     const sh = $("#sonuc .sahne");
     if(sh && !matchMedia("(prefers-reduced-motion: reduce)").matches){ sh.classList.add("bitti"); const a=$("#adim"); if(a) a.textContent = "Fal hazır ✨"; await new Promise(r => setTimeout(r, 750)); }
     if(benim !== istekNo) return;
-    sonFal = yeniFal; sonucCiz(sonFal, true);
+    sonFal = yeniFal; sonucCiz(sonFal, true); olay("fal/" + yeniFal.tur + "/" + yeniFal.falci);
   }catch(err){ clearInterval(zam);
     if(benim !== istekNo) return;
     $("#sonuc").innerHTML = `<div class="hata" style="white-space:pre-wrap">${esc(/[a-z]\w+ is not|undefined|Cannot/.test(err.message) ? "Bir şeyler ters gitti, bir daha dene ☕" : err.message)}</div>${err.ayrinti ? `<details style="margin-top:8px"><summary class="ipucu">Teknik ayrıntı</summary><p class="ipucu" style="word-break:break-all">${esc(err.ayrinti)}</p></details>` : ""}${krizFal ? yardimKarti() : ""}<button class="btn" id="tekrar">Geri dön, tekrar dene</button>`;
@@ -891,7 +894,7 @@ function sohbetCiz(){
 // ---------------------------------------------------------------- paylaşım kartı (Instagram hikâyesi: üst ve alt 250 px boş kalır)
 const SITE = "cepatolye.github.io/neyse-halin";
 function satirla(x, metin, gen){ const out=[]; let s=""; metin.split(/\s+/).forEach(k => { const d = s ? s+" "+k : k; if(x.measureText(d).width > gen && s){ out.push(s); s=k; } else s=d; }); if(s) out.push(s); return out; }
-$("#paylas").onclick = async () => {
+$("#paylas").onclick = async () => { olay("paylas");
   if(!sonFal) return;
   const fal = sonFal, f = FALCILAR[fal.falci], W=1080, H=1920, c=document.createElement("canvas"); c.width=W; c.height=H;
   const x = c.getContext("2d"); try{ await document.fonts.ready; }catch(e){}
@@ -1022,7 +1025,7 @@ async function kurBas(hedef){
 }
 $("#kur").onclick = () => kurBas($("#kur-yazi"));
 const SITE_TAM = "https://cepatolye.github.io/neyse-halin/";
-async function tavsiye(hedef){
+async function tavsiye(hedef){ olay("tavsiye");
   const yazi = "Ben Neyse Halin'de fal baktırdım, sen de bak ☕ Kahve, el, tarot, rüya tabiri. Ücretsiz, üyelik yok:";
   if(navigator.share){ try{ await navigator.share({ title:"Neyse Halin", text:yazi, url:SITE_TAM }); return; }catch(e){ if(e.name === "AbortError") return; } }
   window.open("https://wa.me/?text=" + encodeURIComponent(yazi + " " + SITE_TAM), "_blank");
