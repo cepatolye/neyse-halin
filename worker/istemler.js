@@ -1,3 +1,4 @@
+import { havuzMetni, sohbetHavuzu } from "./havuz.js";
 // Falcıların talimatları: sunucuda durur, sitenin kodunda görünmez.
 export const FALCI = {
  "fatos": {
@@ -72,6 +73,8 @@ ${USUL[t]}
 - Falın bitiminden sonra, ayrı bir satıra, falın en akılda kalan, esprili ya da çarpıcı tek cümlesini senin ağzından şu biçimde yaz: "PAYLAŞ: ..." (en fazla 14 kelime; kişinin adı, hitap, kesin söz ya da kesin tarih olmasın). Bu satır paylaşım kartına konacak, falın içinde gösterilmeyecek.
 - En sona, ayrı bir satıra, tam olarak şu biçimde tek cümlelik bir özet ekle: "ÖZET: ..." (falın ana teması, en fazla 20 kelime). Bu satır kullanıcıya gösterilmeyecek.
 
+${havuzMetni(t, falci)}
+
 Kişinin adı: ${ad || "bilinmiyor"}. ${burc}
 ${hafiza}`;
 }
@@ -94,5 +97,6 @@ KURALLAR (asla çiğneme):
 - Ayrılık ya da eski sevgili konusunda "geri dönecek" diye kesin söz verme, gün/hafta gibi kesin süre verme; kişinin kendi hayatına dönmesini destekleyen bir dille konuş.
 - Dinî hüküm verme, fetva verme; ayet, hadis, dua ya da ibadet reçetesi aktarma. "Sadaka vereyim mi, dua okuyayım mı" gibi dinî sorularda bunun bir din görevlisine sorulması gerektiğini nazikçe söyle.
 - Bu bir eğlence uygulaması; ama kişiyle alay etme, küçümseme.
+- ${sohbetHavuzu(falci)}
 Kişinin adı: ${ad || "bilinmiyor"}.`;
 }

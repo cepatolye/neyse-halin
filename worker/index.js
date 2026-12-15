@@ -1,6 +1,7 @@
 // Neyse Halin aracı sunucusu: Gemini anahtarı ve falcı talimatları burada gizli durur.
 import { DurableObject } from "cloudflare:workers";
 import { falSistemi, sohbetSistemi, TUR_AD } from "./istemler.js";
+import { hitapTemizle } from "./havuz.js";
 const IZINLI = ["https://cepatolye.github.io"];
 const MODELLER = ["gemini-3.5-flash", "gemini-2.5-flash", "gemini-3.5-flash-lite", "gemini-2.5-flash-lite"];
 const SES_MODELLER = ["gemini-3.5-flash-tts", "gemini-2.5-flash-tts", "gemini-2.5-flash-preview-tts", "gemini-2.5-flash-lite-preview-tts"];
@@ -173,7 +174,10 @@ async function isle(req, env, ctx) {
   const s = await dene(env, MODELLER, n => /flash/.test(n) && !/(image|tts|live|audio|preview|exp)/.test(n), kur.govde);
   if (!s.ok) { iade(); console.log("fal", s.son.join(" | ")); return yanit({ hata: "gemini", ayrinti: s.son.join(" | ").slice(0, 600) }, s.son.every(x => x.startsWith("429")) ? 429 : 502); }
   const aday = s.j.candidates?.[0];
-  const metin = (aday?.content?.parts || []).filter(p => !p.thought).map(p => p.text || "").join("").trim();
+  let metin = (aday?.content?.parts || []).filter(p => !p.thought).map(p => p.text || "").join("").trim();
+  metin = hitapTemizle(metin);   // yasak hitaplar modelden kaçtıysa temizlenir
+  const pz = kur.tur === "ask" && String(b.kullanici || "").match(/uyum puanı: %(\d{2})/);
+  if (pz) metin = metin.replace(/(%\s?|yüzde\s)(\d{1,3})\b/gi, (m, on, n) => n === pz[1] ? m : on + pz[1]);   // puan uygulamanınkiyle aynı kalsın
   if (!metin) { iade(); return yanit({ hata: "bos", neden: aday?.finishReason || s.j.promptFeedback?.blockReason || "?" }, 502); }
 
   ctx.waitUntil(sayac.basari({ gun: g, cihaz, mod, tur: kur.tur, falci: kur.falci }).catch(e => console.log("sayac", e)));

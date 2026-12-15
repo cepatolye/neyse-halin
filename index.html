@@ -328,7 +328,7 @@ nav button.aktif{color:var(--kahve);background:#f3e2cc}
       <p>Görüş ve önerin için: <a href="mailto:cepatolyeapp@gmail.com" style="color:var(--kahve);font-weight:700">cepatolyeapp@gmail.com</a> · Instagram: <a href="https://instagram.com/neysehalinapp" target="_blank" rel="noopener" style="color:var(--kahve);font-weight:700">@neysehalinapp</a></p>
     </div>
   </div>
-  <p class="uyari">Sürüm 34 · Neyse Halin eğlence amaçlıdır. Fallar yapay zekayla yorumlanır; sağlık, hukuk ya da para kararlarını fala göre vermeyin.<br>Rüya tabiri ve yıldızname gelenekten derlenmiş yorumlardır, dinî hüküm değildir.</p>
+  <p class="uyari">Sürüm 35 · Neyse Halin eğlence amaçlıdır. Fallar yapay zekayla yorumlanır; sağlık, hukuk ya da para kararlarını fala göre vermeyin.<br>Rüya tabiri ve yıldızname gelenekten derlenmiş yorumlardır, dinî hüküm değildir.</p>
 </section>
 </main>
 
@@ -769,15 +769,16 @@ $("#bak").onclick = async () => {
   const f = FALCILAR[durum.falci];
   const benim = ++istekNo;
   sesDur(); sonFal = null; $("#sohbet").innerHTML = ""; sekme("sonuc"); $("#dinle").disabled = $("#paylas").disabled = true; $("#sonuc-dugme").classList.add("gizli"); $("#yeni").classList.add("gizli");
-  let adimlar = {
-    kahve:["fincanını ters çeviriyor","telvelerin kurumasını bekliyor","sap tarafına bakıyor","fincanın dibini okuyor","tabağa göz atıyor"],
-    el:["avucunu ışığa tutuyor","hayat çizgini izliyor","kalp çizgine bakıyor","kader çizgini arıyor"],
-    tarot:["kartları karıştırıyor","geçmiş kartını açıyor","şimdi kartına bakıyor","gelecek kartını çeviriyor"],
-    ruya:["rüyanı dinliyor","tabirnameyi açıyor","sembolleri tek tek çözüyor"],
-    ask:["isimlerin harflerini ebcede vuruyor","iki ismi yan yana koyuyor","yıldızlarınıza bakıyor","uyumu tartıyor"],
-    niyet:["niyetini avucunda tartıyor","işaretleri sayıyor","cevabı tartıyor"],
-    yildizname:[]
-  }[durum.tur];
+  const karistir = (d, n) => { const [ilk, ...r] = d; for(let i=r.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [r[i],r[j]]=[r[j],r[i]]; } return [ilk, ...r.slice(0, n-1)]; };
+  let adimlar = karistir({
+    kahve:["fincanını ters çeviriyor","telvelerin kurumasını bekliyor","sap tarafına bakıyor","fincanın dibini okuyor","tabağa göz atıyor","kenardaki şekilleri sayıyor","bir harf seçiyor","yolları takip ediyor","kuşun nereye uçtuğuna bakıyor","kısmetin yönünü arıyor"],
+    el:["avucunu ışığa tutuyor","hayat çizgini izliyor","kalp çizgine bakıyor","kader çizgini arıyor","parmaklarını tek tek inceliyor","tümseklere bakıyor","çatalları sayıyor"],
+    tarot:["kartları karıştırıyor","geçmiş kartını açıyor","şimdi kartına bakıyor","gelecek kartını çeviriyor","kartlar arasındaki bağı arıyor","semboller üzerine düşünüyor"],
+    ruya:["rüyanı dinliyor","tabirnameyi açıyor","sembolleri tek tek çözüyor","rüyandaki duyguyu tartıyor","eski tabirleri hatırlıyor"],
+    ask:["isimlerin harflerini ebcede vuruyor","iki ismi yan yana koyuyor","yıldızlarınıza bakıyor","uyumu tartıyor","ortak yanlarınızı arıyor","gönül hesabını yapıyor"],
+    niyet:["niyetini avucunda tartıyor","işaretleri sayıyor","cevabı tartıyor","kapıların hangisi açık bakıyor","niyetinin rengine bakıyor"],
+    yildizname:["x"]
+  }[durum.tur], 5);
   if(durum.tur==="yildizname"){ const ad=$("#yad").value.trim(), an=$("#anne").value.trim(), y=yildizname(ad,an);
     adimlar=[`${ad} adının harflerini ebcede vuruyor`,`${ad} = ${y.a}`,`${an} adının harflerini ebcede vuruyor`,`${an} = ${y.b}`,
       `topluyor: ${y.a} + ${y.b} = ${y.top}`,`12'ye bölüyor, kalan ${y.kalan}`,`yıldızın: ${y.eski} (${y.burc}) ✨`,`mizacın ${y.mizac.split(" ")[0]}`,`${y.gezegen} yıldızını okuyor`]; }
@@ -922,9 +923,9 @@ function yardimKarti(){ const ad = (ls("ayar")||{}).ad;
 
 // ---------------------------------------------------------------- falcıyla sohbet
 const SORU_SINIRI = 5;
-const ONERI = { kahve:["Şu yolu biraz aç","O harf kimi gösteriyor?","Ne zaman olacak?"], el:["Kalp çizgimi biraz daha aç","Önümüzdeki yıl nasıl geçer?","Para çizgim ne diyor?"],
-  tarot:["Gelecek kartını biraz aç","Kime dikkat etmeliyim?","Ne zaman olacak?"], ruya:["Bu rüya hayırlı mı?","Rüyamdaki kişi kim olabilir?","Ne yapmam lazım?"],
-  yildizname:["Hangi işler bana uğurlu?","Gönül işlerim nasıl?","Bu yıl neye dikkat edeyim?"], ask:["Güçlü yanımız ne?","Nelere dikkat edelim?","Bu bağı ne güçlendirir?"], niyet:["Ne zaman olur?","Neyi değiştirmeliyim?","Başka ne görüyorsun?"] };
+const ONERI = { kahve:["Şu yolu biraz aç","O harf kimi gösteriyor?","Ne zaman olacak?","Kısmetim nereden gelecek?","O kuş ne haber getiriyor?","Nelere dikkat edeyim?"], el:["Kalp çizgimi biraz daha aç","Önümüzdeki yıl nasıl geçer?","Para çizgim ne diyor?","İş hayatım nasıl gider?","Güçlü yanım ne?","Kader çizgim ne söylüyor?"],
+  tarot:["Gelecek kartını biraz aç","Kime dikkat etmeliyim?","Ne zaman olacak?","Şimdi kartı bana ne diyor?","Hangi kart en önemli?","Ne yapmalıyım?"], ruya:["Bu rüya hayırlı mı?","Rüyamdaki kişi kim olabilir?","Ne yapmam lazım?","Bu rüyayı neden gördüm?","Rüyamdaki yer ne anlama geliyor?","İyiye mi işaret?"],
+  yildizname:["Hangi işler bana uğurlu?","Gönül işlerim nasıl?","Bu yıl neye dikkat edeyim?"], ask:["Güçlü yanımız ne?","Nelere dikkat edelim?","Bu bağı ne güçlendirir?"], niyet:["Ne zaman olur?","Neyi değiştirmeliyim?","Başka ne görüyorsun?","Önümdeki engel ne?","Kim yardım eder?","Şartı ne?"] };
 async function sohbetSor(soru){
   const x = sonFal; if(!x) return;
   if(await bakimKontrol()) throw new Error("Bakımdayız 🛠️ " + (+bakim.dk > 0 ? `Yaklaşık ${Math.round(+bakim.dk)} dakika sonra tekrar sor.` : "Birazdan tekrar sor."));
@@ -948,7 +949,7 @@ function sohbetCiz(){
   const f = FALCILAR[x.falci], m = x.sohbet || [], kalan = SORU_SINIRI - m.length;
   k.innerHTML = `<div class="kart"><h2>${yonelme(f.ad.split(" ").pop())} sor</h2>
     <div class="baloncuklar">${m.map(y => `<div class="bal ben"></div><div class="bal o">${portre(x.falci)}<div></div></div>`).join("")}</div>
-    ${kalan > 0 ? `<div class="oneri">${(m.length ? [] : ONERI[x.tur]||[]).map(o=>`<button>${o}</button>`).join("")}</div>
+    ${kalan > 0 ? `<div class="oneri">${(m.length ? [] : (x.oneri = x.oneri || [...(ONERI[x.tur]||[])].sort(() => Math.random() - .5).slice(0,3))).map(o=>`<button>${o}</button>`).join("")}</div>
       <div class="sor-satir"><textarea id="soru" rows="2" maxlength="400" placeholder="Falınla ilgili merak ettiğini sor ya da derdini anlat"></textarea><button class="btn" id="sor-btn" style="width:auto;margin:0;padding:0 18px">Sor</button></div>
       <p class="ipucu">Bu fal için ${kalan} sorun kaldı.</p>` : `<p class="ipucu">Bu falın sohbeti burada tamamlandı. İstediğin zaman yine gel.</p>`}
     <div id="sohbet-hata"></div>${m.some(y => krizMi(y.s)) ? yardimKarti() : ""}</div>`;
