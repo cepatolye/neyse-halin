@@ -143,6 +143,9 @@ textarea{min-height:110px;resize:vertical}
   .sahne *,.sahne>svg,.sahne-p,.konusuyor svg.p,.konusuyor .p .agiz{animation:none!important}
   .sahne .gec,.sahne .yuksel,.sahne .yuz,.sahne path.isik,.sahne .guvercin{opacity:.8}.sahne .ciz{stroke-dashoffset:0}
 }
+.bakim{background:#fff3e2;border:2px solid var(--bakir);border-radius:16px;padding:14px 16px;margin:12px 0;font-size:16px;line-height:1.5;color:var(--kahve)}
+.bakim b{font-family:Lora,serif;font-size:19px;display:block;margin-bottom:4px}
+@media (prefers-color-scheme: dark){.bakim{background:#2a1e15}}
 /* sonuç */
 .kagit{background:var(--kag);border:1px solid var(--cizgi);border-radius:18px;overflow:hidden;margin:12px 0}
 .kagit .ic{padding:16px 18px 20px}
@@ -219,6 +222,7 @@ nav button.aktif{color:var(--kahve);background:#f3e2cc}
   <div id="tuttu-alani"></div>
 
   <!-- 0: ana -->
+  <div id="bakim" class="bakim gizli" role="status"></div>
   <div id="adim-0">
     <div class="vitrin">
       <svg viewBox="0 0 200 150" width="200" height="150" aria-hidden="true">
@@ -307,7 +311,7 @@ nav button.aktif{color:var(--kahve);background:#f3e2cc}
       <p>Görüş ve önerin için: <a href="mailto:cepatolyeapp@gmail.com" style="color:var(--kahve);font-weight:700">cepatolyeapp@gmail.com</a> · Instagram: <a href="https://instagram.com/neysehalinapp" target="_blank" rel="noopener" style="color:var(--kahve);font-weight:700">@neysehalinapp</a></p>
     </div>
   </div>
-  <p class="uyari">Sürüm 28 · Neyse Halin eğlence amaçlıdır. Fallar yapay zekayla yorumlanır; sağlık, hukuk ya da para kararlarını fala göre vermeyin.<br>Rüya tabiri ve yıldızname gelenekten derlenmiş yorumlardır, dinî hüküm değildir.</p>
+  <p class="uyari">Sürüm 29 · Neyse Halin eğlence amaçlıdır. Fallar yapay zekayla yorumlanır; sağlık, hukuk ya da para kararlarını fala göre vermeyin.<br>Rüya tabiri ve yıldızname gelenekten derlenmiş yorumlardır, dinî hüküm değildir.</p>
 </section>
 </main>
 
@@ -694,13 +698,24 @@ async function sor(p){
   if(o.hata==="tavan") throw new Error("Bugün falcıların önünde çok sıra var, günün kotası doldu. Yarın yine gel ☕");
   if(o.hata==="buyuk") throw new Error("Fotoğraflar çok büyük geldi. Daha az ya da daha küçük fotoğrafla dene ☕");
   if(r.status===429) throw new Error("Falcılar şu an çok yoğun, biraz sonra tekrar dene ☕");
+  if(r.status===503) throw new Error("Kısa bir bakım ya da teknik sorun var. Birkaç dakika sonra tekrar dene ☕");
   const e = new Error("Falcılar şu an cevap veremiyor. Biraz sonra tekrar dene ☕"); e.ayrinti = o.ayrinti || ("HTTP " + r.status); throw e;
 }
 
+// ---------------------------------------------------------------- bakım anahtarı (bakim.json: {"bakim":true,"dk":15})
+let bakim = null;
+const bakimYazi = () => `<b>Bakımdayız 🛠️</b>${bakim && bakim.mesaj ? esc(String(bakim.mesaj).slice(0,200)) : "Falcılar kısa bir mola verdi."} ${bakim && +bakim.dk > 0 ? `Yaklaşık <b style="display:inline;font-size:inherit">${Math.round(+bakim.dk)} dakika</b> sonra tekrar dene.` : "Birazdan tekrar dene."}`;
+async function bakimKontrol(){
+  try{ const r = await fetch("bakim.json?t=" + Date.now(), {cache:"no-store"}); const o = await r.json(); bakim = o && o.bakim === true ? o : null; }catch(e){}
+  const k = $("#bakim"); if(k){ k.innerHTML = bakim ? bakimYazi() : ""; k.classList.toggle("gizli", !bakim); }
+  return bakim;
+}
+document.addEventListener("visibilitychange", () => { if(!document.hidden) bakimKontrol(); });
 // ---------------------------------------------------------------- fala bak
 let sonFal = null, krizFal = false, istekNo = 0;
 $("#bak").onclick = async () => {
   $("#hata").innerHTML = "";
+  if(await bakimKontrol()){ $("#hata").innerHTML = `<div class="bakim">${bakimYazi()}</div>`; return; }
   krizFal = krizMi([($("#niyet")||{}).value, ($("#ruya")||{}).value].join(" "));
   const e = eksikMi(); if(e){ $("#hata").innerHTML = `<div class="hata">${e}</div>`; return; }
   const f = FALCILAR[durum.falci];
@@ -850,6 +865,7 @@ const ONERI = { kahve:["Şu yolu biraz aç","O harf kimi gösteriyor?","Ne zaman
   yildizname:["Hangi işler bana uğurlu?","Gönül işlerim nasıl?","Bu yıl neye dikkat edeyim?"], niyet:["Ne zaman olur?","Neyi değiştirmeliyim?","Başka ne görüyorsun?"] };
 async function sohbetSor(soru){
   const x = sonFal; if(!x) return;
+  if(await bakimKontrol()) throw new Error("Bakımdayız 🛠️ " + (+bakim.dk > 0 ? `Yaklaşık ${Math.round(+bakim.dk)} dakika sonra tekrar sor.` : "Birazdan tekrar sor."));
   x.sohbet = x.sohbet || [];
   const veri = { mod:"sohbet", cihaz:cihazNo(), tur:x.tur, falci:x.falci, ad:(ls("ayar")||{}).ad || "", fal:x.metin,
     gecmis:x.sohbet.map(m => ({ s:m.s, c:m.c })), soru, son: x.sohbet.length === SORU_SINIRI-1 };
@@ -987,7 +1003,7 @@ function falTemizle(x){
   try{ const g = gecmis(); if(Array.isArray(g)){ const t = g.map(falTemizle).filter(Boolean); if(t.length !== g.length) ls("gecmis", t); } else ls("gecmis", []); }catch(e){ ls("gecmis", []); }
   try{ navigator.storage && navigator.storage.persist && navigator.storage.persist(); }catch(e){}
   { const ay = ls("ayar")||{}; if(ay.ozelAnahtar || ay.model){ delete ay.ozelAnahtar; delete ay.model; ls("ayar", ay); } ls("model", null); }
-  arayuzKur(); secimCiz(); tuttuCiz(); adimGit(0);
+  arayuzKur(); secimCiz(); tuttuCiz(); adimGit(0); bakimKontrol();
 })();
 </script>
 </body>
