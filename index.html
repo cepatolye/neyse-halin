@@ -311,7 +311,7 @@ nav button.aktif{color:var(--kahve);background:#f3e2cc}
       <p>Görüş ve önerin için: <a href="mailto:cepatolyeapp@gmail.com" style="color:var(--kahve);font-weight:700">cepatolyeapp@gmail.com</a> · Instagram: <a href="https://instagram.com/neysehalinapp" target="_blank" rel="noopener" style="color:var(--kahve);font-weight:700">@neysehalinapp</a></p>
     </div>
   </div>
-  <p class="uyari">Sürüm 29 · Neyse Halin eğlence amaçlıdır. Fallar yapay zekayla yorumlanır; sağlık, hukuk ya da para kararlarını fala göre vermeyin.<br>Rüya tabiri ve yıldızname gelenekten derlenmiş yorumlardır, dinî hüküm değildir.</p>
+  <p class="uyari">Sürüm 30 · Neyse Halin eğlence amaçlıdır. Fallar yapay zekayla yorumlanır; sağlık, hukuk ya da para kararlarını fala göre vermeyin.<br>Rüya tabiri ve yıldızname gelenekten derlenmiş yorumlardır, dinî hüküm değildir.</p>
 </section>
 </main>
 
@@ -995,6 +995,37 @@ function falTemizle(x){
     ...(Array.isArray(x.kartlar) ? { kartlar: x.kartlar.filter(k => TAROT.includes(k)).slice(0,3) } : {}),
     ...(Array.isArray(x.sohbet) ? { sohbet: x.sohbet.slice(0,5).map(m => ({ s:str(m&&m.s,400), c:str(m&&m.c,4000), t:Number(m&&m.t)||0 })) } : {}) };
 }
+
+// ---------------------------------------------------------------- kurulum (PWA)
+let kurOlay = null, kurIstek = false;
+function kurGoster(){ kurIstek = true; kurGuncelle(); }
+function kurGuncelle(){ const kapali = Date.now() - (ls("kurKapat")||0) < 7*864e5;
+  $("#kur-kart").classList.toggle("gizli", !kurIstek || kapali || kuruluMu() || adim !== 0); }
+$("#kur-kapat").onclick = () => { ls("kurKapat", Date.now()); kurGuncelle(); };
+const kuruluMu = () => matchMedia("(display-mode: standalone)").matches || navigator.standalone;
+if("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(()=>{});
+window.addEventListener("beforeinstallprompt", e => { e.preventDefault(); kurOlay = e; if(!kuruluMu()) kurGoster(); });
+window.addEventListener("appinstalled", () => $("#kur-kart").classList.add("gizli"));
+const ios = /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+if(ios && !kuruluMu()){ kurGoster(); }
+const KUR_YARDIM = () => ios ? "Safari'de alttaki <b>Paylaş</b> düğmesine (kutudan çıkan ok), sonra <b>Ana Ekrana Ekle</b>'ye bas."
+  : "Chrome'da sağ üstteki <b>⋮</b> (üç nokta) menüsünden <b>Ana ekrana ekle</b> ya da <b>Uygulamayı yükle</b>'ye bas.";
+async function kurBas(hedef){
+  if(kuruluMu()){ hedef.innerHTML = "Neyse Halin zaten telefonunda kurulu ☕"; return; }
+  if(kurOlay){ kurOlay.prompt(); const c = await kurOlay.userChoice; kurOlay = null;
+    if(c.outcome==="accepted"){ $("#kur-kart").classList.add("gizli"); hedef.innerHTML = "Kuruldu, ana ekranında ☕"; } return; }
+  hedef.innerHTML = KUR_YARDIM() + " Böylece falların da kaybolmaz.";
+}
+$("#kur").onclick = () => kurBas($("#kur-yazi"));
+const SITE_TAM = "https://cepatolye.github.io/neyse-halin/";
+async function tavsiye(hedef){ olay("tavsiye");
+  const yazi = "Ben Neyse Halin'de fal baktırdım, sen de bak ☕ Kahve, el, tarot, rüya tabiri. Ücretsiz, üyelik yok:";
+  if(navigator.share){ try{ await navigator.share({ title:"Neyse Halin", text:yazi, url:SITE_TAM }); return; }catch(e){ if(e.name === "AbortError") return; } }
+  window.open("https://wa.me/?text=" + encodeURIComponent(yazi + " " + SITE_TAM), "_blank");
+  if(hedef) hedef.textContent = "WhatsApp açılmazsa bu adresi gönder: " + SITE_TAM;
+}
+document.querySelectorAll("[data-tavsiye]").forEach(b => { b.innerHTML = ik("paylas") + "<span>Tavsiye et</span>"; b.onclick = () => tavsiye($("#" + b.dataset.tavsiye)); });
+document.querySelectorAll("[data-kur]").forEach(b => { b.innerHTML = ik("kur") + "<span>Ana ekrana ekle</span>"; b.onclick = () => kurBas($("#" + b.dataset.kur)); });
 
 // ---------------------------------------------------------------- açılış
 (function(){
