@@ -103,6 +103,7 @@ async function isle(req, env, ctx) {
     let t = { n: 0 }; try { t = JSON.parse((await env.SAYAC.get("t:" + g)) || '{"n":0}'); } catch (e) {}
     return yanit({ gun: g, ...t, tavan: TOPLAM_GUNLUK });
   }
+  if (req.method === "GET" && url.pathname === "/ozet") return ozet(env, req, yanit);
   if (req.method !== "POST" || !["/fal", "/ses"].includes(url.pathname)) return yanit({ hata: "yok" }, 404);
   if (!izin) return yanit({ hata: "izin" }, 403);
   let b; try { b = await req.json(); } catch (e) { return yanit({ hata: "bozuk" }, 400); }
@@ -138,7 +139,9 @@ async function isle(req, env, ctx) {
   const govde = kur.govde;
 
   const ck = `${sohbet ? "s" : "c"}:${g}:${cihaz}`, tk = `t:${g}`, hak = sohbet ? SOHBET_GUNLUK : CIHAZ_GUNLUK;
-  const [cs, ts] = await Promise.all([env.SAYAC.get(ck), env.SAYAC.get(tk)]);
+  const test = cihaz.startsWith("deneme-"); // GitHub Actions denemeleri istatistiğe girmez
+  const uk = `u:${cihaz}`;
+  const [cs, ts, us] = await Promise.all([env.SAYAC.get(ck), env.SAYAC.get(tk), sohbet || test ? "1" : env.SAYAC.get(uk)]);
   const cn = +(cs || 0); let top; try { top = JSON.parse(ts || "{}"); } catch (e) { top = {}; }
   top.n = top.n || 0; top.sohbet = top.sohbet || 0; top.tur = top.tur || {}; top.falci = top.falci || {};
   if (cn >= hak) return yanit({ hata: "limit", hak, mod: sohbet ? "sohbet" : "fal" }, 429);
@@ -154,12 +157,56 @@ async function isle(req, env, ctx) {
   // Hak sadece gerçek bir cevap geldiyse düşer
   const tur = kur.tur, falci = kur.falci;
   if (sohbet) top.sohbet++;
-  else { top.n++; top.tur[tur] = (top.tur[tur] || 0) + 1; top.falci[falci] = (top.falci[falci] || 0) + 1; }
-  ctx.waitUntil(Promise.all([
-    env.SAYAC.put(ck, String(cn + 1), { expirationTtl: 172800 }).catch(() => {}),
-    env.SAYAC.put(tk, JSON.stringify(top)).catch(() => {})
-  ]));
+  else {
+    top.n++; top.tur[tur] = (top.tur[tur] || 0) + 1; top.falci[falci] = (top.falci[falci] || 0) + 1;
+    if (cn === 0) top.kisi = (top.kisi || 0) + 1;      // bugün fal baktıran farklı telefon
+    if (!us) top.yeni = (top.yeni || 0) + 1;           // ilk kez gelen telefon
+  }
+  const yaz = [env.SAYAC.put(ck, String(cn + 1), { expirationTtl: 172800 }).catch(() => {})];
+  if (!test) yaz.push(env.SAYAC.put(tk, JSON.stringify(top)).catch(() => {}));
+  if (!us) yaz.push(env.SAYAC.put(uk, g).catch(() => {}));
+  ctx.waitUntil(Promise.all(yaz));
   return yanit({ metin, bitti: aday?.finishReason || "", kalan: hak - cn - 1 });
+}
+
+// ---------------------------------------------------------------- özet (toplam istatistik)
+const AD = { fatos: "Fatoş", elaldi: "Hoca Elaldı", haticegul: "Hatice Gül", telve: "Telve Teyze", kadir: "Kadir", mualla: "Mualla", sevda: "Sevda" };
+async function hepsi(env, prefix) {
+  const ad = []; let cursor;
+  for (let i = 0; i < 20; i++) {
+    const r = await env.SAYAC.list({ prefix, cursor });
+    ad.push(...r.keys.map(k => k.name));
+    if (r.list_complete) break; cursor = r.cursor;
+  }
+  return ad;
+}
+async function ozet(env, req, yanit) {
+  const [gunler, kisiler] = await Promise.all([hepsi(env, "t:"), hepsi(env, "u:")]);
+  const son = gunler.sort().slice(-90);
+  const veriler = await Promise.all(son.map(k => env.SAYAC.get(k).then(v => { try { return JSON.parse(v || "{}"); } catch (e) { return {}; } })));
+  const o = { fal: 0, sohbet: 0, telefon: kisiler.length, tur: {}, falci: {}, gunler: [] };
+  son.forEach((k, i) => {
+    const t = veriler[i]; const n = (t.n || 0) - ((t.tur || {}).deneme || 0), s = t.sohbet || 0;
+    o.fal += n; o.sohbet += s;
+    for (const [a, v] of Object.entries(t.tur || {})) if (a !== "deneme") o.tur[a] = (o.tur[a] || 0) + v;
+    for (const [a, v] of Object.entries(t.falci || {})) if (a !== "deneme") o.falci[a] = (o.falci[a] || 0) + v;
+    o.gunler.push({ gun: k.slice(2), fal: n, sohbet: s, kisi: t.kisi ?? null, yeni: t.yeni ?? null });
+  });
+  if (!(req.headers.get("Accept") || "").includes("text/html")) return yanit(o);
+  const e = x => String(x).replace(/[&<>]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;" })[c]);
+  const sat = (obj, ad = {}) => Object.entries(obj).sort((a, b) => b[1] - a[1]).map(([a, v]) => `<tr><td>${e(ad[a] || a)}</td><td>${v}</td></tr>`).join("");
+  const gun = o.gunler.slice().reverse().map(d => `<tr><td>${d.gun}</td><td>${d.fal}</td><td>${d.sohbet}</td><td>${d.kisi ?? "–"}</td><td>${d.yeni ?? "–"}</td></tr>`).join("");
+  const html = `<!doctype html><html lang="tr"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Neyse Halin · Sayaç</title>
+<style>body{font:16px system-ui,sans-serif;background:#f6ebdc;color:#4a2a14;margin:0;padding:18px}h1{font-size:22px;margin:0 0 14px}h2{font-size:16px;margin:22px 0 8px}
+.k{display:flex;gap:10px;flex-wrap:wrap}.k div{background:#fff8ef;border:1px solid #e2cfb6;border-radius:12px;padding:12px 14px;flex:1;min-width:90px}.k b{display:block;font-size:28px;color:#b87333}
+table{width:100%;border-collapse:collapse;background:#fff8ef;border-radius:12px;overflow:hidden}td,th{padding:8px 10px;border-bottom:1px solid #eadbc6;text-align:left}th{background:#2b5d7a;color:#fff;font-weight:600}td:not(:first-child),th:not(:first-child){text-align:right}small{color:#8a6a50}</style>
+<h1>☕ Neyse Halin · Sayaç</h1>
+<div class="k"><div><b>${o.fal}</b>fal</div><div><b>${o.sohbet}</b>sohbet sorusu</div><div><b>${o.telefon}</b>farklı telefon</div></div>
+<h2>Gün gün</h2><table><tr><th>Gün</th><th>Fal</th><th>Sohbet</th><th>Kişi</th><th>Yeni</th></tr>${gun}</table>
+<h2>Fal türleri</h2><table>${sat(o.tur, { kahve: "Kahve", el: "El", yildizname: "Yıldızname", ruya: "Rüya", tarot: "Tarot", niyet: "Niyet" }) || "<tr><td>Henüz yok</td></tr>"}</table>
+<h2>Falcılar</h2><table>${sat(o.falci, AD) || "<tr><td>Henüz yok</td></tr>"}</table>
+<p><small>"Farklı telefon" ve "kişi/yeni" sütunları 15 Aralık 2026'dan itibaren sayılıyor; önceki günlerde "–". Deneme istekleri sayılmaz.</small></p></html>`;
+  return new Response(html, { headers: { "Content-Type": "text/html; charset=utf-8", "Cache-Control": "no-store" } });
 }
 
 export default {
