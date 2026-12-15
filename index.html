@@ -297,7 +297,7 @@ nav button.aktif{color:var(--kahve);background:#f3e2cc}
     <select id="hiz"><option value="0.9">Yavaş</option><option value="1" selected>Normal</option><option value="1.15">Hızlı</option></select>
     <button class="btn" id="ayar-kaydet">Kaydet</button>
     <h2 style="margin-top:22px">Fallarım</h2>
-    <p class="ipucu">Falların sadece bu telefonda durur. Tarayıcıyı temizlersen ya da telefon değiştirirsen silinir.</p>
+    <p class="ipucu">Falların ve falcıyla konuşmaların sadece bu telefonda durur. Tarayıcıyı temizlersen ya da telefon değiştirirsen silinir. Bir falı tek başına silmek için falı aç, en alttaki "Bu falı sil"e dokun.</p>
     <button class="btn ikincil" id="gecmis-sil">Bütün fallarımı sil</button>
     <h2 style="margin-top:22px">Paylaş ve kur</h2>
     <div class="satir"><button class="btn ikincil" data-tavsiye="ayar-not"></button><button class="btn ikincil" data-kur="ayar-not"></button></div>
@@ -311,7 +311,7 @@ nav button.aktif{color:var(--kahve);background:#f3e2cc}
       <p>Görüş ve önerin için: <a href="mailto:cepatolyeapp@gmail.com" style="color:var(--kahve);font-weight:700">cepatolyeapp@gmail.com</a> · Instagram: <a href="https://instagram.com/neysehalinapp" target="_blank" rel="noopener" style="color:var(--kahve);font-weight:700">@neysehalinapp</a></p>
     </div>
   </div>
-  <p class="uyari">Sürüm 30 · Neyse Halin eğlence amaçlıdır. Fallar yapay zekayla yorumlanır; sağlık, hukuk ya da para kararlarını fala göre vermeyin.<br>Rüya tabiri ve yıldızname gelenekten derlenmiş yorumlardır, dinî hüküm değildir.</p>
+  <p class="uyari">Sürüm 31 · Neyse Halin eğlence amaçlıdır. Fallar yapay zekayla yorumlanır; sağlık, hukuk ya da para kararlarını fala göre vermeyin.<br>Rüya tabiri ve yıldızname gelenekten derlenmiş yorumlardır, dinî hüküm değildir.</p>
 </section>
 </main>
 
@@ -418,7 +418,7 @@ function portre(k, konus){
 }
 // ---------------------------------------------------------------- bekleme sahneleri (animasyonlu fal)
 const AGIZ = { fatos:58.5, elaldi:57.6, haticegul:58.3, telve:58.6, kadir:60.6, mualla:58.6, sevda:58 };
-function sahne(tur, falci){
+function sahneIc(tur){
   const u = ++_pn;
   const disk = (a, b) => `<defs><radialGradient id="sz${u}" cx="50%" cy="40%" r="65%"><stop offset="0" stop-color="${a}"/><stop offset="1" stop-color="${b}"/></radialGradient><clipPath id="sk${u}"><circle cx="100" cy="100" r="96"/></clipPath></defs><circle cx="100" cy="100" r="96" fill="url(#sz${u})"/>`;
   const yildiz = (n, s=1) => Array.from({length:n}, (_, i) => { const a = (i*137.5)%360, r = 30 + (i*53)%62;
@@ -472,10 +472,12 @@ function sahne(tur, falci){
       <path class="isik" d="M70 170 V87 Q70 55 100 55 Q130 55 130 87 V170Z" fill="url(#nk${u})"/>
       <g class="kapi"><path d="M70 170 V87 Q70 55 100 55 Q130 55 130 87 V170Z" fill="#7a4a2a" stroke="#3a2010" stroke-width="1.5"/><path d="M80 160 V96 Q80 72 100 70 M120 160 V96 Q120 72 100 70" fill="none" stroke="#5a3420" stroke-width="2"/><circle cx="122" cy="122" r="3" fill="#d9a066"/></g>
       <path d="M40 172 H160" stroke="#d9a066" stroke-width="2" opacity=".6"/>
-      <g class="guvercin"><path d="M0 0 Q-6 -9 -14 -11 Q-8 -3 -6 1 Q-12 2 -16 6 Q-6 7 0 4 Q6 6 12 2 L16 -1 L12 -2 Q8 -4 4 -2 Q2 -8 -2 -14 Q0 -6 0 0Z" fill="#fffaf3"/></g>`;
+      <g class="guvercin" transform="translate(150 54)"><path d="M0 0 Q-6 -9 -14 -11 Q-8 -3 -6 1 Q-12 2 -16 6 Q-6 7 0 4 Q6 6 12 2 L16 -1 L12 -2 Q8 -4 4 -2 Q2 -8 -2 -14 Q0 -6 0 0Z" fill="#fffaf3"/></g>`;
   }
-  return `<div class="sahne"><svg viewBox="0 0 200 200" aria-hidden="true">${ic}</svg><div class="sahne-p">${portre(falci)}</div></div>`;
+  return ic;
 }
+function sahneSvg(tur){ return `<svg viewBox="0 0 200 200" aria-hidden="true">${sahneIc(tur)}</svg>`; }
+function sahne(tur, falci){ return `<div class="sahne">${sahneSvg(tur)}<div class="sahne-p">${portre(falci)}</div></div>`; }
 // ziyaret ve olay sayacı (GoatCounter, kişisel veri yok)
 function olay(yol){ try{ if(window.goatcounter && goatcounter.count) goatcounter.count({ path: yol, title: yol, event: true }); }catch(e){} }
 function svgResim(svg, w){
@@ -712,6 +714,7 @@ async function bakimKontrol(){
 }
 document.addEventListener("visibilitychange", () => { if(!document.hidden) bakimKontrol(); });
 // ---------------------------------------------------------------- fala bak
+const AYRILIK_RE = /(eski sevgili|eskim|eski(si|mi)\b|ayrıl|geri dön|barış|terk et|beni bıraktı|unutamıyorum|ghost|aldat|\bex(im|i|e)?\b)/;
 let sonFal = null, krizFal = false, istekNo = 0;
 $("#bak").onclick = async () => {
   $("#hata").innerHTML = "";
@@ -736,11 +739,16 @@ $("#bak").onclick = async () => {
   let ai = 0; const yaz = () => { const e=$("#adim"); if(e){ const m=adimlar[Math.min(ai,adimlar.length-1)]; e.textContent = m.charAt(0).toLocaleUpperCase("tr-TR")+m.slice(1)+"..."; } ai++; };
   yaz(); const zam = setInterval(yaz, durum.tur==="yildizname"?1600:2600);
   try{
-    const metin = await sor(istem());
+    const ist = istem();
+    const hassas = AYRILIK_RE.test(ist.kullanici.toLocaleLowerCase("tr-TR"));
+    let metin = await sor(ist);
+    const pm = metin.match(/^[\s*_]*PAYLA[ŞS][\s*_]*:\s*(.+)$/im);
+    const paylas = pm && !krizFal ? pm[1].replace(/[*_"“”]+/g,"").trim().slice(0,140) : "";
+    if(pm) metin = metin.replace(pm[0], "").trim();
     const m = metin.match(/\n?[\s*_]*ÖZET[\s*_]*:\s*(.+?)\s*$/i);
     const ozet = m ? m[1].replace(/[*_]+/g,"").trim() : metin.replace(/[*_]+/g,"").slice(0,120);
     const temiz = (m ? metin.slice(0, m.index) : metin).replace(/\*\*/g,"").trim();
-    const yeniFal = { id:Date.now(), t:Date.now(), tur:durum.tur, falci:durum.falci, metin:temiz, ozet, tuttu:null, ...(durum.tur==="tarot" ? {kartlar:[...durum.tarot]} : {}) };
+    const yeniFal = { id:Date.now(), t:Date.now(), tur:durum.tur, falci:durum.falci, metin:temiz, ozet, tuttu:null, ...(paylas ? {paylas} : {}), ...(hassas ? {hassas:true} : {}), ...(durum.tur==="tarot" ? {kartlar:[...durum.tarot]} : {}) };
     const g = gecmis(); g.unshift(yeniFal); ls("gecmis", g.slice(0,200));
     clearInterval(zam);
     if(benim !== istekNo) return;          // bu arada başka bir fal açıldı: yeni fal geçmişte bekliyor
@@ -757,7 +765,7 @@ $("#bak").onclick = async () => {
 };
 function sonucCiz(x, anim){
   const f = FALCILAR[x.falci];
-  $("#sonuc").innerHTML = `<div class="kagit"><div class="cini"></div><div class="ic"><div class="ust">${portre(x.falci, true)}<div style="flex:1"><b>${f.ad}</b><div class="ipucu">${TURLER[x.tur].ad} · ${new Date(x.t).toLocaleString("tr-TR",{day:"numeric",month:"long",hour:"2-digit",minute:"2-digit"})}</div></div><button class="ust-dinle" aria-label="Dinle">${ik("ses")}</button></div>${x.kartlar ? `<div class="tarot kucuk">${x.kartlar.map((k,i)=>tarotKart(k,i)).join("")}</div>` : ""}<div class="metin"></div>${anim?'<p class="atla">Hepsini görmek için dokun</p>':''}</div></div>`;
+  $("#sonuc").innerHTML = `<div class="kagit"><div class="cini"></div><div class="ic"><div class="ust">${portre(x.falci, true)}<div style="flex:1"><b>${f.ad}</b><div class="ipucu">${TURLER[x.tur].ad} · ${new Date(x.t).toLocaleString("tr-TR",{day:"numeric",month:"long",hour:"2-digit",minute:"2-digit"})}</div></div><button class="ust-dinle" aria-label="Dinle">${ik("ses")}</button></div>${x.kartlar ? `<div class="tarot kucuk">${x.kartlar.map((k,i)=>tarotKart(k,i)).join("")}</div>` : ""}<div class="metin"></div>${anim?'<p class="atla">Hepsini görmek için dokun</p>':''}<p class="ipucu fal-sil" style="text-align:right;margin:14px 0 0;cursor:pointer;text-decoration:underline">Bu falı sil</p></div></div>`;
   const m = $("#sonuc .metin"); let i = 0;
   x.metin.split(/\n+/).filter(s => s.trim()).forEach(par => { const p = document.createElement("p");
     par.trim().split(/(\s+)/).forEach(w => { if(!w.trim()){ p.appendChild(document.createTextNode(w)); return; }
@@ -768,6 +776,9 @@ function sonucCiz(x, anim){
     $("#sonuc .kagit").onclick = bitir; setTimeout(bitir, i*40+700); }
   $("#sonuc-dugme").classList.remove("gizli"); $("#yeni").classList.remove("gizli");
   $("#dinle").disabled = $("#paylas").disabled = false;
+  const fs = $("#sonuc .fal-sil"); if(fs) fs.onclick = e => { e.stopPropagation();
+    if(!confirm("Bu falı ve falcıyla konuşmalarını silmek istediğine emin misin?")) return;
+    sesDur(); ls("gecmis", gecmis().filter(y => y.id !== x.id)); sonFal = null; $("#sohbet").innerHTML = ""; tuttuCiz(); sekme("gecmis"); };
   const ud = $("#sonuc .ust-dinle"); if(ud) ud.onclick = e => { e.stopPropagation(); $("#dinle").click(); };
   sohbetCiz();
   if(anim && krizFal){ $("#sonuc").insertAdjacentHTML("beforeend", yardimKarti()); krizFal = false; }
@@ -911,34 +922,52 @@ function sohbetCiz(){
 // ---------------------------------------------------------------- paylaşım kartı (Instagram hikâyesi: üst ve alt 250 px boş kalır)
 const SITE = "cepatolye.github.io/neyse-halin";
 function satirla(x, metin, gen){ const out=[]; let s=""; metin.split(/\s+/).forEach(k => { const d = s ? s+" "+k : k; if(x.measureText(d).width > gen && s){ out.push(s); s=k; } else s=d; }); if(s) out.push(s); return out; }
+// falcıya göre kart renkleri: [üst, alt, vurgu, ikincil yazı]
+const KART_RENK = { fatos:["#3a1410","#8c3b2e","#e8b87a","#f0d9c4"], elaldi:["#10211a","#3d5a4c","#e8d6a8","#d6e3d9"], haticegul:["#3a0f1e","#b0465a","#f6c1cb","#fbe3e7"],
+  telve:["#1c140e","#6b4e3a","#d9a066","#ecdcc8"], kadir:["#0f0b1c","#3b2a55","#f3d68a","#e2dcf2"], mualla:["#23091e","#7a2e5a","#e7c06a","#f3dcec"], sevda:["#3a1442","#d0578f","#ffe08a","#ffe3f0"] };
 $("#paylas").onclick = async () => { olay("paylas");
   if(!sonFal) return;
   const fal = sonFal, f = FALCILAR[fal.falci], W=1080, H=1920, c=document.createElement("canvas"); c.width=W; c.height=H;
   const x = c.getContext("2d"); try{ await document.fonts.ready; }catch(e){}
-  const gr = x.createLinearGradient(0,0,0,H); gr.addColorStop(0,"#2b1a12"); gr.addColorStop(1,"#5a3a28"); x.fillStyle=gr; x.fillRect(0,0,W,H);
+  const R = KART_RENK[fal.falci] || KART_RENK.fatos;
+  const gr = x.createLinearGradient(0,0,0,H); gr.addColorStop(0,R[0]); gr.addColorStop(1,R[1]); x.fillStyle=gr; x.fillRect(0,0,W,H);
+  // yıldız tozu
+  for(let i=0;i<90;i++){ const sx=(i*397)%W, sy=(i*631)%H, r=1+(i%3); x.globalAlpha=.10+(i%5)*.05; x.fillStyle=R[2]; x.beginPath(); x.arc(sx,sy,r,0,7); x.fill(); }
+  x.globalAlpha=1;
+  // çini şerit (üst ve alt)
+  const serit = yy => { x.fillStyle=R[2]; x.globalAlpha=.55; for(let i=0;i<W;i+=54){ x.save(); x.translate(i+27,yy); x.rotate(Math.PI/4); x.strokeStyle=R[2]; x.lineWidth=3; x.strokeRect(-9,-9,18,18); x.restore(); x.beginPath(); x.arc(i+54,yy,4,0,7); x.fill(); } x.globalAlpha=1; };
+  serit(250); serit(1835);
   x.textAlign="center";
-  x.fillStyle="#f6ecdf"; x.font="bold 78px Lora, serif"; x.fillText("Neyse Halin", W/2, 330);
-  x.fillStyle="#d9a066"; x.font="italic 44px Lora, serif"; x.fillText("çıksın falın", W/2, 392);
-  const pim = await svgResim(portre(fal.falci), 240); if(pim) x.drawImage(pim, W/2-120, 430, 240, 240);
+  x.fillStyle="#fff8ee"; x.font="bold 76px Lora, serif"; x.fillText("Neyse Halin", W/2, 340);
+  x.fillStyle=R[2]; x.font="italic 42px Lora, serif"; x.fillText("çıksın falın", W/2, 398);
+  // sahne madalyonu + portre
+  const hale = x.createRadialGradient(W/2,600,60,W/2,600,330); hale.addColorStop(0,R[2]+"55"); hale.addColorStop(1,R[2]+"00"); x.fillStyle=hale; x.fillRect(0,260,W,700);
+  const sim = await svgResim(sahneSvg(fal.tur), 360); if(sim) x.drawImage(sim, W/2-180, 430, 360, 360);
+  const pim = await svgResim(portre(fal.falci), 150);
+  if(pim){ x.fillStyle="#fff8ee"; x.beginPath(); x.arc(W/2+150, 740, 82, 0, 7); x.fill(); x.drawImage(pim, W/2+75, 665, 150, 150); }
   const ad = (ls("ayar")||{}).ad;
-  x.fillStyle="#f6ecdf"; x.font="bold 54px Nunito, sans-serif"; x.fillText(f.ad, W/2, 735);
-  x.fillStyle="#cdb9a6"; x.font="40px Nunito, sans-serif";
+  x.fillStyle="#fff8ee"; x.font="bold 56px Nunito, sans-serif"; x.fillText(f.ad, W/2, 880);
+  x.fillStyle=R[3]; x.font="40px Nunito, sans-serif";
   const tn = {kahve:"kahve falı", el:"el falı", tarot:"tarot falı", ruya:"rüya tabiri", yildizname:"yıldıznamesi", niyet:"niyet falı"}[fal.tur] || TURLER[fal.tur].ad;
-  x.fillText(ad ? tamlayan(ad) + " " + tn : tn.charAt(0).toLocaleUpperCase("tr-TR") + tn.slice(1), W/2, 792);
-  let y = 850;
-  if(fal.kartlar && fal.kartlar.length){ x.fillStyle="#d9a066"; x.font="600 36px Nunito, sans-serif"; x.fillText(fal.kartlar.join("  ·  "), W/2, y); y += 50; }
-  x.strokeStyle="#b87333"; x.lineWidth=2; x.beginPath(); x.moveTo(W/2-120, y); x.lineTo(W/2+120, y); x.stroke(); y += 90;
-  x.fillStyle="#fffaf3"; x.font="italic 60px Lora, serif";
-  const oz = satirla(x, "“" + (fal.ozet || "").replace(/[.\s]+$/,"") + "”", 880).slice(0,5);
-  oz.forEach((l,i) => x.fillText(l, W/2, y + i*80)); y += oz.length*80 + 50;
-  const cum = (fal.metin.match(/[^.!?…]+[.!?…]+/g) || [fal.metin]).map(t=>t.trim()).filter(Boolean);
-  const son = cum.slice(-2).join(" ");
-  x.fillStyle="#e9d6bf"; x.font="40px Lora, serif";
-  const ss = satirla(x, son, 860), sig = Math.max(0, Math.floor((1600 - y) / 58));
-  ss.slice(0, sig).forEach((l,i) => x.fillText(l + (i===sig-1 && ss.length>sig ? "…" : ""), W/2, y + i*58));
-  x.fillStyle="#d9a066"; x.font="bold 42px Nunito, sans-serif"; x.fillText("Sen de baktır", W/2, 1630);
-  x.fillStyle="#f6ecdf"; x.font="38px Nunito, sans-serif"; x.fillText(SITE, W/2, 1682);
-  x.fillStyle="#d9a066"; x.font="34px Nunito, sans-serif"; x.fillText("@neysehalinapp", W/2, 1730);
+  x.fillText(ad ? tamlayan(ad) + " " + tn : tn.charAt(0).toLocaleUpperCase("tr-TR") + tn.slice(1), W/2, 938);
+  let y = 990;
+  if(fal.kartlar && fal.kartlar.length){ x.fillStyle=R[2]; x.font="600 34px Nunito, sans-serif"; x.fillText(fal.kartlar.join("  ·  "), W/2, y); y += 46; }
+  x.strokeStyle=R[2]; x.lineWidth=2; x.beginPath(); x.moveTo(W/2-120, y); x.lineTo(W/2+120, y); x.stroke(); y += 100;
+  x.fillStyle="#fffaf3"; x.font="italic 64px Lora, serif";
+  const soz = (fal.paylas || fal.ozet || "").replace(/[.\s]+$/,"");
+  const oz = satirla(x, "“" + soz + "”", 900).slice(0,5);
+  oz.forEach((l,i) => x.fillText(l, W/2, y + i*84)); y += oz.length*84 + 40;
+  if(!fal.paylas){   // eski fallar: son cümleler
+    const cum = (fal.metin.match(/[^.!?…]+[.!?…]+/g) || [fal.metin]).map(t=>t.trim()).filter(Boolean);
+    x.fillStyle=R[3]; x.font="40px Lora, serif";
+    const ss = satirla(x, cum.slice(-2).join(" "), 860), sig = Math.max(0, Math.floor((1560 - y) / 58));
+    ss.slice(0, sig).forEach((l,i) => x.fillText(l + (i===sig-1 && ss.length>sig ? "…" : ""), W/2, y + i*58));
+  } else { x.fillStyle=R[3]; x.font="italic 38px Lora, serif"; x.fillText("— " + f.ad, W/2, y + 10); }
+  // alt: davet
+  x.fillStyle=R[2]; x.beginPath(); x.roundRect ? x.roundRect(W/2-250, 1592, 500, 84, 42) : x.rect(W/2-250, 1592, 500, 84); x.fill();
+  x.fillStyle=R[0]; x.font="bold 40px Nunito, sans-serif"; x.fillText("Sen de baktır ☕", W/2, 1648);
+  x.fillStyle="#fff8ee"; x.font="36px Nunito, sans-serif"; x.fillText(SITE, W/2, 1726);
+  x.fillStyle=R[2]; x.font="32px Nunito, sans-serif"; x.fillText("@neysehalinapp", W/2, 1770);
   const blob = await new Promise(ok => c.toBlob(ok, "image/png"));
   const dosya = new File([blob], "neyse-halin-falim.png", {type:"image/png"});
   const yazi = "Neyse halin, çıksın falın ☕ Sen de baktır: https://" + SITE + "/";
@@ -953,6 +982,15 @@ function tuttuCiz(){
   const x = g.find(f => !f.tuttu && !f.sorma && Date.now()-f.t > hafta && f.tur!=="ruya");
   if(!x){ $("#tuttu-alani").innerHTML=""; return; }
   const f = FALCILAR[x.falci];
+  if(x.hassas){
+    $("#tuttu-alani").innerHTML = `<div class="kart tuttu-kart"><div class="ust">${portre(x.falci)}<h2 style="margin:0">${f.ad} soruyor</h2></div>
+      <p>${new Date(x.t).toLocaleDateString("tr-TR",{day:"numeric",month:"long"})} günkü falından beri bir hafta geçti. Nasılsın, kendine vakit ayırabiliyor musun?</p>
+      <div class="satir"><button class="btn ikincil" data-c="iyi">🙂 İyiyim</button><button class="btn ikincil" data-c="idare">🤏 İdare eder</button></div>
+      <p class="ipucu" style="text-align:center">Zor bir dönemdeysen bunu güvendiğin biriyle konuşmak iyi gelir.</p>
+      <p class="ipucu" style="text-align:center;cursor:pointer" data-c="sorma">Bunu sorma</p></div>`;
+    $("#tuttu-alani").querySelectorAll("[data-c]").forEach(b => b.onclick = () => { const g2 = gecmis(), o = g2.find(y=>y.id===x.id); if(o) o.sorma = true; ls("gecmis", g2); tuttuCiz(); });
+    return;
+  }
   $("#tuttu-alani").innerHTML = `<div class="kart tuttu-kart"><div class="ust">${portre(x.falci, true)}<h2 style="margin:0">${f.ad} soruyor</h2></div>
     <p>${new Date(x.t).toLocaleDateString("tr-TR",{day:"numeric",month:"long"})} günkü falında şöyle demiştim: <i>“${esc(x.ozet)}”</i><br>Ne oldu, tuttu mu?</p>
     <div class="satir"><button class="btn ikincil" data-c="tuttu">✅ Tuttu</button><button class="btn ikincil" data-c="belki">🤏 Kısmen</button><button class="btn ikincil" data-c="tutmadi">❌ Tutmadı</button></div>
@@ -991,7 +1029,7 @@ function falTemizle(x){
   const id = Number(x.id), t = Number(x.t); if(!Number.isFinite(id) || !Number.isFinite(t)) return null;
   const str = (v, n) => String(v ?? "").slice(0, n);
   return { id, t, tur:x.tur, falci:x.falci, metin:str(x.metin, 20000), ozet:str(x.ozet, 300),
-    tuttu: ["tuttu","tutmadi","belki"].includes(x.tuttu) ? x.tuttu : null, ...(x.sorma ? {sorma:true} : {}),
+    tuttu: ["tuttu","tutmadi","belki"].includes(x.tuttu) ? x.tuttu : null, ...(x.sorma ? {sorma:true} : {}), ...(x.hassas ? {hassas:true} : {}), ...(x.paylas ? {paylas:str(x.paylas,160)} : {}),
     ...(Array.isArray(x.kartlar) ? { kartlar: x.kartlar.filter(k => TAROT.includes(k)).slice(0,3) } : {}),
     ...(Array.isArray(x.sohbet) ? { sohbet: x.sohbet.slice(0,5).map(m => ({ s:str(m&&m.s,400), c:str(m&&m.c,4000), t:Number(m&&m.t)||0 })) } : {}) };
 }
