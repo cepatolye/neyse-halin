@@ -328,7 +328,7 @@ nav button.aktif{color:var(--kahve);background:#f3e2cc}
       <p>Görüş ve önerin için: <a href="mailto:cepatolyeapp@gmail.com" style="color:var(--kahve);font-weight:700">cepatolyeapp@gmail.com</a> · Instagram: <a href="https://instagram.com/neysehalinapp" target="_blank" rel="noopener" style="color:var(--kahve);font-weight:700">@neysehalinapp</a></p>
     </div>
   </div>
-  <p class="uyari">Sürüm 33 · Neyse Halin eğlence amaçlıdır. Fallar yapay zekayla yorumlanır; sağlık, hukuk ya da para kararlarını fala göre vermeyin.<br>Rüya tabiri ve yıldızname gelenekten derlenmiş yorumlardır, dinî hüküm değildir.</p>
+  <p class="uyari">Sürüm 34 · Neyse Halin eğlence amaçlıdır. Fallar yapay zekayla yorumlanır; sağlık, hukuk ya da para kararlarını fala göre vermeyin.<br>Rüya tabiri ve yıldızname gelenekten derlenmiş yorumlardır, dinî hüküm değildir.</p>
 </section>
 </main>
 
@@ -839,7 +839,9 @@ let okuyor = false, calan = null;
 const sesOnb = {};
 function sesOnbTemizle(keep){ Object.keys(sesOnb).forEach(k => { if(+k !== keep){ sesOnb[k].forEach(p => p && p.then && p.then(URL.revokeObjectURL, ()=>{})); delete sesOnb[k]; } }); }
 let sesOturum = 0;
-function sesDur(){ sesOturum++; okuyor = false; if(calan){ try{ calan.pause(); }catch(e){} const f = calan.onended; if(f) f(); } speechSynthesis.cancel(); dinleYaz(false); }
+// Instagram/Facebook içi tarayıcıda (Android WebView) telefon sesi (speechSynthesis) yok: her yerde korumalı kullan
+const TTS = ("speechSynthesis" in window && "SpeechSynthesisUtterance" in window) ? window.speechSynthesis : null;
+function sesDur(){ sesOturum++; okuyor = false; if(calan){ try{ calan.pause(); }catch(e){} const f = calan.onended; if(f) f(); } try{ TTS && TTS.cancel(); }catch(e){} dinleYaz(false); }
 document.addEventListener("visibilitychange", () => { if(document.hidden && okuyor) sesDur(); });
 function parcala(metin){
   const out = []; let s = "";
@@ -871,7 +873,8 @@ function cal(url){
     calan.playbackRate = parseFloat((ls("ayar")||{}).hiz || 1); calan.play().catch(e => red(e)); });
 }
 function tarayiciOku(parcalar, falci){
-  const sesler = speechSynthesis.getVoices().filter(v => v.lang && v.lang.toLowerCase().startsWith("tr"));
+  if(!TTS){ okuyor = false; dinleYaz(false, "Ses açılamadı"); setTimeout(() => dinleYaz(false), 2500); return; }
+  const sesler = TTS.getVoices().filter(v => v.lang && v.lang.toLowerCase().startsWith("tr"));
   const cumle = parcalar.join(" ").match(/[^.!?…]+[.!?…]*/g) || parcalar;
   dinleYaz(true);
   cumle.forEach((p,i) => {
@@ -879,7 +882,7 @@ function tarayiciOku(parcalar, falci){
     if(sesler.length) u.voice = sesler.find(v=>/female|kadın|yelda|filiz|seda/i.test(v.name)) || sesler[0];
     u.rate = parseFloat((ls("ayar")||{}).hiz || 1); u.pitch = falci==="elaldi"||falci==="kadir" ? 0.85 : 1.05;
     if(i===cumle.length-1) u.onend = () => { okuyor=false; dinleYaz(false); };
-    speechSynthesis.speak(u);
+    TTS.speak(u);
   });
 }
 $("#dinle").onclick = async () => {
@@ -887,7 +890,7 @@ $("#dinle").onclick = async () => {
   if(!sonFal) return;
   const fal = sonFal, parcalar = parcala(fal.metin), benim = ++sesOturum;
   okuyor = true; dinleYaz(true, "Hazırlanıyor…");
-  try{ speechSynthesis.speak(new SpeechSynthesisUtterance("")); }catch(e){}   // iOS: telefon sesinin kilidini dokunuşla aç
+  try{ TTS && TTS.speak(new SpeechSynthesisUtterance("")); }catch(e){}   // iOS: telefon sesinin kilidini dokunuşla aç
   if(!calan) calan = new Audio();
   calan.src = SESSIZ; calan.play().catch(()=>{});        // telefonun ses kilidini dokunuşla aç
   sesOnbTemizle(fal.id);
@@ -909,7 +912,7 @@ $("#dinle").onclick = async () => {
     if(okuyor && sonFal === fal && benim === sesOturum) tarayiciOku(parcalar.slice(i), fal.falci);
   }
 };
-speechSynthesis.onvoiceschanged = () => {};
+if(TTS) TTS.onvoiceschanged = () => {};
 
 // ---------------------------------------------------------------- kriz güvenlik ağı (modelden bağımsız)
 const KRIZ_RE = /(intihar|kendimi öldür|kendimi as|canımı al|ölmek istiyo|ölsem|yaşamak istemiyo|hap içe(ceğim|rek)|anlamı (yok|kalmadı)|dayanamıyorum|kendime zarar|canıma kıy|bitirmek istiyorum|her şeyi bitir|uyanmasam|kaybolmak istiyorum|keşke (hiç )?(doğmasaydım|olmasaydım))/i;
@@ -1102,7 +1105,8 @@ window.addEventListener("beforeinstallprompt", e => { e.preventDefault(); kurOla
 window.addEventListener("appinstalled", () => $("#kur-kart").classList.add("gizli"));
 const ios = /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
 if(ios && !kuruluMu()){ kurGoster(); }
-const KUR_YARDIM = () => ios ? "Safari'de alttaki <b>Paylaş</b> düğmesine (kutudan çıkan ok), sonra <b>Ana Ekrana Ekle</b>'ye bas."
+const uygIci = /Instagram|FBAN|FBAV|FB_IAB|Twitter|TikTok/i.test(navigator.userAgent);
+const KUR_YARDIM = () => uygIci ? "Şu an Instagram'ın içindesin. Sağ üstteki <b>⋯</b> menüsünden <b>Tarayıcıda aç</b>'a bas, sonra orada ana ekrana ekle." : ios ? "Safari'de alttaki <b>Paylaş</b> düğmesine (kutudan çıkan ok), sonra <b>Ana Ekrana Ekle</b>'ye bas."
   : "Chrome'da sağ üstteki <b>⋮</b> (üç nokta) menüsünden <b>Ana ekrana ekle</b> ya da <b>Uygulamayı yükle</b>'ye bas.";
 async function kurBas(hedef){
   if(kuruluMu()){ hedef.innerHTML = "Neyse Halin zaten telefonunda kurulu ☕"; return; }
