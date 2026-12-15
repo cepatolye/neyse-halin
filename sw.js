@@ -1,5 +1,5 @@
 // Neyse Halin: sayfa önce ağdan, olmazsa önbellekten
-const AD = "nh-v2";
+const AD = "nh-v3";
 self.addEventListener("install", e => { self.skipWaiting(); e.waitUntil(caches.open(AD).then(c => c.addAll(["./", "index.html", "manifest.json", "ikon-192.png"]))); });
 self.addEventListener("activate", e => e.waitUntil(self.clients.claim()));
 self.addEventListener("fetch", e => {

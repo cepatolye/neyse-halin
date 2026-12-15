@@ -99,6 +99,48 @@ textarea{min-height:110px;resize:vertical}
 @keyframes buhar{0%{opacity:0;transform:translateY(4px)}40%{opacity:.8}100%{opacity:0;transform:translateY(-8px)}}
 @keyframes don{to{transform:rotate(360deg)}}
 .bekle p{font-family:Lora,serif;font-style:italic;color:var(--kahve);font-size:17px;min-height:48px;margin:18px 0 0;transition:opacity .3s}
+/* animasyonlu bekleme sahnesi */
+.sahne{position:relative;width:230px;height:230px;margin:0 auto}
+.sahne>svg{width:100%;height:100%;filter:drop-shadow(0 6px 18px rgba(74,42,20,.35));animation:sahneGel .6s ease both}
+.sahne-p{position:absolute;right:-6px;bottom:-4px;width:74px;height:74px;border-radius:50%;background:var(--kag);padding:3px;box-shadow:0 4px 12px rgba(0,0,0,.25);animation:nefes 3.2s ease-in-out infinite}
+.sahne-p svg{width:100%;height:100%;display:block}
+.sahne.bitti>svg{animation:sahneBit .7s ease forwards}.sahne.bitti .sahne-p{animation:none;opacity:0;transition:opacity .4s}
+@keyframes sahneGel{from{opacity:0;transform:scale(.85) rotate(-8deg)}to{opacity:1;transform:none}}
+@keyframes sahneBit{40%{transform:scale(1.06);filter:drop-shadow(0 0 28px #ffd98a) brightness(1.25)}100%{opacity:0;transform:scale(1.12);filter:drop-shadow(0 0 40px #ffd98a) brightness(1.6)}}
+@keyframes nefes{50%{transform:translateY(-4px)}}
+.sahne .pirilti{animation:pirilti 3s ease-in-out infinite}
+@keyframes pirilti{0%,100%{opacity:.25}50%{opacity:1}}
+.sahne .telve{transform-origin:100px 100px;animation:don 70s linear infinite}
+.sahne .gec{opacity:0;transform-box:fill-box;transform-origin:center;animation:gec 18s ease-in-out infinite}
+@keyframes gec{0%{opacity:0;transform:scale(.6)}5%{opacity:.9;transform:scale(1.12)}9%{transform:scale(1)}15%{opacity:.9}22%,100%{opacity:.22;transform:scale(1)}}
+.sahne .ciz{stroke-dasharray:100;stroke-dashoffset:100;animation:ciz 8s ease-in-out infinite}
+@keyframes ciz{0%{stroke-dashoffset:100;opacity:1}18%{stroke-dashoffset:0}75%{stroke-dashoffset:0;opacity:1}90%,100%{stroke-dashoffset:0;opacity:0}}
+.sahne .isik{filter:drop-shadow(0 0 4px #ffd98a)}
+.sahne .kart{transform-box:fill-box;transform-origin:center;animation:kartCevir 9s ease-in-out infinite}
+.sahne .yuz{opacity:0;animation:kartYuz 9s step-end infinite}
+@keyframes kartCevir{0%,12%{transform:scaleX(1) translateY(0)}17%{transform:scaleX(0) translateY(-6px)}22%,84%{transform:scaleX(1) translateY(-6px)}89%{transform:scaleX(0) translateY(0)}94%,100%{transform:scaleX(1)}}
+@keyframes kartYuz{0%{opacity:0}17%{opacity:1}89%{opacity:0}}
+.sahne .yuksel{opacity:0;animation:yuksel 12s ease-in-out infinite}
+@keyframes yuksel{0%{opacity:0;transform:translateY(24px)}10%{opacity:.95}25%{opacity:.95;transform:translateY(-22px)}33%,100%{opacity:0;transform:translateY(-34px)}}
+.sahne .sis{animation:sis 7s ease-in-out infinite alternate}
+@keyframes sis{from{transform:translateX(-16px)}to{transform:translateX(16px)}}
+.sahne .ay{filter:drop-shadow(0 0 8px #f3d68a)}
+.sahne .burc{transform-origin:100px 100px;animation:don 90s linear infinite}
+.sahne .kapi{transform-box:fill-box;transform-origin:left center;animation:kapi 8s ease-in-out infinite}
+@keyframes kapi{0%,10%{transform:scaleX(1)}40%,80%{transform:scaleX(.28)}95%,100%{transform:scaleX(1)}}
+.sahne path.isik{opacity:0;animation:kapiIsik 8s ease-in-out infinite}
+@keyframes kapiIsik{0%,10%{opacity:0}40%,80%{opacity:1}95%,100%{opacity:0}}
+.sahne .guvercin{opacity:0;animation:ucus 8s ease-in-out infinite}
+@keyframes ucus{0%,38%{opacity:0;transform:translate(100px,120px) scale(.5)}45%{opacity:1}70%{opacity:1;transform:translate(150px,52px) scale(1.15)}80%,100%{opacity:0;transform:translate(176px,30px) scale(1.2)}}
+/* konuşan portre */
+.p .agiz{opacity:0;transform-box:fill-box;transform-origin:center}
+.konusuyor .p .agiz{opacity:1;animation:konus .9s steps(1) infinite}
+.konusuyor svg.p{animation:nefes 2.4s ease-in-out infinite}
+@keyframes konus{0%{transform:scaleY(.35)}15%{transform:scaleY(1)}30%{transform:scaleY(.55)}45%{transform:scaleY(.9)}55%{transform:scaleY(.2)}70%{transform:scaleY(1.1)}85%{transform:scaleY(.45)}}
+@media (prefers-reduced-motion: reduce){
+  .sahne *,.sahne>svg,.sahne-p,.konusuyor svg.p,.konusuyor .p .agiz{animation:none!important}
+  .sahne .gec,.sahne .yuksel,.sahne .yuz,.sahne path.isik,.sahne .guvercin{opacity:.8}.sahne .ciz{stroke-dashoffset:0}
+}
 /* sonuç */
 .kagit{background:var(--kag);border:1px solid var(--cizgi);border-radius:18px;overflow:hidden;margin:12px 0}
 .kagit .ic{padding:16px 18px 20px}
@@ -264,7 +306,7 @@ nav button.aktif{color:var(--kahve);background:#f3e2cc}
       <p>Görüş ve önerin için: <a href="mailto:cepatolyeapp@gmail.com" style="color:var(--kahve);font-weight:700">cepatolyeapp@gmail.com</a> · Instagram: <a href="https://instagram.com/neysehalinapp" target="_blank" rel="noopener" style="color:var(--kahve);font-weight:700">@neysehalinapp</a></p>
     </div>
   </div>
-  <p class="uyari">Sürüm 25 · Neyse Halin eğlence amaçlıdır. Fallar yapay zekayla yorumlanır; sağlık, hukuk ya da para kararlarını fala göre vermeyin.<br>Rüya tabiri ve yıldızname gelenekten derlenmiş yorumlardır, dinî hüküm değildir.</p>
+  <p class="uyari">Sürüm 26 · Neyse Halin eğlence amaçlıdır. Fallar yapay zekayla yorumlanır; sağlık, hukuk ya da para kararlarını fala göre vermeyin.<br>Rüya tabiri ve yıldızname gelenekten derlenmiş yorumlardır, dinî hüküm değildir.</p>
 </section>
 </main>
 
@@ -364,9 +406,70 @@ const PORTRE = {
     <g fill="#2b2b2b"><rect x="35" y="26.5" width="12" height="7" rx="3"/><rect x="53" y="26.5" width="12" height="7" rx="3"/><rect x="46" y="28.5" width="8" height="1.6"/></g>`]
 };
 let _pn = 0;
-function portre(k){
+function portre(k, konus){
   const [bg, ic] = PORTRE[k] || PORTRE.fatos, id = "pk" + (++_pn);
-  return `<svg viewBox="0 0 100 100" class="p" aria-hidden="true"><defs><clipPath id="${id}"><circle cx="50" cy="50" r="49"/></clipPath></defs><circle cx="50" cy="50" r="49" fill="${bg}"/><g clip-path="url(#${id})">${ic}</g><circle cx="50" cy="50" r="48.5" fill="none" stroke="#b87333" stroke-width="1.6"/></svg>`;
+  const agiz = konus ? `<ellipse class="agiz" cx="50" cy="${AGIZ[k] || 58.5}" rx="3.8" ry="3" fill="#4a160c"/>` : "";
+  return `<svg viewBox="0 0 100 100" class="p" aria-hidden="true"><defs><clipPath id="${id}"><circle cx="50" cy="50" r="49"/></clipPath></defs><circle cx="50" cy="50" r="49" fill="${bg}"/><g clip-path="url(#${id})">${ic}${agiz}</g><circle cx="50" cy="50" r="48.5" fill="none" stroke="#b87333" stroke-width="1.6"/></svg>`;
+}
+// ---------------------------------------------------------------- bekleme sahneleri (animasyonlu fal)
+const AGIZ = { fatos:58.5, elaldi:57.6, haticegul:58.3, telve:58.6, kadir:60.6, mualla:58.6, sevda:58 };
+function sahne(tur, falci){
+  const u = ++_pn;
+  const disk = (a, b) => `<defs><radialGradient id="sz${u}" cx="50%" cy="40%" r="65%"><stop offset="0" stop-color="${a}"/><stop offset="1" stop-color="${b}"/></radialGradient><clipPath id="sk${u}"><circle cx="100" cy="100" r="96"/></clipPath></defs><circle cx="100" cy="100" r="96" fill="url(#sz${u})"/>`;
+  const yildiz = (n, s=1) => Array.from({length:n}, (_, i) => { const a = (i*137.5)%360, r = 30 + (i*53)%62;
+    return `<circle class="pirilti" style="animation-delay:${(i*0.37)%3}s" cx="${(100+r*Math.cos(a*Math.PI/180)).toFixed(1)}" cy="${(100+r*Math.sin(a*Math.PI/180)*0.9).toFixed(1)}" r="${(0.8+(i%3)*0.5)*s}" fill="#f3d68a"/>`; }).join("");
+  const g = (cls, d, i, ic) => `<g class="${cls}" style="animation-delay:${d}s">${ic}</g>`;
+  let ic = "";
+  if(tur === "kahve"){
+    const sekil = [
+      [66,82, `<path d="M-14 0 Q-7 -8 0 0 Q7 -8 14 0 Q7 -4 0 3 Q-7 -4 -14 0Z"/>`],
+      [134,86,`<path d="M-14 0 Q-4 -9 8 0 Q-4 9 -14 0Z M8 0 L16 -6 L16 6Z"/><circle cx="-6" cy="-1.5" r="1.3" fill="#efe0c8"/>`],
+      [100,134,`<circle r="9" fill="none" stroke="#3a2010" stroke-width="3"/><path d="M0 -15 L4 -10 L0 -6 L-4 -10Z"/>`],
+      [70,122,`<path d="M0 9 C-14 -1 -9 -12 0 -5 C9 -12 14 -1 0 9Z"/>`],
+      [132,124,`<path d="M-16 8 L-5 -8 L2 2 L7 -4 L16 8Z"/>`],
+      [100,64,`<path d="M-16 6 Q-8 -6 0 2 Q8 10 16 -4" fill="none" stroke="#3a2010" stroke-width="3" stroke-linecap="round" stroke-dasharray="2 5"/>`]];
+    ic = disk("#5a3420", "#2a160c") + `<circle cx="100" cy="100" r="84" fill="none" stroke="#2b5d7a" stroke-width="7"/><circle cx="100" cy="100" r="84" fill="none" stroke="#f6ebdc" stroke-width="2.2" stroke-dasharray="1 7" stroke-linecap="round"/>
+      <circle cx="100" cy="100" r="78" fill="#efe0c8"/><g clip-path="url(#sk${u})"><g class="telve">${Array.from({length:26},(_,i)=>{const a=i*47%360, r=8+(i*29)%60;
+        return `<ellipse cx="${(100+r*Math.cos(a*Math.PI/180)).toFixed(1)}" cy="${(100+r*Math.sin(a*Math.PI/180)).toFixed(1)}" rx="${7+(i*7)%13}" ry="${4+(i*5)%9}" transform="rotate(${a} ${(100+r*Math.cos(a*Math.PI/180)).toFixed(1)} ${(100+r*Math.sin(a*Math.PI/180)).toFixed(1)})" fill="#5a3420" opacity="${(0.1+(i%5)*0.05).toFixed(2)}"/>`;}).join("")}</g></g>
+      <g fill="#2a1408" stroke="#efe0c8" stroke-width=".8" paint-order="stroke">${sekil.map(([x,y,s],i)=>`<g transform="translate(${x} ${y}) scale(1.4)">${g("gec", i*3, i, s)}</g>`).join("")}</g>
+      <circle cx="100" cy="100" r="78" fill="none" stroke="#fff" stroke-opacity=".5" stroke-width="2"/><path d="M48 64 Q60 44 82 36" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="3" stroke-linecap="round"/>`;
+  } else if(tur === "el"){
+    const cizgi = ["M140 112 Q112 100 80 114","M64 130 Q96 120 130 138","M72 116 Q96 142 88 182","M108 184 Q102 152 106 120"];
+    ic = disk("#4a2a14", "#1f120a") + yildiz(10) + `<g clip-path="url(#sk${u})"><g fill="#f2c9a0" stroke="#d9a066" stroke-width="1.2">
+      <path d="M60 102 Q56 150 70 200 L138 200 Q150 152 146 102 Z"/>${[[64,40],[85,28],[106,31],[127,44]].map(([x,y])=>`<rect x="${x}" y="${y}" width="18" height="${108-y}" rx="9"/>`).join("")}
+      <path d="M64 156 Q42 146 34 118 Q31 104 41 102 Q50 102 54 116 Q58 128 64 130Z"/></g>
+      <g fill="none" stroke="#a0603a" stroke-width="2.2" stroke-linecap="round" opacity=".55">${cizgi.map(d=>`<path d="${d}"/>`).join("")}</g>
+      <g fill="none" stroke="#ffd98a" stroke-width="3" stroke-linecap="round" class="isik">${cizgi.map((d,i)=>`<path class="ciz" pathLength="100" style="animation-delay:${i*2}s" d="${d}"/>`).join("")}</g></g>`;
+  } else if(tur === "tarot"){
+    const yuz = [`<path d="M0 -12 L3.5 -3.5 L12 -3.5 L5 2 L7.5 11 L0 5.5 L-7.5 11 L-5 2 L-12 -3.5 L-3.5 -3.5Z" fill="#d9a066"/>`,
+      `<path d="M3 -11 A11 11 0 1 0 3 11 A13 13 0 0 1 3 -11Z" fill="#2b5d7a"/>`,
+      `<circle r="7" fill="#d9a066"/>${Array.from({length:8},(_,i)=>`<path d="M0 -10 L0 -14" stroke="#d9a066" stroke-width="2" stroke-linecap="round" transform="rotate(${i*45})"/>`).join("")}`];
+    ic = disk("#3b2a55", "#150f22") + yildiz(16) + [56,100,144].map((x,i)=>`<g transform="translate(${x} 104) scale(.9)"><g class="kart" style="animation-delay:${i*1.3}s">
+      <rect x="-22" y="-36" width="44" height="72" rx="5" fill="#4a2a14" stroke="#d9a066" stroke-width="1.6"/><path d="M0 -24 L12 0 L0 24 L-12 0Z M0 -12 L6 0 L0 12 L-6 0Z" fill="none" stroke="#d9a066" stroke-width="1" opacity=".7"/>
+      <g class="yuz" style="animation-delay:${i*1.3}s"><rect x="-22" y="-36" width="44" height="72" rx="5" fill="#f6ebdc" stroke="#b87333" stroke-width="1.6"/><rect x="-18" y="-32" width="36" height="64" rx="3" fill="none" stroke="#b87333" stroke-width=".7"/>${yuz[i]}<text y="27" text-anchor="middle" font-size="7" font-family="Nunito,sans-serif" font-weight="700" fill="#b87333">${["XVII","XVIII","XIX"][i]}</text></g></g></g>`).join("");
+  } else if(tur === "ruya"){
+    const sem = [`<path d="M-6 0 a6 6 0 1 1 0.01 0 M0 0 h14 M10 0 v5 M14 0 v4" fill="none" stroke="#f6ebdc" stroke-width="2.4" stroke-linecap="round"/>`,
+      `<path d="M0 -10 Q8 2 0 8 Q-8 2 0 -10Z" fill="#9fd0ea"/>`,
+      `<path d="M-12 0 Q-6 -7 0 0 Q6 -7 12 0" fill="none" stroke="#f6ebdc" stroke-width="2.4" stroke-linecap="round"/>`,
+      `<path d="M-12 0 Q0 -10 12 0 Q0 10 -12 0Z" fill="none" stroke="#f3d68a" stroke-width="2"/><circle r="3.5" fill="#f3d68a"/>`];
+    ic = disk("#2c3560", "#0f1328") + yildiz(22) + `<mask id="ay${u}"><circle cx="138" cy="58" r="20" fill="#fff"/><circle cx="147" cy="52" r="17" fill="#000"/></mask><g class="ay"><circle cx="138" cy="58" r="20" fill="#f3d68a" mask="url(#ay${u})"/></g>
+      <g clip-path="url(#sk${u})">${[[70,48],[100,-12],[130,22]].map(([x,y],i)=>`<g transform="translate(${x} ${y+40})">${g("yuksel", i*3, i, sem[i])}</g>`).join("")}
+      <g transform="translate(100 120)">${g("yuksel", 9, 3, sem[3])}</g>
+      ${[[150,.16,0],[166,.22,2],[182,.3,4]].map(([y,o,d])=>`<ellipse class="sis" style="animation-delay:-${d}s" cx="100" cy="${y}" rx="120" ry="16" fill="#e8ecff" opacity="${o}"/>`).join("")}</g>`;
+  } else if(tur === "yildizname"){
+    const n = [[52,128],[74,92],[98,104],[118,70],[144,82],[150,120],[122,140]];
+    ic = disk("#22284d", "#0b0d1f") + yildiz(28) + `<g class="burc"><circle cx="100" cy="100" r="84" fill="none" stroke="#d9a066" stroke-opacity=".45" stroke-width="1"/><circle cx="100" cy="100" r="74" fill="none" stroke="#d9a066" stroke-opacity=".3" stroke-width=".8"/>${Array.from({length:12},(_,i)=>`<g transform="rotate(${i*30} 100 100)"><path d="M100 16 V26" stroke="#d9a066" stroke-opacity=".6"/><circle cx="100" cy="21" r="1.6" fill="#d9a066" opacity=".8" transform="rotate(15 100 100)"/></g>`).join("")}</g>
+      <g fill="none" stroke="#f3d68a" stroke-width="1.4" stroke-linecap="round">${n.slice(1).map((p,i)=>`<path class="ciz" pathLength="100" style="animation-delay:${i*0.9}s" d="M${n[i][0]} ${n[i][1]} L${p[0]} ${p[1]}"/>`).join("")}</g>
+      ${n.map(([x,y],i)=>`<circle class="pirilti" style="animation-delay:${i*0.3}s" cx="${x}" cy="${y}" r="3.2" fill="#fff6d8"/>`).join("")}`;
+  } else {  // niyet: kapı aralanır, ışık sızar, güvercin uçar
+    ic = disk("#3a2416", "#170d07") + yildiz(12) + `<defs><radialGradient id="nk${u}" cx="50%" cy="60%" r="60%"><stop offset="0" stop-color="#fff3c4"/><stop offset="1" stop-color="#d9a066" stop-opacity="0"/></radialGradient></defs>
+      <path d="M66 172 V86 Q66 50 100 50 Q134 50 134 86 V172Z" fill="#1a0f08" stroke="#d9a066" stroke-width="3"/>
+      <path class="isik" d="M70 170 V87 Q70 55 100 55 Q130 55 130 87 V170Z" fill="url(#nk${u})"/>
+      <g class="kapi"><path d="M70 170 V87 Q70 55 100 55 Q130 55 130 87 V170Z" fill="#7a4a2a" stroke="#3a2010" stroke-width="1.5"/><path d="M80 160 V96 Q80 72 100 70 M120 160 V96 Q120 72 100 70" fill="none" stroke="#5a3420" stroke-width="2"/><circle cx="122" cy="122" r="3" fill="#d9a066"/></g>
+      <path d="M40 172 H160" stroke="#d9a066" stroke-width="2" opacity=".6"/>
+      <g class="guvercin"><path d="M0 0 Q-6 -9 -14 -11 Q-8 -3 -6 1 Q-12 2 -16 6 Q-6 7 0 4 Q6 6 12 2 L16 -1 L12 -2 Q8 -4 4 -2 Q2 -8 -2 -14 Q0 -6 0 0Z" fill="#fffaf3"/></g>`;
+  }
+  return `<div class="sahne"><svg viewBox="0 0 200 200" aria-hidden="true">${ic}</svg><div class="sahne-p">${portre(falci)}</div></div>`;
 }
 function svgResim(svg, w){
   return new Promise(ok => { const s = svg.replace("<svg ", `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${w}" `);
@@ -399,7 +502,8 @@ function secilenCiz(){
 function fotoBtn(){
   return `<div class="satir"><label class="foto-btn">${ik("kamera")}Fotoğraf çek<input type="file" id="kamera" accept="image/*" capture="environment" class="gizli"></label><label class="foto-btn">${ik("galeri")}Galeriden seç<input type="file" id="dosya" accept="image/*" multiple class="gizli"></label></div>`;
 }
-function dinleYaz(o, yazi){ $("#dinle").innerHTML = ik(o?"dur":"ses") + `<span>${yazi || (o?"Durdur":"Dinle")}</span>`; }
+function dinleYaz(o, yazi){ $("#dinle").innerHTML = ik(o?"dur":"ses") + `<span>${yazi || (o?"Durdur":"Dinle")}</span>`;
+  const u = document.querySelector("#sonuc .ust"); if(u) u.classList.toggle("konusuyor", !!o && !yazi); }
 const INCE_L = /(kemal|cemal|celal|hilal|bilal|ikbal|iclal|meral|neval|visal|vişal|resul|rasul|kemal|cemil|halil)$/i;
 function sonSesli(ad){ return INCE_L.test(ad) ? "e" : (ad.match(/[aeıioöuü]/gi)||["a"]).pop().toLocaleLowerCase("tr-TR"); }
 function tamlayan(ad){ const sv = sonSesli(ad), u = {a:"ı",ı:"ı",o:"u",u:"u",e:"i",i:"i",ö:"ü",ü:"ü"}[sv];
@@ -609,7 +713,7 @@ $("#bak").onclick = async () => {
   if(durum.tur==="yildizname"){ const ad=$("#yad").value.trim(), an=$("#anne").value.trim(), y=yildizname(ad,an);
     adimlar=[`${ad} adının harflerini ebcede vuruyor`,`${ad} = ${y.a}`,`${an} adının harflerini ebcede vuruyor`,`${an} = ${y.b}`,
       `topluyor: ${y.a} + ${y.b} = ${y.top}`,`12'ye bölüyor, kalan ${y.kalan}`,`yıldızın: ${y.eski} (${y.burc}) ✨`,`mizacın ${y.mizac.split(" ")[0]}`,`${y.gezegen} yıldızını okuyor`]; }
-  $("#sonuc").innerHTML = `<div class="kagit"><div class="cini"></div><div class="bekle"><div class="halka"><svg class="don" viewBox="0 0 150 150" aria-hidden="true"><circle cx="75" cy="75" r="70" fill="none" stroke="#b87333" stroke-width="2" stroke-dasharray="2 9" stroke-linecap="round"/><circle cx="75" cy="5" r="5" fill="#2b5d7a"/><circle cx="75" cy="145" r="3.5" fill="#b87333"/></svg><div class="orta">${ik(durum.tur)}</div></div><p id="adim"></p></div></div>`;
+  $("#sonuc").innerHTML = `<div class="kagit"><div class="cini"></div><div class="bekle">${sahne(durum.tur, durum.falci)}<p id="adim"></p></div></div>`;
   let ai = 0; const yaz = () => { const e=$("#adim"); if(e){ const m=adimlar[Math.min(ai,adimlar.length-1)]; e.textContent = m.charAt(0).toLocaleUpperCase("tr-TR")+m.slice(1)+"..."; } ai++; };
   yaz(); const zam = setInterval(yaz, durum.tur==="yildizname"?1600:2600);
   try{
@@ -621,6 +725,9 @@ $("#bak").onclick = async () => {
     const g = gecmis(); g.unshift(yeniFal); ls("gecmis", g.slice(0,200));
     clearInterval(zam);
     if(benim !== istekNo) return;          // bu arada başka bir fal açıldı: yeni fal geçmişte bekliyor
+    const sh = $("#sonuc .sahne");
+    if(sh && !matchMedia("(prefers-reduced-motion: reduce)").matches){ sh.classList.add("bitti"); const a=$("#adim"); if(a) a.textContent = "Fal hazır ✨"; await new Promise(r => setTimeout(r, 750)); }
+    if(benim !== istekNo) return;
     sonFal = yeniFal; sonucCiz(sonFal, true);
   }catch(err){ clearInterval(zam);
     if(benim !== istekNo) return;
@@ -631,7 +738,7 @@ $("#bak").onclick = async () => {
 };
 function sonucCiz(x, anim){
   const f = FALCILAR[x.falci];
-  $("#sonuc").innerHTML = `<div class="kagit"><div class="cini"></div><div class="ic"><div class="ust">${portre(x.falci)}<div style="flex:1"><b>${f.ad}</b><div class="ipucu">${TURLER[x.tur].ad} · ${new Date(x.t).toLocaleString("tr-TR",{day:"numeric",month:"long",hour:"2-digit",minute:"2-digit"})}</div></div><button class="ust-dinle" aria-label="Dinle">${ik("ses")}</button></div>${x.kartlar ? `<div class="tarot kucuk">${x.kartlar.map((k,i)=>tarotKart(k,i)).join("")}</div>` : ""}<div class="metin"></div>${anim?'<p class="atla">Hepsini görmek için dokun</p>':''}</div></div>`;
+  $("#sonuc").innerHTML = `<div class="kagit"><div class="cini"></div><div class="ic"><div class="ust">${portre(x.falci, true)}<div style="flex:1"><b>${f.ad}</b><div class="ipucu">${TURLER[x.tur].ad} · ${new Date(x.t).toLocaleString("tr-TR",{day:"numeric",month:"long",hour:"2-digit",minute:"2-digit"})}</div></div><button class="ust-dinle" aria-label="Dinle">${ik("ses")}</button></div>${x.kartlar ? `<div class="tarot kucuk">${x.kartlar.map((k,i)=>tarotKart(k,i)).join("")}</div>` : ""}<div class="metin"></div>${anim?'<p class="atla">Hepsini görmek için dokun</p>':''}</div></div>`;
   const m = $("#sonuc .metin"); let i = 0;
   x.metin.split(/\n+/).filter(s => s.trim()).forEach(par => { const p = document.createElement("p");
     par.trim().split(/(\s+)/).forEach(w => { if(!w.trim()){ p.appendChild(document.createTextNode(w)); return; }
@@ -826,7 +933,7 @@ function tuttuCiz(){
   const x = g.find(f => !f.tuttu && !f.sorma && Date.now()-f.t > hafta && f.tur!=="ruya");
   if(!x){ $("#tuttu-alani").innerHTML=""; return; }
   const f = FALCILAR[x.falci];
-  $("#tuttu-alani").innerHTML = `<div class="kart tuttu-kart"><div class="ust">${portre(x.falci)}<h2 style="margin:0">${f.ad} soruyor</h2></div>
+  $("#tuttu-alani").innerHTML = `<div class="kart tuttu-kart"><div class="ust">${portre(x.falci, true)}<h2 style="margin:0">${f.ad} soruyor</h2></div>
     <p>${new Date(x.t).toLocaleDateString("tr-TR",{day:"numeric",month:"long"})} günkü falında şöyle demiştim: <i>“${esc(x.ozet)}”</i><br>Ne oldu, tuttu mu?</p>
     <div class="satir"><button class="btn ikincil" data-c="tuttu">✅ Tuttu</button><button class="btn ikincil" data-c="belki">🤏 Kısmen</button><button class="btn ikincil" data-c="tutmadi">❌ Tutmadı</button></div>
     <p class="ipucu" style="text-align:center;cursor:pointer" data-c="sorma">Bunu sorma</p></div>`;
