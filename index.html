@@ -59,6 +59,23 @@ textarea{min-height:110px;resize:vertical}
 .ask-puan small{font-size:13px;color:#8a5a4a}
 @media (prefers-color-scheme: dark){.ask-puan{background:linear-gradient(135deg,#3a1a28,#2a1e15)}.ask-puan small{color:#d9a0a8}}
 .onay{display:flex;gap:10px;align-items:center;font-weight:600}.onay input{width:22px;height:22px;flex:none}
+/* günün falcısı */
+.gunun{display:flex;gap:12px;align-items:center;text-align:left;margin:12px 0 0;padding:12px 14px;border-color:var(--bakir2)}
+.gunun .gp{width:78px;flex:none}.gunun .gp svg{width:78px;height:78px;display:block}
+.gunun .gi{flex:1;min-width:0}
+.gunun small{display:block;font-weight:800;font-size:12.5px;color:var(--bakir);letter-spacing:.3px}
+.gunun b{display:block;font-family:Lora,serif;font-size:17px;color:var(--kahve)}
+.gunun q{display:block;font:italic 500 15px/1.4 Lora,serif;color:var(--yaz);margin:3px 0 9px;quotes:"“" "”"}
+.gunun .gd{display:flex;flex-wrap:wrap;gap:6px}
+.gunun .gd button{border:0;border-radius:12px;background:var(--kahve);color:var(--krem);font:800 13.5px Nunito,sans-serif;padding:10px 12px;cursor:pointer}
+.farketmez{margin:12px 0 0}
+/* yazı büyüklüğü */
+header{position:relative}
+#yazi-dugme{position:absolute;right:12px;bottom:12px;min-width:46px;height:44px;border:1px solid var(--cizgi);border-radius:12px;background:var(--kag);color:var(--kahve);font:700 18px Lora,serif;cursor:pointer}
+html[data-yazi="2"] main{zoom:1.15}html[data-yazi="3"] main{zoom:1.32}
+html[data-yazi="2"] nav button{font-size:15px}html[data-yazi="3"] nav button{font-size:17px;padding:2px 12px}
+html[data-yazi="3"] .kisa-yol{grid-template-columns:repeat(2,1fr)}
+html[data-yazi="3"] .gunun{flex-direction:column;text-align:center}html[data-yazi="3"] .gunun .gd{justify-content:center}
 /* adımlar */
 .adim-bas{display:flex;align-items:center;gap:10px;margin:6px 0 2px}
 .geri{width:40px;height:40px;border-radius:12px;border:1px solid var(--cizgi);background:var(--kag);color:var(--kahve);display:flex;align-items:center;justify-content:center;cursor:pointer;flex:none}
@@ -223,7 +240,7 @@ nav button.aktif{color:var(--kahve);background:#f3e2cc}
 <script data-goatcounter="https://neysehalin.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </head>
 <body>
-<header><h1>Neyse Halin</h1><p>çıksın falın</p></header>
+<header><h1>Neyse Halin</h1><p>çıksın falın</p><button id="yazi-dugme" aria-label="Yazı büyüklüğünü değiştir">Aa</button></header>
 <div class="cini"></div>
 
 <main>
@@ -241,7 +258,7 @@ nav button.aktif{color:var(--kahve);background:#f3e2cc}
   <div id="bakim" class="bakim gizli" role="status"></div>
   <div id="adim-0">
     <div class="vitrin">
-      <svg viewBox="0 0 200 150" width="200" height="150" aria-hidden="true">
+      <svg viewBox="0 0 200 150" width="152" height="114" aria-hidden="true">
         <g class="buhar" fill="none" stroke="#b87333" stroke-width="3" stroke-linecap="round"><path d="M82 40 q-8 -10 0 -20 q8 -10 0 -20"/><path d="M100 44 q-8 -10 0 -20 q8 -10 0 -20"/><path d="M118 40 q-8 -10 0 -20 q8 -10 0 -20"/></g>
         <ellipse cx="100" cy="134" rx="80" ry="12" fill="#ead9c3" stroke="#b87333" stroke-width="2"/>
         <ellipse cx="100" cy="131" rx="52" ry="6" fill="#f6ebdc"/>
@@ -259,6 +276,7 @@ nav button.aktif{color:var(--kahve);background:#f3e2cc}
       <input id="ad" placeholder="Adın" autocomplete="given-name">
       <p class="ipucu">Falcılar sana adınla seslensin diye.</p>
     </div>
+    <div class="kart gunun" id="gunun"></div>
     <button class="btn buyuk" id="basla">Tüm fallar ve falcılar</button>
     <p class="ipucu" style="text-align:center;margin:12px 0 0">ya da hemen seç: 7 fal türü, 7 falcı</p>
     <div class="kisa-yol" id="kisa-yol"></div>
@@ -275,6 +293,7 @@ nav button.aktif{color:var(--kahve);background:#f3e2cc}
   <!-- 2: falcı -->
   <div id="adim-2" class="gizli">
     <div class="adim-bas"><button class="geri" data-geri="1" aria-label="Geri"></button><h2>Falcını seç</h2><div class="noktalar"><span class="adimno">2/3</span></div></div>
+    <button class="btn ikincil farketmez" id="farketmez">Fark etmez, sen seç</button>
     <div class="izgara" id="falcilar"></div>
   </div>
 
@@ -310,6 +329,8 @@ nav button.aktif{color:var(--kahve);background:#f3e2cc}
     <h2>Ayarlar</h2>
     <label for="ad2">Adın</label><input id="ad2">
     <label for="dogum">Doğum tarihin (isteğe bağlı, burç için)</label><input id="dogum" type="date">
+    <label for="yazi">Yazı büyüklüğü</label>
+    <select id="yazi"><option value="1" selected>Normal</option><option value="2">Büyük</option><option value="3">Çok büyük</option></select>
     <label for="hiz">Okuma hızı</label>
     <select id="hiz"><option value="0.9">Yavaş</option><option value="1" selected>Normal</option><option value="1.15">Hızlı</option></select>
     <button class="btn" id="ayar-kaydet">Kaydet</button>
@@ -328,7 +349,7 @@ nav button.aktif{color:var(--kahve);background:#f3e2cc}
       <p>Görüş ve önerin için: <a href="mailto:cepatolyeapp@gmail.com" style="color:var(--kahve);font-weight:700">cepatolyeapp@gmail.com</a> · Instagram: <a href="https://instagram.com/neysehalinapp" target="_blank" rel="noopener" style="color:var(--kahve);font-weight:700">@neysehalinapp</a></p>
     </div>
   </div>
-  <p class="uyari">Sürüm 35 · Neyse Halin eğlence amaçlıdır. Fallar yapay zekayla yorumlanır; sağlık, hukuk ya da para kararlarını fala göre vermeyin.<br>Rüya tabiri ve yıldızname gelenekten derlenmiş yorumlardır, dinî hüküm değildir.</p>
+  <p class="uyari">Sürüm 36 · Neyse Halin eğlence amaçlıdır. Fallar yapay zekayla yorumlanır; sağlık, hukuk ya da para kararlarını fala göre vermeyin.<br>Rüya tabiri ve yıldızname gelenekten derlenmiş yorumlardır, dinî hüküm değildir.</p>
 </section>
 </main>
 
@@ -520,7 +541,36 @@ function adimGit(n){
   if(typeof kurGuncelle === "function" && $("#kur-kapat")) try{ kurGuncelle(); }catch(e){}
   window.scrollTo(0,0);
 }
+// ---------------------------------------------------------------- günün falcısı: her günün kendi falcısı var, sözü her hafta değişir
+const GUN_FALCI = ["sevda","telve","elaldi","mualla","kadir","haticegul","fatos"];   // pazardan başlar
+const GUN_SOZ = {
+  sevda:["Pazar modu: telefon sessizde, kısmet titreşimde.","Enerjini çok didikleme, bugün sadece vibe.","Story'e bakan çok, halini soran kaç kişi? Onu say.","Plan yapma, plan seni bulsun.","Bugün kimseye açıklama borcun yok, net.","Kahven soğumadan o mesajı ya at ya sil.","Kendini başrol say, figüranlar dert etsin.","Dert dediğin bildirim gibi, kaydır geçsin."],
+  telve:["Pazartesiden korkan, salıyı da göremez.","Her lafa cevap yetiştirme, çayın soğur.","Elalem ne der diye diye ömür geçer, benden söylemesi.","Ben bu fincanları çok gördüm, acele eden hep dilini yakar.","Kapıyı çalana bak, camdan bakana değil.","Gönlün bir şey diyorsa bir zahmet dinle.","Çok bilen çok yorulur, bugün biraz bilme.","Surat asınca işler hızlanmıyor, denedim."],
+  elaldi:["Sabır, kapıyı zorlamadan açan anahtardır.","Az söyle, çok dinle; gün sana yolunu gösterir.","Damlaya damlaya göl olur, adım adım yol olur.","Elindekini bilmeyen, aradığını da tanımaz.","Yavaş giden yorulmaz, yorulmayan varır.","Her işin bir vakti var, vakitsiz açan gül solar.","Öfkeyle kalkan, niyetini yerde unutur.","Bugün bir gönül al, defterin ağır bassın."],
+  mualla:["Ruhlar bugün çok kalabalık, sırayla gelsinler rica ederim!","Görüyorum... görüyorum... gözlüğümü takınca daha iyi göreceğim!","Ah, bu tüller, bu esrar! Çayı da demledim.","Kürem buğulandı; ya kader ya mutfakta makarna!","Bir yabancı görüyorum... a, aynaymış!","Yıldızlar fısıldıyor, komşu da duyuyor, yavaş!","Perdeler kendi kendine oynadı! Pencere açık kalmış.","Bu gece sahne senin, alkışı ruhlardan!"],
+  kadir:["Sessizlik de bir cevaptır.","Gölgen bugün senden bir adım önde.","Aradığın kapı, yanından geçtiğin kapı.","Üç işaret gör, birine inan.","Soru doğruysa cevap gecikmez.","Her düğümün bir ucu senin elinde.","Kartlar susuyor. Sen konuş.","Karanlık, ışığın nerede olduğunu gösterir."],
+  haticegul:["Gönlünü havalandır, bahar mevsim beklemez.","Önce kendi kalbine bir çiçek al.","Bir tebessüm, uzun bir mektuptan çok şey söyler.","Göz göze gelmeye vakit ayır bugün.","İnce düşünen kalp, kendini de unutmamalı.","Sevilmek güzel, kendini sevmek daha güzel.","Güzel söz bekletilmez, söyle gitsin.","Kalbinin sesi kısık geliyorsa etrafı sustur."],
+  fatos:["Fincanı kapat, derdi de altına koy.","Bugün bir komşuya selam ver, kısmet ayağa gelir.","İki kahve bir laf, gönül dediğin öyle açılır.","Gönlün ferah olsun, gerisi laf-ı güzaf.","Kalabalığı boş ver, yüzünü güldürene bak.","Haftanın yorgunluğunu kapıda bırak, içeri öyle gir.","Bunu bir kenara yaz: telaşla içilen kahvenin tadı olmaz.","Bugün kendine de bir tabak koy."]
+};
+function gununFalcisi(){ const d = new Date(), gun = Math.floor(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate())/864e5);
+  const k = GUN_FALCI[d.getDay()], h = Math.floor((gun + 3)/7); return { k, soz: GUN_SOZ[k][h % GUN_SOZ[k].length] }; }
+function adKaydet(){ const ad = $("#ad").value.trim(); if(ad){ const a=ls("ayar")||{}; a.ad=ad; ls("ayar",a); } }
+function gununCiz(){
+  const { k, soz } = gununFalcisi();
+  const turler = Object.keys(IHTISAS).filter(t => IHTISAS[t].includes(k));
+  $("#gunun").innerHTML = `<div class="gp">${portre(k)}</div><div class="gi"><small>Bugünün falcısı</small><b>${FALCILAR[k].ad}</b><q>${esc(soz)}</q><div class="gd">${turler.map(t => `<button data-k="${t}">${TURLER[t].ad}</button>`).join("")}</div></div>`;
+  $("#gunun").querySelectorAll("button").forEach(b => b.onclick = () => { olay("gunun-falcisi"); adKaydet();
+    if(durum.tur!==b.dataset.k){ durum.fotolar=[]; durum.tarot=[]; }
+    durum.tur = b.dataset.k; durum.falci = k; secimCiz(); adimGit(3); });
+}
+document.addEventListener("visibilitychange", () => { if(!document.hidden && adim===0) gununCiz(); });
+
+// ---------------------------------------------------------------- yazı büyüklüğü (1 normal, 2 büyük, 3 çok büyük)
+function yaziUygula(n){ n = [1,2,3].includes(+n) ? +n : 1; document.documentElement.dataset.yazi = n; $("#yazi").value = String(n); return n; }
+function yaziSec(n){ const a = ls("ayar")||{}; a.yazi = yaziUygula(n); ls("ayar", a); }
+
 function selamCiz(){
+  gununCiz();
   const a = ls("ayar")||{};
   $("#selam").textContent = a.ad ? `Neyse halin, ${a.ad}?` : "Neyse halin?";
   $("#giris-kart").classList.toggle("gizli", !!a.ad);
@@ -544,6 +594,10 @@ function tamlayan(ad){ const sv = sonSesli(ad), u = {a:"ı",ı:"ı",o:"u",u:"u",
 function yonelme(ad){ const sv = sonSesli(ad), e = "eiöü".includes(sv) ? "e" : "a";
   return ad + "'" + (/[aeıioöuü]$/i.test(ad) ? "y" : "") + e; }
 function arayuzKur(){
+  yaziUygula((ls("ayar")||{}).yazi);
+  $("#yazi-dugme").onclick = () => yaziSec(+document.documentElement.dataset.yazi % 3 + 1);
+  $("#yazi").onchange = e => yaziSec(e.target.value);
+  $("#farketmez").onclick = () => { const l = falcilariOf(durum.tur); durum.falci = l[Math.floor(Math.random()*l.length)]; secimCiz(); adimGit(3); };
   document.querySelectorAll("nav button").forEach(b => { const s = b.dataset.s;
     b.innerHTML = ik({fal:"kahve",gecmis:"liste",ayar:"ayar"}[s]) + ({fal:"Fal",gecmis:"Fallarım",ayar:"Ayarlar"}[s]); });
   document.querySelectorAll("[data-geri]").forEach(b => { b.innerHTML = ik("geri"); b.onclick = () => adimGit(+b.dataset.geri); });
