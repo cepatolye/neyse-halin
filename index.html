@@ -11,6 +11,8 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Neyse Halin">
 <title>Neyse Halin · Çıksın Falın</title>
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://gc.zgo.at; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; media-src 'self' data: blob:; connect-src 'self' https://neyse-halin.cepatolyeapp.workers.dev https://neysehalin.goatcounter.com; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,500;0,700;1,500&family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
@@ -290,10 +292,8 @@ nav button.aktif{color:var(--kahve);background:#f3e2cc}
     <label for="hiz">Okuma hızı</label>
     <select id="hiz"><option value="0.9">Yavaş</option><option value="1" selected>Normal</option><option value="1.15">Hızlı</option></select>
     <button class="btn" id="ayar-kaydet">Kaydet</button>
-    <h2 style="margin-top:22px">Yedek</h2>
-    <p class="ipucu">Telefon değişirse ya da tarayıcı temizlenirse fallar silinir. Yedeği WhatsApp'ta kendine ya da Drive'a gönder, gerektiğinde geri yükle.</p>
-    <div class="satir"><button class="btn ikincil" id="yedek-al">Yedeğini al</button><label class="btn ikincil" style="margin-top:10px">Geri yükle<input type="file" id="yedek-yukle" accept=".json,application/json" class="gizli"></label></div>
-    <p class="ipucu" id="yedek-sonuc"></p>
+    <h2 style="margin-top:22px">Fallarım</h2>
+    <p class="ipucu">Falların sadece bu telefonda durur. Tarayıcıyı temizlersen ya da telefon değiştirirsen silinir.</p>
     <button class="btn ikincil" id="gecmis-sil">Bütün fallarımı sil</button>
     <h2 style="margin-top:22px">Paylaş ve kur</h2>
     <div class="satir"><button class="btn ikincil" data-tavsiye="ayar-not"></button><button class="btn ikincil" data-kur="ayar-not"></button></div>
@@ -302,12 +302,12 @@ nav button.aktif{color:var(--kahve);background:#f3e2cc}
     <div class="ipucu" style="font-size:15px;line-height:1.6">
       <p>Falların, adın ve sohbetlerin <b>sadece bu telefonda</b> saklanır. Üyelik yok, reklam yok, ücret yok.</p>
       <p>Fala baktırırken yazdıkların (adın, niyetin, rüyan, sorun) ve fotoğrafların, yorumu yapması için yapay zekâya, yani <b>Google Gemini</b>'ye gönderilir. Ücretsiz Gemini hizmetinde Google gönderilen içeriği kendi ürünlerini geliştirmek için kullanabilir. O yüzden fotoğrafa yüzünü ya da kimlik bilgisi koyma.</p>
-      <p>Biz isim ya da fal içeriği saklamıyoruz. Günlük hakları saymak için telefonuna rastgele bir numara verilir; bu sayaç 2 gün sonra kendiliğinden silinir. Kaç farklı telefonun fal baktırdığını bilmek için o rastgele numara ile ilk geldiği gün ayrıca saklanır; içinde senin hakkında hiçbir bilgi yoktur.</p><p>Kaç kişinin uygulamayı açtığını görmek için <b>GoatCounter</b> ziyaret sayacını kullanıyoruz: çerez kullanmaz, seni tanımaz, sadece sayfa ve fal türü sayılır (örneğin "bugün 3 kahve falı").</p>
+      <p>Biz isim ya da fal içeriği saklamıyoruz. Günlük hakları saymak için telefonuna rastgele bir numara verilir; bu sayaç 2 gün sonra kendiliğinden silinir. Kaç farklı telefonun fal baktırdığını bilmek için o rastgele numara ile ilk geldiği gün ayrıca saklanır; içinde senin hakkında hiçbir bilgi yoktur.</p><p>Kötüye kullanımı önlemek için internet adresin (IP) <b>saklanmaz</b>; her gün değişen bir şifreyle tek yönlü özetlenip sadece o günün sayacında kullanılır, ertesi gün kimseyle eşleştirilemez.</p><p>Kaç kişinin uygulamayı açtığını görmek için <b>GoatCounter</b> ziyaret sayacını kullanıyoruz: çerez kullanmaz, seni tanımaz, sadece sayfa ve fal türü sayılır (örneğin "bugün 3 kahve falı").</p>
       <p>Haklar: günde 5 fal, her fal için 5 soru (günde en çok 15). Gece yarısı yenilenir.</p>
       <p>Görüş ve önerin için: <a href="mailto:cepatolyeapp@gmail.com" style="color:var(--kahve);font-weight:700">cepatolyeapp@gmail.com</a> · Instagram: <a href="https://instagram.com/neysehalinapp" target="_blank" rel="noopener" style="color:var(--kahve);font-weight:700">@neysehalinapp</a></p>
     </div>
   </div>
-  <p class="uyari">Sürüm 27 · Neyse Halin eğlence amaçlıdır. Fallar yapay zekayla yorumlanır; sağlık, hukuk ya da para kararlarını fala göre vermeyin.<br>Rüya tabiri ve yıldızname gelenekten derlenmiş yorumlardır, dinî hüküm değildir.</p>
+  <p class="uyari">Sürüm 28 · Neyse Halin eğlence amaçlıdır. Fallar yapay zekayla yorumlanır; sağlık, hukuk ya da para kararlarını fala göre vermeyin.<br>Rüya tabiri ve yıldızname gelenekten derlenmiş yorumlardır, dinî hüküm değildir.</p>
 </section>
 </main>
 
@@ -692,6 +692,7 @@ async function sor(p){
   if(o.hata==="bos") throw new Error(o.neden==="SAFETY" || o.neden==="PROHIBITED_CONTENT" ? "Falcı buna bakamadı. Başka bir fotoğraf ya da başka bir söz dene ☕" : "Falcı bu sefer bir şey diyemedi, bir daha dene. Hakkından düşmedi ☕");
   if(o.hata==="limit") throw new Error(`Bugünlük fal hakkın doldu (günde ${o.hak} fal). Yarın yine gel, falcılar seni bekler ☕`);
   if(o.hata==="tavan") throw new Error("Bugün falcıların önünde çok sıra var, günün kotası doldu. Yarın yine gel ☕");
+  if(o.hata==="buyuk") throw new Error("Fotoğraflar çok büyük geldi. Daha az ya da daha küçük fotoğrafla dene ☕");
   if(r.status===429) throw new Error("Falcılar şu an çok yoğun, biraz sonra tekrar dene ☕");
   const e = new Error("Falcılar şu an cevap veremiyor. Biraz sonra tekrar dene ☕"); e.ayrinti = o.ayrinti || ("HTTP " + r.status); throw e;
 }
@@ -968,7 +969,7 @@ $("#ayar-kaydet").onclick = () => {
 };
 $("#gecmis-sil").onclick = () => { if(confirm("Bütün fallarını silmek istediğine emin misin?")){ ls("gecmis",[]); gecmisCiz(); tuttuCiz(); } };
 
-// ---------------------------------------------------------------- yedek
+// ---------------------------------------------------------------- kayıtlı falları doğrula (bozuk ya da kurcalanmış kayıt atılır)
 function falTemizle(x){
   if(!x || typeof x !== "object" || !has(TURLER, x.tur) || !has(FALCILAR, x.falci)) return null;
   const id = Number(x.id), t = Number(x.t); if(!Number.isFinite(id) || !Number.isFinite(t)) return null;
@@ -978,61 +979,6 @@ function falTemizle(x){
     ...(Array.isArray(x.kartlar) ? { kartlar: x.kartlar.filter(k => TAROT.includes(k)).slice(0,3) } : {}),
     ...(Array.isArray(x.sohbet) ? { sohbet: x.sohbet.slice(0,5).map(m => ({ s:str(m&&m.s,400), c:str(m&&m.c,4000), t:Number(m&&m.t)||0 })) } : {}) };
 }
-$("#yedek-al").onclick = async () => {
-  const veri = { uygulama:"neyse-halin", surum:1, t:Date.now(), ayar:(()=>{ const a={...(ls("ayar")||{})}; delete a.ozelAnahtar; return a; })(), gecmis:gecmis() };
-  const ad = "neyse-halin-yedek-" + new Date().toISOString().slice(0,10) + ".json";
-  const dosya = new File([JSON.stringify(veri)], ad, {type:"application/json"});
-  if(navigator.canShare && navigator.canShare({files:[dosya]})){ try{ await navigator.share({files:[dosya], title:"Neyse Halin yedeği"}); }catch(e){} }
-  else { const a=document.createElement("a"); a.href=URL.createObjectURL(dosya); a.download=ad; a.click(); }
-  $("#yedek-sonuc").textContent = `${veri.gecmis.length} fal yedeklendi.`;
-};
-$("#yedek-yukle").onchange = async e => {
-  const f = e.target.files[0]; if(!f) return;
-  try{
-    const v = JSON.parse(await f.text());
-    if(v.uygulama!=="neyse-halin" || !Array.isArray(v.gecmis)) throw 0;
-    const g = gecmis(), varolan = new Set(g.map(x=>x.id));
-    const yeni = v.gecmis.map(falTemizle).filter(x => x && !varolan.has(x.id));
-    ls("gecmis", [...g, ...yeni].sort((a,b)=>b.t-a.t).slice(0,200));
-    const a = ls("ayar")||{}, va = (v.ayar && typeof v.ayar === "object") ? v.ayar : {};
-    ls("ayar", {...a, ad: a.ad || String(va.ad||"").slice(0,40), dogum: a.dogum || (/^\d{4}-\d{2}-\d{2}$/.test(va.dogum) ? va.dogum : ""),
-      hiz: a.hiz || (["0.9","1","1.15"].includes(va.hiz) ? va.hiz : "1")});
-    ayarDoldur(); selamCiz(); tuttuCiz();
-    $("#yedek-sonuc").textContent = `${yeni.length} fal geri yüklendi.`;
-  }catch(err){ $("#yedek-sonuc").textContent = "Bu dosya Neyse Halin yedeği değil."; }
-  e.target.value = "";
-};
-
-// ---------------------------------------------------------------- kurulum (PWA)
-let kurOlay = null, kurIstek = false;
-function kurGoster(){ kurIstek = true; kurGuncelle(); }
-function kurGuncelle(){ const kapali = Date.now() - (ls("kurKapat")||0) < 7*864e5;
-  $("#kur-kart").classList.toggle("gizli", !kurIstek || kapali || kuruluMu() || adim !== 0); }
-$("#kur-kapat").onclick = () => { ls("kurKapat", Date.now()); kurGuncelle(); };
-const kuruluMu = () => matchMedia("(display-mode: standalone)").matches || navigator.standalone;
-if("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(()=>{});
-window.addEventListener("beforeinstallprompt", e => { e.preventDefault(); kurOlay = e; if(!kuruluMu()) kurGoster(); });
-window.addEventListener("appinstalled", () => $("#kur-kart").classList.add("gizli"));
-const ios = /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
-if(ios && !kuruluMu()){ kurGoster(); }
-const KUR_YARDIM = () => ios ? "Safari'de alttaki <b>Paylaş</b> düğmesine (kutudan çıkan ok), sonra <b>Ana Ekrana Ekle</b>'ye bas."
-  : "Chrome'da sağ üstteki <b>⋮</b> (üç nokta) menüsünden <b>Ana ekrana ekle</b> ya da <b>Uygulamayı yükle</b>'ye bas.";
-async function kurBas(hedef){
-  if(kuruluMu()){ hedef.innerHTML = "Neyse Halin zaten telefonunda kurulu ☕"; return; }
-  if(kurOlay){ kurOlay.prompt(); const c = await kurOlay.userChoice; kurOlay = null;
-    if(c.outcome==="accepted"){ $("#kur-kart").classList.add("gizli"); hedef.innerHTML = "Kuruldu, ana ekranında ☕"; } return; }
-  hedef.innerHTML = KUR_YARDIM() + " Böylece falların da kaybolmaz.";
-}
-$("#kur").onclick = () => kurBas($("#kur-yazi"));
-const SITE_TAM = "https://cepatolye.github.io/neyse-halin/";
-async function tavsiye(hedef){ olay("tavsiye");
-  const yazi = "Ben Neyse Halin'de fal baktırdım, sen de bak ☕ Kahve, el, tarot, rüya tabiri. Ücretsiz, üyelik yok:";
-  if(navigator.share){ try{ await navigator.share({ title:"Neyse Halin", text:yazi, url:SITE_TAM }); return; }catch(e){ if(e.name === "AbortError") return; } }
-  window.open("https://wa.me/?text=" + encodeURIComponent(yazi + " " + SITE_TAM), "_blank");
-  if(hedef) hedef.textContent = "WhatsApp açılmazsa bu adresi gönder: " + SITE_TAM;
-}
-document.querySelectorAll("[data-tavsiye]").forEach(b => { b.innerHTML = ik("paylas") + "<span>Tavsiye et</span>"; b.onclick = () => tavsiye($("#" + b.dataset.tavsiye)); });
-document.querySelectorAll("[data-kur]").forEach(b => { b.innerHTML = ik("kur") + "<span>Ana ekrana ekle</span>"; b.onclick = () => kurBas($("#" + b.dataset.kur)); });
 
 // ---------------------------------------------------------------- açılış
 (function(){

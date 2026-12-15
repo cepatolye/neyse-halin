@@ -35,11 +35,12 @@ jobs:
         run: printf '%s' "$GEMINI_KEY" | wrangler secret put GEMINI_KEY
       - name: Deneme
         run: |
-          sleep 5
-          curl -s https://neyse-halin.cepatolyeapp.workers.dev/durum; echo
+          sleep 8
+          U=https://neyse-halin.cepatolyeapp.workers.dev
+          echo "durum:"; curl -s $U/durum; echo
+          echo "fal (deneme cihazı, istatistiğe girmez):"
           curl -s -X POST -H "Origin: https://cepatolye.github.io" -H "Content-Type: application/json" \
-            -d '{"cihaz":"deneme-github-actions","mod":"sohbet","tur":"deneme","falci":"deneme","govde":{"contents":[{"role":"user","parts":[{"text":"Tek kelimeyle merhaba de."}]}]}}' \
-            https://neyse-halin.cepatolyeapp.workers.dev/fal | head -c 400; echo
-          curl -s -X POST -H "Origin: https://cepatolye.github.io" -H "Content-Type: application/json" \
-            -d '{"metin":"Merhaba, ben Falcı Fatoş.","ses":"Kore","tarz":"Sıcak bir tonla oku:"}' \
-            https://neyse-halin.cepatolyeapp.workers.dev/ses | head -c 300; echo
+            -d '{"cihaz":"deneme-github-actions","mod":"fal","tur":"niyet","falci":"fatos","kullanici":"Deneme: tek cümleyle cevap ver, niyetim olur mu?","resimler":[]}' \
+            $U/fal | head -c 300; echo
+          echo "origin olmadan (403 beklenir):"; curl -s -o /dev/null -w "%{http_code}" -X POST -d '{}' $U/fal; echo
+          echo "özet:"; curl -s $U/ozet | head -c 300; echo

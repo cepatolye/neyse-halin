@@ -45,7 +45,7 @@ function hafizaMetni(h){
   if(!g.length) return "Bu kişiye ilk kez fal bakıyorsun.";
   return "Bu kişiye daha önce bakılan fallardan notlar (en yenisi önce):\n" + g.map(x => {
     const s = TUTTU[x.tuttu] ? ` — kişi bunun için "${TUTTU[x.tuttu]}" dedi` : "";
-    return `- ${tarihYaz(x.t)}, ${TUR_AD[x.tur]}, ${FALCI[x.falci].ad}: ${String(x.ozet||"").slice(0,200)}${s}`;
+    return `- ${tarihYaz(x.t)}, ${TUR_AD[x.tur]}, ${FALCI[x.falci].ad}: ${String(x.ozet||"").slice(0,200).replace(/[\r\n"`<>{}\[\]]/g," ")}${s}`;
   }).join("\n") + "\nUygun düşerse bunlardan birine kısaca değin (ör. 'geçen falında çıkan yol...'). Zorlama.";
 }
 export function falSistemi({ tur, falci, ad, dogum, hafizaListe }){

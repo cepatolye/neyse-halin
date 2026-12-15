@@ -8,3 +8,16 @@ compatibility_flags = ["global_fetch_strictly_public"]
 [[kv_namespaces]]
 binding = "SAYAC"
 id = "KV_ID"
+
+[[durable_objects.bindings]]
+name = "SAYAC_DO"
+class_name = "Sayac"
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["Sayac"]
+
+[[ratelimits]]
+name = "HIZ"
+namespace_id = "1001"
+simple = { limit = 30, period = 60 }
