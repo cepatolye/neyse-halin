@@ -50,6 +50,15 @@ textarea{min-height:110px;resize:vertical}
 .kisa-yol{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:8px}
 .kisa-yol button{background:var(--kag);border:1px solid var(--cizgi);border-radius:14px;padding:10px 4px;font:700 14px Nunito,sans-serif;color:var(--kahve);display:flex;flex-direction:column;align-items:center;gap:4px;cursor:pointer}
 .kisa-yol svg{width:24px;height:24px;color:var(--bakir)}
+.kisa-yol button[data-k="ask"]{grid-column:1/-1;flex-direction:row;justify-content:center;gap:10px;padding:13px;background:linear-gradient(90deg,#fbe0ea,#f6ebdc);border-color:#e7a9bf;font-size:15.5px}
+.kisa-yol button[data-k="ask"] svg{color:#c4505e}
+@media (prefers-color-scheme: dark){.kisa-yol button[data-k="ask"]{background:linear-gradient(90deg,#3a1a28,#221912);border-color:#6a3348}}
+.ask-puan{text-align:center;margin:4px 0 14px;padding:14px;border-radius:16px;background:linear-gradient(135deg,#fbe0ea,#f6ebdc)}
+.ask-puan span{display:block;font:700 18px Lora,serif;color:var(--kahve)}
+.ask-puan b{display:block;font:800 46px Nunito,sans-serif;color:#c4505e;line-height:1.1}
+.ask-puan small{font-size:13px;color:#8a5a4a}
+@media (prefers-color-scheme: dark){.ask-puan{background:linear-gradient(135deg,#3a1a28,#2a1e15)}.ask-puan small{color:#d9a0a8}}
+.onay{display:flex;gap:10px;align-items:center;font-weight:600}.onay input{width:22px;height:22px;flex:none}
 /* adımlar */
 .adim-bas{display:flex;align-items:center;gap:10px;margin:6px 0 2px}
 .geri{width:40px;height:40px;border-radius:12px;border:1px solid var(--cizgi);background:var(--kag);color:var(--kahve);display:flex;align-items:center;justify-content:center;cursor:pointer;flex:none}
@@ -134,6 +143,13 @@ textarea{min-height:110px;resize:vertical}
 @keyframes kapiIsik{0%,10%{opacity:0}40%,80%{opacity:1}95%,100%{opacity:0}}
 .sahne .guvercin{opacity:0;animation:ucus 8s ease-in-out infinite}
 @keyframes ucus{0%,38%{opacity:0;transform:translate(100px,120px) scale(.5)}45%{opacity:1}70%{opacity:1;transform:translate(150px,52px) scale(1.15)}80%,100%{opacity:0;transform:translate(176px,30px) scale(1.2)}}
+.sahne .kalp1{animation:kalp1 4s ease-in-out infinite}.sahne .kalp2{animation:kalp2 4s ease-in-out infinite}
+@keyframes kalp1{0%,100%{transform:translateX(0)}45%,55%{transform:translateX(24px) scale(1.08)}}
+@keyframes kalp2{0%,100%{transform:translateX(0)}45%,55%{transform:translateX(-24px) scale(1.08)}}
+.sahne .kivilcim{opacity:0;transform-origin:100px 100px;animation:kivilcim 4s ease-out infinite}
+@keyframes kivilcim{0%,42%{opacity:0;transform:scale(.5)}50%{opacity:1;transform:scale(1)}70%,100%{opacity:0;transform:scale(1.5)}}
+.sahne .halka-nabiz{opacity:0;transform-origin:100px 100px;animation:nabiz 4s ease-out infinite}
+@keyframes nabiz{0%,45%{opacity:0;transform:scale(.6)}52%{opacity:.9}90%,100%{opacity:0;transform:scale(2.2)}}
 /* konuşan portre */
 .p .agiz{opacity:0;transform-box:fill-box;transform-origin:center}
 .konusuyor .p .agiz{opacity:1;animation:konus .9s steps(1) infinite}
@@ -244,7 +260,7 @@ nav button.aktif{color:var(--kahve);background:#f3e2cc}
       <p class="ipucu">Falcılar sana adınla seslensin diye.</p>
     </div>
     <button class="btn buyuk" id="basla">Tüm fallar ve falcılar</button>
-    <p class="ipucu" style="text-align:center;margin:12px 0 0">ya da hemen seç: 6 fal türü, 7 falcı</p>
+    <p class="ipucu" style="text-align:center;margin:12px 0 0">ya da hemen seç: 7 fal türü, 7 falcı</p>
     <div class="kisa-yol" id="kisa-yol"></div>
     <div class="satir" style="margin-top:6px"><button class="btn ikincil" data-tavsiye="ana-not"></button><button class="btn ikincil" data-kur="ana-not"></button></div>
     <p class="ipucu" id="ana-not" style="text-align:center"></p>
@@ -312,7 +328,7 @@ nav button.aktif{color:var(--kahve);background:#f3e2cc}
       <p>Görüş ve önerin için: <a href="mailto:cepatolyeapp@gmail.com" style="color:var(--kahve);font-weight:700">cepatolyeapp@gmail.com</a> · Instagram: <a href="https://instagram.com/neysehalinapp" target="_blank" rel="noopener" style="color:var(--kahve);font-weight:700">@neysehalinapp</a></p>
     </div>
   </div>
-  <p class="uyari">Sürüm 32 · Neyse Halin eğlence amaçlıdır. Fallar yapay zekayla yorumlanır; sağlık, hukuk ya da para kararlarını fala göre vermeyin.<br>Rüya tabiri ve yıldızname gelenekten derlenmiş yorumlardır, dinî hüküm değildir.</p>
+  <p class="uyari">Sürüm 33 · Neyse Halin eğlence amaçlıdır. Fallar yapay zekayla yorumlanır; sağlık, hukuk ya da para kararlarını fala göre vermeyin.<br>Rüya tabiri ve yıldızname gelenekten derlenmiş yorumlardır, dinî hüküm değildir.</p>
 </section>
 </main>
 
@@ -327,7 +343,7 @@ nav button.aktif{color:var(--kahve);background:#f3e2cc}
 // ---------------------------------------------------------------- veri
 const TURLER = {
   kahve:{ad:"Kahve falı",ik:"☕"}, el:{ad:"El falı",ik:"✋"}, tarot:{ad:"Tarot",ik:"🃏"},
-  ruya:{ad:"Rüya tabiri",ik:"🌙"}, yildizname:{ad:"Yıldızname",ik:"✨"}, niyet:{ad:"Niyet",ik:"🕊️"}
+  ruya:{ad:"Rüya tabiri",ik:"🌙"}, yildizname:{ad:"Yıldızname",ik:"✨"}, niyet:{ad:"Niyet",ik:"🕊️"}, ask:{ad:"Aşk uyumu",ik:"💞"}
 };
 const FALCILAR = {
   fatos:{ad:"Falcı Fatoş",ik:"👩🏻‍🦱",kisa:"Sıcak, teselli eden mahalle ablası"},
@@ -340,8 +356,9 @@ const FALCILAR = {
 };
 
 // ---------------------------------------------------------------- simgeler ve portreler
-const TUR_ACIK = {kahve:"Fincanın ne diyor?", el:"Avucundaki yollar", tarot:"Üç kart, üç zaman", ruya:"Gördüğünün tabiri", yildizname:"Adının yıldızı", niyet:"Olur mu, olmaz mı?"};
+const TUR_ACIK = {kahve:"Fincanın ne diyor?", el:"Avucundaki yollar", tarot:"Üç kart, üç zaman", ruya:"Gördüğünün tabiri", yildizname:"Adının yıldızı", niyet:"Olur mu, olmaz mı?", ask:"İki isim, bir uyum"};
 const IK = {
+  ask:`<path d="M9.5 18.5S3.5 15 3.5 10.6A3.2 3.2 0 0 1 9.5 9a3.2 3.2 0 0 1 5.6 1"/><path d="M15.5 21s-5-3-5-6.7a2.8 2.8 0 0 1 5-1.7 2.8 2.8 0 0 1 5 1.7c0 3.7-5 6.7-5 6.7z"/>`,
   kahve:`<path d="M5 9h12v4.5A5.5 5.5 0 0 1 11.5 19h-1A5.5 5.5 0 0 1 5 13.5z"/><path d="M17 10.5h1.2a2.6 2.6 0 0 1 0 5.2H16.5"/><path d="M3 21.5h18"/><path d="M9 2.5c-1 1.4 1 2.6 0 4M13 2.5c-1 1.4 1 2.6 0 4"/>`,
   el:`<path d="M8 13V5.5a1.5 1.5 0 0 1 3 0V11"/><path d="M11 11V4a1.5 1.5 0 0 1 3 0v7"/><path d="M14 11V5.5a1.5 1.5 0 0 1 3 0V12"/><path d="M17 9.5a1.5 1.5 0 0 1 3 0V15a7 7 0 0 1-7 7h-1.2a6 6 0 0 1-5-2.8L4.2 15a1.5 1.5 0 0 1 2.5-1.6L8 15"/>`,
   tarot:`<rect x="3.5" y="5" width="10" height="15" rx="1.6" transform="rotate(-10 8.5 12.5)"/><rect x="10.5" y="4" width="10" height="15" rx="1.6" transform="rotate(8 15.5 11.5)"/><path d="M15.6 8.5l.9 2 2 .5-1.6 1.3.3 2-1.6-1-1.7 1 .4-2-1.6-1.3 2-.5z"/>`,
@@ -467,6 +484,12 @@ function sahneIc(tur){
     ic = disk("#22284d", "#0b0d1f") + yildiz(28) + `<g class="burc"><circle cx="100" cy="100" r="84" fill="none" stroke="#d9a066" stroke-opacity=".45" stroke-width="1"/><circle cx="100" cy="100" r="74" fill="none" stroke="#d9a066" stroke-opacity=".3" stroke-width=".8"/>${Array.from({length:12},(_,i)=>`<g transform="rotate(${i*30} 100 100)"><path d="M100 16 V26" stroke="#d9a066" stroke-opacity=".6"/><circle cx="100" cy="21" r="1.6" fill="#d9a066" opacity=".8" transform="rotate(15 100 100)"/></g>`).join("")}</g>
       <g fill="none" stroke="#f3d68a" stroke-width="1.4" stroke-linecap="round">${n.slice(1).map((p,i)=>`<path class="ciz" pathLength="100" style="animation-delay:${i*0.9}s" d="M${n[i][0]} ${n[i][1]} L${p[0]} ${p[1]}"/>`).join("")}</g>
       ${n.map(([x,y],i)=>`<circle class="pirilti" style="animation-delay:${i*0.3}s" cx="${x}" cy="${y}" r="3.2" fill="#fff6d8"/>`).join("")}`;
+  } else if(tur === "ask"){   // iki kalp yaklaşır, buluşunca parlar
+    const kalp = r => `<path d="M0 ${r*0.9} C${-r*1.6} ${-r*0.1} ${-r*0.8} ${-r*1.3} 0 ${-r*0.45} C${r*0.8} ${-r*1.3} ${r*1.6} ${-r*0.1} 0 ${r*0.9}Z"/>`;
+    ic = disk("#5a1d3a", "#1f0b18") + yildiz(18) + `<circle class="halka-nabiz" cx="100" cy="100" r="30" fill="none" stroke="#f6c1cb" stroke-width="2"/>
+      <g transform="translate(62 104)"><g class="kalp1" fill="#e8577a" stroke="#ffd6df" stroke-width="1.2">${kalp(22)}</g></g>
+      <g transform="translate(138 104)"><g class="kalp2" fill="#f3a3b8" stroke="#ffe6ec" stroke-width="1.2">${kalp(22)}</g></g>
+      <g class="kivilcim" fill="#ffe08a">${[0,60,120,180,240,300].map(a=>`<circle cx="${(100+34*Math.cos(a*Math.PI/180)).toFixed(1)}" cy="${(100+34*Math.sin(a*Math.PI/180)).toFixed(1)}" r="2.6"/>`).join("")}</g>`;
   } else {  // niyet: kapı aralanır, ışık sızar, güvercin uçar
     ic = disk("#3a2416", "#170d07") + yildiz(12) + `<defs><radialGradient id="nk${u}" cx="50%" cy="60%" r="60%"><stop offset="0" stop-color="#fff3c4"/><stop offset="1" stop-color="#d9a066" stop-opacity="0"/></radialGradient></defs>
       <path d="M66 172 V86 Q66 50 100 50 Q134 50 134 86 V172Z" fill="#1a0f08" stroke="#d9a066" stroke-width="3"/>
@@ -526,7 +549,7 @@ function arayuzKur(){
   document.querySelectorAll("[data-geri]").forEach(b => { b.innerHTML = ik("geri"); b.onclick = () => adimGit(+b.dataset.geri); });
   dinleYaz(false); $("#paylas").innerHTML = ik("paylas") + "<span>Paylaş</span>";
   $("#basla").onclick = () => { const ad = $("#ad").value.trim(); if(ad){ const a=ls("ayar")||{}; a.ad=ad; ls("ayar",a); } adimGit(1); };
-  $("#kisa-yol").innerHTML = ["kahve","el","tarot","ruya","yildizname","niyet"].map(k => `<button data-k="${k}">${ik(k)}${TURLER[k].ad}</button>`).join("");
+  $("#kisa-yol").innerHTML = ["kahve","el","tarot","ruya","yildizname","niyet","ask"].map(k => `<button data-k="${k}">${ik(k)}${TURLER[k].ad}</button>`).join("");
   $("#kisa-yol").querySelectorAll("button").forEach(b => b.onclick = () => {
     const ad = $("#ad").value.trim(); if(ad){ const a=ls("ayar")||{}; a.ad=ad; ls("ayar",a); }
     turSec(b.dataset.k); });
@@ -534,7 +557,7 @@ function arayuzKur(){
 
 // Her falcı sadece kendi ihtisasına bakar
 const IHTISAS = { kahve:["fatos","telve","mualla","sevda"], el:["elaldi"], yildizname:["elaldi"], ruya:["elaldi","telve"],
-  tarot:["kadir","haticegul","sevda"], niyet:["haticegul","mualla","fatos"] };
+  tarot:["kadir","haticegul","sevda"], niyet:["haticegul","mualla","fatos"], ask:["haticegul","sevda","telve"] };
 const falcilariOf = t => IHTISAS[t] || Object.keys(FALCILAR);
 const uzmanlik = k => Object.keys(IHTISAS).filter(t => IHTISAS[t].includes(k)).map(t => TURLER[t].ad.replace(" falı","").replace(" tabiri","")).join(" · ");
 const ROMA = ["0","I","II","III","IV","V","VI","VII","VIII","IX","X","XI","XII","XIII","XIV","XV","XVI","XVII","XVIII","XIX","XX","XXI"];
@@ -615,6 +638,14 @@ function girdiCiz(){
       <label>Annenin adı</label><input id="anne">
       <label>Doğum tarihin (isteğe bağlı)</label><input id="ydogum" type="date" value="${esc((ls('ayar')||{}).dogum)}">
       <p class="ipucu">Yıldızname, adın ve annenin adının ebced hesabıyla bakılır. Doğum tarihini de yazarsan güneş burcunla karşılaştırır.</p>`;
+  else if(t==="ask"){ const a = ls("ayar")||{};
+    h = `<h2>Aşk uyumu</h2><p class="ipucu">İki ismi yaz. Doğum tarihlerini biliyorsan ekle, burçlarınız da yoruma girsin; bilmiyorsan boş bırak.</p>
+      <label for="ask1">Birinci isim</label><input id="ask1" maxlength="30" value="${esc(a.ad)}">
+      <label for="askd1">Doğum tarihi (isteğe bağlı)</label><input id="askd1" type="date" value="${esc(a.dogum)}">
+      <label for="ask2">İkinci isim</label><input id="ask2" maxlength="30">
+      <label for="askd2">Doğum tarihi (isteğe bağlı)</label><input id="askd2" type="date">
+      <label class="onay"><input type="checkbox" id="askbas"> Paylaşım kartında sadece baş harfler görünsün</label>
+      <p class="ipucu" style="font-weight:700">Eğlence amaçlıdır, kimsenin ilişkisi hakkında hüküm değildir. Kaydetmezsen yazdığın isimler saklanmaz.</p>`; }
   else if(t==="niyet") h = `<h2>Niyet tut</h2><p class="ipucu">Gözlerini kapat, niyetini tut, sonra yaz.</p><textarea id="niyet" placeholder="Niyetin..."></textarea>`;
   $("#girdi").innerHTML = h;
   $("#girdi").oninput = () => { $("#hata").innerHTML = ""; };
@@ -655,6 +686,16 @@ function kucult(dosya){
 
 // ---------------------------------------------------------------- türe özel bakış usulü
 // ---------------------------------------------------------------- istem
+function askPuan(a, b){   // aynı iki isim hep aynı puanı verir, sıra fark etmez; 55-97 arası
+  const n = [a, b].map(x => x.trim().toLocaleLowerCase("tr-TR").replace(/\s+/g, " ")).sort();
+  let h = (ebced(n[0]) * 7 + ebced(n[1]) * 7) >>> 0;
+  for(const ch of n.join("|")) h = (Math.imul(h, 31) + ch.codePointAt(0)) >>> 0;
+  return 55 + (h % 43);
+}
+function askBilgi(){
+  const a = $("#ask1").value.trim().slice(0,30), b = $("#ask2").value.trim().slice(0,30);
+  return { a, b, p: askPuan(a, b), ba: gunesBurcu($("#askd1").value), bb: gunesBurcu($("#askd2").value), bas: $("#askbas").checked };
+}
 function istem(){
   const t = durum.tur;
   const niyet = ($("#niyet")||{}).value?.trim();
@@ -668,8 +709,10 @@ function istem(){
     const dg = $("#ydogum").value, gb = gunesBurcu(dg);
     if(dg){ const a=ls("ayar")||{}; a.dogum=dg; ls("ayar",a); }
     if(gb) kullanici += ` Doğum tarihime göre güneş burcum ise ${gb}. Yıldızname burcumla güneş burcumu kısaca karşılaştır: ${gb===y.burc?"ikisi aynı çıkmış, bunun anlamını söyle":"ikisi farklı, yıldıznamenin isimden, güneş burcunun doğumdan geldiğini söyle ve iki yanımı birlikte yorumla"}.`; }
+  else if(t==="ask"){ const k = askBilgi(); durum.ask = k;
+    kullanici = `Aşk uyumumuza bakar mısın? Birinci kişi: ${k.a}${k.ba ? ` (${k.ba} burcu)` : ""}. İkinci kişi: ${k.b}${k.bb ? ` (${k.bb} burcu)` : ""}. Uygulamanın ebced hesabıyla bulduğu uyum puanı: %${k.p}. Bu puanı aynen kullan.`; }
   else if(t==="niyet") kullanici = "Bir niyet tuttum, niyetim şu: " + niyet + ". Bu niyetin olup olmayacağına dair falıma bak.";
-  if(niyet && t!=="niyet") kullanici += ` Bir de niyet tuttum: "${niyet}". Falın sonunda bu niyete özel bir şey söyle.`;
+  if(niyet && t!=="niyet" && t!=="ask") kullanici += ` Bir de niyet tuttum: "${niyet}". Falın sonunda bu niyete özel bir şey söyle.`;
   return { kullanici, resimler };
 }
 function eksikMi(){
@@ -679,6 +722,7 @@ function eksikMi(){
   if(t==="ruya" && !$("#ruya").value.trim()) return "Rüyanı yazmadın 🌙";
   if(t==="yildizname" && (!$("#yad").value.trim() || !$("#anne").value.trim())) return "Adını ve annenin adını yaz ✨";
   if(t==="niyet" && !$("#niyet").value.trim()) return "Niyetini yazmadın 🕊️";
+  if(t==="ask" && (!$("#ask1").value.trim() || !$("#ask2").value.trim())) return "İki ismi de yaz 💞";
   return "";
 }
 
@@ -689,7 +733,7 @@ async function sor(p){
   const a = ls("ayar")||{};
   const hafiza = gecmis().slice(0,6).map(x => ({ t:x.t, tur:x.tur, falci:x.falci, ozet:x.ozet, tuttu:x.tuttu }));
   const veri = { mod:"fal", cihaz:cihazNo(), tur:durum.tur, falci:durum.falci, kullanici:p.kullanici,
-    resimler:p.resimler.map(b => ({ mime:b.mime, data:b.data })), ad:a.ad || "", dogum:a.dogum || "", hafiza };
+    resimler:p.resimler.map(b => ({ mime:b.mime, data:b.data })), ad:a.ad || "", dogum:a.dogum || "", hafiza: durum.tur==="ask" ? [] : hafiza };
   let r, o;
   try{ r = await zamanli(WORKER + "/fal", {method:"POST", headers:{"Content-Type":"application/json"},
          body:JSON.stringify(veri)}, 175000);
@@ -730,6 +774,7 @@ $("#bak").onclick = async () => {
     el:["avucunu ışığa tutuyor","hayat çizgini izliyor","kalp çizgine bakıyor","kader çizgini arıyor"],
     tarot:["kartları karıştırıyor","geçmiş kartını açıyor","şimdi kartına bakıyor","gelecek kartını çeviriyor"],
     ruya:["rüyanı dinliyor","tabirnameyi açıyor","sembolleri tek tek çözüyor"],
+    ask:["isimlerin harflerini ebcede vuruyor","iki ismi yan yana koyuyor","yıldızlarınıza bakıyor","uyumu tartıyor"],
     niyet:["niyetini avucunda tartıyor","işaretleri sayıyor","cevabı tartıyor"],
     yildizname:[]
   }[durum.tur];
@@ -749,8 +794,8 @@ $("#bak").onclick = async () => {
     const m = metin.match(/\n?[\s*_]*ÖZET[\s*_]*:\s*(.+?)\s*$/i);
     const ozet = m ? m[1].replace(/[*_]+/g,"").trim() : metin.replace(/[*_]+/g,"").slice(0,120);
     const temiz = (m ? metin.slice(0, m.index) : metin).replace(/\*\*/g,"").trim();
-    const yeniFal = { id:Date.now(), t:Date.now(), tur:durum.tur, falci:durum.falci, metin:temiz, ozet, tuttu:null, ...(paylas ? {paylas} : {}), ...(hassas ? {hassas:true} : {}), ...(durum.tur==="tarot" ? {kartlar:[...durum.tarot]} : {}) };
-    const g = gecmis(); g.unshift(yeniFal); ls("gecmis", g.slice(0,200));
+    const yeniFal = { id:Date.now(), t:Date.now(), tur:durum.tur, falci:durum.falci, metin:temiz, ozet, tuttu:null, ...(durum.tur==="ask" && durum.ask ? {ask:{...durum.ask}} : {}), ...(paylas ? {paylas} : {}), ...(hassas ? {hassas:true} : {}), ...(durum.tur==="tarot" ? {kartlar:[...durum.tarot]} : {}) };
+    if(yeniFal.tur !== "ask"){ const g = gecmis(); g.unshift(yeniFal); ls("gecmis", g.slice(0,200)); }   // aşk uyumu sadece istenirse kaydedilir
     clearInterval(zam);
     if(benim !== istekNo) return;          // bu arada başka bir fal açıldı: yeni fal geçmişte bekliyor
     const sh = $("#sonuc .sahne");
@@ -766,7 +811,7 @@ $("#bak").onclick = async () => {
 };
 function sonucCiz(x, anim){
   const f = FALCILAR[x.falci];
-  $("#sonuc").innerHTML = `<div class="kagit"><div class="cini"></div><div class="ic"><div class="ust">${portre(x.falci, true)}<div style="flex:1"><b>${f.ad}</b><div class="ipucu">${TURLER[x.tur].ad} · ${new Date(x.t).toLocaleString("tr-TR",{day:"numeric",month:"long",hour:"2-digit",minute:"2-digit"})}</div></div><button class="ust-dinle" aria-label="Dinle">${ik("ses")}</button></div>${x.kartlar ? `<div class="tarot kucuk">${x.kartlar.map((k,i)=>tarotKart(k,i)).join("")}</div>` : ""}<div class="metin"></div>${anim?'<p class="atla">Hepsini görmek için dokun</p>':''}<p class="ipucu fal-sil" style="text-align:right;margin:14px 0 0;cursor:pointer;text-decoration:underline">Bu falı sil</p></div></div>`;
+  $("#sonuc").innerHTML = `<div class="kagit"><div class="cini"></div><div class="ic"><div class="ust">${portre(x.falci, true)}<div style="flex:1"><b>${f.ad}</b><div class="ipucu">${TURLER[x.tur].ad} · ${new Date(x.t).toLocaleString("tr-TR",{day:"numeric",month:"long",hour:"2-digit",minute:"2-digit"})}</div></div><button class="ust-dinle" aria-label="Dinle">${ik("ses")}</button></div>${x.kartlar ? `<div class="tarot kucuk">${x.kartlar.map((k,i)=>tarotKart(k,i)).join("")}</div>` : ""}${x.ask ? `<div class="ask-puan"><span>${esc(x.ask.a)} &amp; ${esc(x.ask.b)}</span><b>%${x.ask.p}</b><small>uyum · eğlence amaçlıdır</small></div>` : ""}<div class="metin"></div>${anim?'<p class="atla">Hepsini görmek için dokun</p>':''}${gecmis().some(y => y.id === x.id) ? `<p class="ipucu fal-sil" style="text-align:right;margin:14px 0 0;cursor:pointer;text-decoration:underline">Bu falı sil</p>` : `<button class="btn ikincil fal-kaydet" style="margin-top:14px">Fallarıma kaydet</button>`}</div></div>`;
   const m = $("#sonuc .metin"); let i = 0;
   x.metin.split(/\n+/).filter(s => s.trim()).forEach(par => { const p = document.createElement("p");
     par.trim().split(/(\s+)/).forEach(w => { if(!w.trim()){ p.appendChild(document.createTextNode(w)); return; }
@@ -777,6 +822,8 @@ function sonucCiz(x, anim){
     $("#sonuc .kagit").onclick = bitir; setTimeout(bitir, i*40+700); }
   $("#sonuc-dugme").classList.remove("gizli"); $("#yeni").classList.remove("gizli");
   $("#dinle").disabled = $("#paylas").disabled = false;
+  const fk = $("#sonuc .fal-kaydet"); if(fk) fk.onclick = e => { e.stopPropagation();
+    const g = gecmis(); if(!g.some(y => y.id === x.id)){ g.unshift(x); ls("gecmis", g.slice(0,200)); } fk.outerHTML = `<p class="ipucu" style="text-align:right;margin:14px 0 0">Fallarına kaydedildi ✓</p>`; };
   const fs = $("#sonuc .fal-sil"); if(fs) fs.onclick = e => { e.stopPropagation();
     if(!confirm("Bu falı ve falcıyla konuşmalarını silmek istediğine emin misin?")) return;
     sesDur(); ls("gecmis", gecmis().filter(y => y.id !== x.id)); sonFal = null; $("#sohbet").innerHTML = ""; tuttuCiz(); sekme("gecmis"); };
@@ -874,7 +921,7 @@ function yardimKarti(){ const ad = (ls("ayar")||{}).ad;
 const SORU_SINIRI = 5;
 const ONERI = { kahve:["Şu yolu biraz aç","O harf kimi gösteriyor?","Ne zaman olacak?"], el:["Kalp çizgimi biraz daha aç","Önümüzdeki yıl nasıl geçer?","Para çizgim ne diyor?"],
   tarot:["Gelecek kartını biraz aç","Kime dikkat etmeliyim?","Ne zaman olacak?"], ruya:["Bu rüya hayırlı mı?","Rüyamdaki kişi kim olabilir?","Ne yapmam lazım?"],
-  yildizname:["Hangi işler bana uğurlu?","Gönül işlerim nasıl?","Bu yıl neye dikkat edeyim?"], niyet:["Ne zaman olur?","Neyi değiştirmeliyim?","Başka ne görüyorsun?"] };
+  yildizname:["Hangi işler bana uğurlu?","Gönül işlerim nasıl?","Bu yıl neye dikkat edeyim?"], ask:["Güçlü yanımız ne?","Nelere dikkat edelim?","Bu bağı ne güçlendirir?"], niyet:["Ne zaman olur?","Neyi değiştirmeliyim?","Başka ne görüyorsun?"] };
 async function sohbetSor(soru){
   const x = sonFal; if(!x) return;
   if(await bakimKontrol()) throw new Error("Bakımdayız 🛠️ " + (+bakim.dk > 0 ? `Yaklaşık ${Math.round(+bakim.dk)} dakika sonra tekrar sor.` : "Birazdan tekrar sor."));
@@ -944,14 +991,22 @@ $("#paylas").onclick = async () => { olay("paylas");
   // sahne madalyonu + portre
   const hale = x.createRadialGradient(W/2,600,60,W/2,600,330); hale.addColorStop(0,R[2]+"55"); hale.addColorStop(1,R[2]+"00"); x.fillStyle=hale; x.fillRect(0,260,W,700);
   const sim = await svgResim(sahneSvg(fal.tur), 360); if(sim) x.drawImage(sim, W/2-180, 430, 360, 360);
+  if(fal.ask){ x.save(); x.shadowColor="rgba(0,0,0,.55)"; x.shadowBlur=18; x.fillStyle="#fff8ee"; x.font="800 120px Nunito, sans-serif"; x.fillText("%" + fal.ask.p, W/2, 655); x.restore(); }
   const pim = await svgResim(portre(fal.falci), 150);
   if(pim){ x.fillStyle="#fff8ee"; x.beginPath(); x.arc(W/2+150, 740, 82, 0, 7); x.fill(); x.drawImage(pim, W/2+75, 665, 150, 150); }
   const ad = (ls("ayar")||{}).ad;
-  x.fillStyle="#fff8ee"; x.font="bold 56px Nunito, sans-serif"; x.fillText(f.ad, W/2, 880);
+  let adSatir = 1;
+  const kisa = v => (v||"").trim().charAt(0).toLocaleUpperCase("tr-TR") + ".";
+  if(fal.ask){ const a1 = fal.ask.bas ? kisa(fal.ask.a) : fal.ask.a, a2 = fal.ask.bas ? kisa(fal.ask.b) : fal.ask.b;
+    x.fillStyle="#fff8ee"; x.font="bold 62px Lora, serif"; const sat = satirla(x, a1 + " & " + a2, 940).slice(0,2);
+    sat.forEach((l,i) => x.fillText(l, W/2, 880 + i*70)); adSatir = sat.length; }
+  else { x.fillStyle="#fff8ee"; x.font="bold 56px Nunito, sans-serif"; x.fillText(f.ad, W/2, 880); }
   x.fillStyle=R[3]; x.font="40px Nunito, sans-serif";
   const tn = {kahve:"kahve falı", el:"el falı", tarot:"tarot falı", ruya:"rüya tabiri", yildizname:"yıldıznamesi", niyet:"niyet falı"}[fal.tur] || TURLER[fal.tur].ad;
-  x.fillText(ad ? tamlayan(ad) + " " + tn : tn.charAt(0).toLocaleUpperCase("tr-TR") + tn.slice(1), W/2, 938);
-  let y = 990;
+  const altY = 938 + (adSatir-1)*70;
+  if(fal.ask) x.fillText(tamlayan(f.ad) + " yorumu · aşk uyumu", W/2, altY);
+  else x.fillText(ad ? tamlayan(ad) + " " + tn : tn.charAt(0).toLocaleUpperCase("tr-TR") + tn.slice(1), W/2, altY);
+  let y = altY + 52;
   if(fal.kartlar && fal.kartlar.length){ x.fillStyle=R[2]; x.font="600 34px Nunito, sans-serif"; x.fillText(fal.kartlar.join("  ·  "), W/2, y); y += 46; }
   x.strokeStyle=R[2]; x.lineWidth=2; x.beginPath(); x.moveTo(W/2-120, y); x.lineTo(W/2+120, y); x.stroke(); y += 100;
   x.fillStyle="#fffaf3"; x.font="italic 64px Lora, serif";
@@ -980,7 +1035,7 @@ $("#paylas").onclick = async () => { olay("paylas");
 // ---------------------------------------------------------------- tuttu mu?
 function tuttuCiz(){
   const g = gecmis(), hafta = 7*864e5;
-  const x = g.find(f => !f.tuttu && !f.sorma && Date.now()-f.t > hafta && f.tur!=="ruya");
+  const x = g.find(f => !f.tuttu && !f.sorma && Date.now()-f.t > hafta && f.tur!=="ruya" && f.tur!=="ask");
   if(!x){ $("#tuttu-alani").innerHTML=""; return; }
   const f = FALCILAR[x.falci];
   if(x.hassas){
@@ -1030,7 +1085,7 @@ function falTemizle(x){
   const id = Number(x.id), t = Number(x.t); if(!Number.isFinite(id) || !Number.isFinite(t)) return null;
   const str = (v, n) => String(v ?? "").slice(0, n);
   return { id, t, tur:x.tur, falci:x.falci, metin:str(x.metin, 20000), ozet:str(x.ozet, 300),
-    tuttu: ["tuttu","tutmadi","belki"].includes(x.tuttu) ? x.tuttu : null, ...(x.sorma ? {sorma:true} : {}), ...(x.hassas ? {hassas:true} : {}), ...(x.paylas ? {paylas:str(x.paylas,160)} : {}),
+    tuttu: ["tuttu","tutmadi","belki"].includes(x.tuttu) ? x.tuttu : null, ...(x.sorma ? {sorma:true} : {}), ...(x.hassas ? {hassas:true} : {}), ...(x.paylas ? {paylas:str(x.paylas,160)} : {}), ...(x.ask && typeof x.ask === "object" ? { ask:{ a:str(x.ask.a,30), b:str(x.ask.b,30), p:Math.min(97, Math.max(55, Math.round(+x.ask.p) || 55)), ba:str(x.ask.ba,12), bb:str(x.ask.bb,12), bas:!!x.ask.bas } } : {}),
     ...(Array.isArray(x.kartlar) ? { kartlar: x.kartlar.filter(k => TAROT.includes(k)).slice(0,3) } : {}),
     ...(Array.isArray(x.sohbet) ? { sohbet: x.sohbet.slice(0,5).map(m => ({ s:str(m&&m.s,400), c:str(m&&m.c,4000), t:Number(m&&m.t)||0 })) } : {}) };
 }

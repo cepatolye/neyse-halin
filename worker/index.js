@@ -4,7 +4,7 @@ import { falSistemi, sohbetSistemi, TUR_AD } from "./istemler.js";
 const IZINLI = ["https://cepatolye.github.io"];
 const MODELLER = ["gemini-3.5-flash", "gemini-2.5-flash", "gemini-3.5-flash-lite", "gemini-2.5-flash-lite"];
 const SES_MODELLER = ["gemini-3.5-flash-tts", "gemini-2.5-flash-tts", "gemini-2.5-flash-preview-tts", "gemini-2.5-flash-lite-preview-tts"];
-const TURLER = ["kahve", "el", "tarot", "ruya", "yildizname", "niyet"];
+const TURLER = ["kahve", "el", "tarot", "ruya", "yildizname", "niyet", "ask"];
 const FALCILAR = ["fatos", "elaldi", "haticegul", "telve", "kadir", "mualla", "sevda"];
 const SESLER = { fatos: "Kore", elaldi: "Charon", haticegul: "Sulafat", telve: "Gacrux", kadir: "Algenib", mualla: "Zephyr", sevda: "Laomedeia" };
 const TARZ = {
@@ -64,7 +64,7 @@ async function dene(env, ilk, suzgec, govde, butce = 150000) {
 }
 
 const IHTISAS = { kahve: ["fatos", "telve", "mualla", "sevda"], el: ["elaldi"], yildizname: ["elaldi"], ruya: ["elaldi", "telve"],
-  tarot: ["kadir", "haticegul", "sevda"], niyet: ["haticegul", "mualla", "fatos"] };
+  tarot: ["kadir", "haticegul", "sevda"], niyet: ["haticegul", "mualla", "fatos"], ask: ["haticegul", "sevda", "telve"] };
 const metin = (v, n) => String(v ?? "").slice(0, n);
 const temizAd = v => metin(v, 40).replace(/[\r\n"`<>{}\[\]]/g, " ").trim();
 
@@ -77,7 +77,7 @@ function falGovdesi(b) {
   if ((tur === "kahve" || tur === "el") && !resimler.length) return null;
   const kullanici = metin(b.kullanici, 4000); if (!kullanici.trim()) return null;
   return { tur, falci, govde: {
-    systemInstruction: { parts: [{ text: falSistemi({ tur, falci, ad: temizAd(b.ad), dogum: b.dogum, hafizaListe: Array.isArray(b.hafiza) ? b.hafiza.slice(0, 6) : [] }) }] },
+    systemInstruction: { parts: [{ text: falSistemi({ tur, falci, ad: temizAd(b.ad), dogum: b.dogum, hafizaListe: tur !== "ask" && Array.isArray(b.hafiza) ? b.hafiza.slice(0, 6) : [] }) }] },
     contents: [{ role: "user", parts: [...resimler.map(r => ({ inline_data: { mime_type: r.mime, data: r.data } })), { text: kullanici }] }],
     generationConfig: { temperature: 1.0, maxOutputTokens: 12000 } } };
 }
