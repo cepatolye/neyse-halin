@@ -47,8 +47,8 @@ textarea{min-height:110px;resize:vertical}
 .vitrin .selam{font-family:Lora,serif;font-size:22px;color:var(--kahve);margin:4px 0 0}
 .vitrin .alt{color:var(--soluk);font-size:14px;margin:2px 0 0}
 .buyuk{font-size:19px;padding:19px;border-radius:20px}
-.kisa-yol{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}
-.kisa-yol button{background:var(--kag);border:1px solid var(--cizgi);border-radius:14px;padding:10px 4px;font:600 12.5px Nunito,sans-serif;color:var(--kahve);display:flex;flex-direction:column;align-items:center;gap:4px;cursor:pointer}
+.kisa-yol{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:8px}
+.kisa-yol button{background:var(--kag);border:1px solid var(--cizgi);border-radius:14px;padding:10px 4px;font:700 14px Nunito,sans-serif;color:var(--kahve);display:flex;flex-direction:column;align-items:center;gap:4px;cursor:pointer}
 .kisa-yol svg{width:24px;height:24px;color:var(--bakir)}
 /* adımlar */
 .adim-bas{display:flex;align-items:center;gap:10px;margin:6px 0 2px}
@@ -243,7 +243,8 @@ nav button.aktif{color:var(--kahve);background:#f3e2cc}
       <input id="ad" placeholder="Adın" autocomplete="given-name">
       <p class="ipucu">Falcılar sana adınla seslensin diye.</p>
     </div>
-    <button class="btn buyuk" id="basla">Başla</button>
+    <button class="btn buyuk" id="basla">Tüm fallar ve falcılar</button>
+    <p class="ipucu" style="text-align:center;margin:12px 0 0">ya da hemen seç: 6 fal türü, 7 falcı</p>
     <div class="kisa-yol" id="kisa-yol"></div>
     <div class="satir" style="margin-top:6px"><button class="btn ikincil" data-tavsiye="ana-not"></button><button class="btn ikincil" data-kur="ana-not"></button></div>
     <p class="ipucu" id="ana-not" style="text-align:center"></p>
@@ -311,7 +312,7 @@ nav button.aktif{color:var(--kahve);background:#f3e2cc}
       <p>Görüş ve önerin için: <a href="mailto:cepatolyeapp@gmail.com" style="color:var(--kahve);font-weight:700">cepatolyeapp@gmail.com</a> · Instagram: <a href="https://instagram.com/neysehalinapp" target="_blank" rel="noopener" style="color:var(--kahve);font-weight:700">@neysehalinapp</a></p>
     </div>
   </div>
-  <p class="uyari">Sürüm 31 · Neyse Halin eğlence amaçlıdır. Fallar yapay zekayla yorumlanır; sağlık, hukuk ya da para kararlarını fala göre vermeyin.<br>Rüya tabiri ve yıldızname gelenekten derlenmiş yorumlardır, dinî hüküm değildir.</p>
+  <p class="uyari">Sürüm 32 · Neyse Halin eğlence amaçlıdır. Fallar yapay zekayla yorumlanır; sağlık, hukuk ya da para kararlarını fala göre vermeyin.<br>Rüya tabiri ve yıldızname gelenekten derlenmiş yorumlardır, dinî hüküm değildir.</p>
 </section>
 </main>
 
@@ -525,7 +526,7 @@ function arayuzKur(){
   document.querySelectorAll("[data-geri]").forEach(b => { b.innerHTML = ik("geri"); b.onclick = () => adimGit(+b.dataset.geri); });
   dinleYaz(false); $("#paylas").innerHTML = ik("paylas") + "<span>Paylaş</span>";
   $("#basla").onclick = () => { const ad = $("#ad").value.trim(); if(ad){ const a=ls("ayar")||{}; a.ad=ad; ls("ayar",a); } adimGit(1); };
-  $("#kisa-yol").innerHTML = ["kahve","tarot","ruya"].map(k => `<button data-k="${k}">${ik(k)}${TURLER[k].ad}</button>`).join("");
+  $("#kisa-yol").innerHTML = ["kahve","el","tarot","ruya","yildizname","niyet"].map(k => `<button data-k="${k}">${ik(k)}${TURLER[k].ad}</button>`).join("");
   $("#kisa-yol").querySelectorAll("button").forEach(b => b.onclick = () => {
     const ad = $("#ad").value.trim(); if(ad){ const a=ls("ayar")||{}; a.ad=ad; ls("ayar",a); }
     turSec(b.dataset.k); });
