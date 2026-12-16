@@ -349,7 +349,7 @@ nav button.aktif{color:var(--kahve);background:#f3e2cc}
       <p>Görüş ve önerin için: <a href="mailto:cepatolyeapp@gmail.com" style="color:var(--kahve);font-weight:700">cepatolyeapp@gmail.com</a> · Instagram: <a href="https://instagram.com/neysehalinapp" target="_blank" rel="noopener" style="color:var(--kahve);font-weight:700">@neysehalinapp</a></p>
     </div>
   </div>
-  <p class="uyari">Sürüm 37 · Neyse Halin eğlence amaçlıdır. Fallar yapay zekayla yorumlanır; sağlık, hukuk ya da para kararlarını fala göre vermeyin.<br>Rüya tabiri ve yıldızname gelenekten derlenmiş yorumlardır, dinî hüküm değildir.</p>
+  <p class="uyari">Sürüm 38 · Neyse Halin eğlence amaçlıdır. Fallar yapay zekayla yorumlanır; sağlık, hukuk ya da para kararlarını fala göre vermeyin.<br>Rüya tabiri ve yıldızname gelenekten derlenmiş yorumlardır, dinî hüküm değildir.</p>
 </section>
 </main>
 
@@ -582,7 +582,10 @@ function secilenCiz(){
   if(!tek) $("#secilen button").onclick = () => adimGit(2);
   $("#girdi-baslik").textContent = TURLER[durum.tur].ad;
 }
+// Instagram/Facebook'un Android'deki iç tarayıcısı kamerayı açtırmıyor: Chrome'a kaldığı yerden geçir, galeri burada da çalışır
+const kamerasizMi = () => /Android/i.test(navigator.userAgent) && /Instagram|FBAN|FBAV|FB_IAB/i.test(navigator.userAgent);
 function fotoBtn(){
+  if(kamerasizMi()) return `<div class="satir"><a class="foto-btn" id="chrome-cek" style="text-decoration:none;text-align:center;margin-top:12px" href="intent://${location.host}${location.pathname}?fal=${durum.tur}&falci=${durum.falci}#Intent;scheme=https;package=com.android.chrome;end">${ik("kamera")}Chrome'da çek</a><label class="foto-btn">${ik("galeri")}Galeriden seç<input type="file" id="dosya" accept="image/*" multiple class="gizli"></label></div><p class="ipucu" style="margin-top:10px">Instagram buradan kamerayı açtırmıyor. Telefonunun kamerasıyla çekip <b>Galeriden seç</b>'e de basabilirsin.</p>`;
   return `<div class="satir"><label class="foto-btn">${ik("kamera")}Fotoğraf çek<input type="file" id="kamera" accept="image/*" capture="environment" class="gizli"></label><label class="foto-btn">${ik("galeri")}Galeriden seç<input type="file" id="dosya" accept="image/*" multiple class="gizli"></label></div>`;
 }
 function dinleYaz(o, yazi){ $("#dinle").innerHTML = ik(o?"dur":"ses") + `<span>${yazi || (o?"Durdur":"Dinle")}</span>`;
@@ -1190,7 +1193,11 @@ document.querySelectorAll("[data-kur]").forEach(b => { b.innerHTML = ik("kur") +
   try{ const g = gecmis(); if(Array.isArray(g)){ const t = g.map(falTemizle).filter(Boolean); if(t.length !== g.length) ls("gecmis", t); } else ls("gecmis", []); }catch(e){ ls("gecmis", []); }
   try{ navigator.storage && navigator.storage.persist && navigator.storage.persist(); }catch(e){}
   { const ay = ls("ayar")||{}; if(ay.ozelAnahtar || ay.model){ delete ay.ozelAnahtar; delete ay.model; ls("ayar", ay); } ls("model", null); }
-  arayuzKur(); secimCiz(); tuttuCiz(); adimGit(0); bakimKontrol();
+  const q = new URLSearchParams(location.search), qt = q.get("fal"), qf = q.get("falci");   // Instagram'dan Chrome'a geçen kaldığı yerden sürsün
+  const devam = Object.hasOwn(IHTISAS, qt || "") && falcilariOf(qt).includes(qf);
+  if(devam){ durum.tur = qt; durum.falci = qf; }
+  if(qt || qf) try{ history.replaceState(null, "", location.pathname); }catch(e){}
+  arayuzKur(); secimCiz(); tuttuCiz(); adimGit(devam ? 3 : 0); bakimKontrol();
 })();
 </script>
 </body>
