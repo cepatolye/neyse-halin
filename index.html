@@ -47,6 +47,7 @@ textarea{min-height:110px;resize:vertical}
 .vitrin .selam{font-family:Lora,serif;font-size:22px;color:var(--kahve);margin:4px 0 0}
 .vitrin .alt{color:var(--soluk);font-size:14px;margin:2px 0 0}
 .buyuk{font-size:19px;padding:19px;border-radius:20px}
+.ne-bak{text-align:center;margin:20px 0 4px}
 .kisa-yol{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:8px}
 .kisa-yol button{background:var(--kag);border:1px solid var(--cizgi);border-radius:14px;padding:10px 4px;font:700 14px Nunito,sans-serif;color:var(--kahve);display:flex;flex-direction:column;align-items:center;gap:4px;cursor:pointer}
 .kisa-yol svg{width:24px;height:24px;color:var(--bakir)}
@@ -81,10 +82,6 @@ html[data-yazi="3"] .gunun{flex-direction:column;text-align:center}html[data-yaz
 .geri{width:40px;height:40px;border-radius:12px;border:1px solid var(--cizgi);background:var(--kag);color:var(--kahve);display:flex;align-items:center;justify-content:center;cursor:pointer;flex:none}
 .geri svg{width:20px;height:20px}
 .adim-bas h2{margin:0;flex:1}
-.noktalar{display:flex;gap:5px}
-.adimno{font-weight:800;color:var(--soluk);font-size:15px}
-.noktalar i{width:8px;height:8px;border-radius:50%;background:var(--cizgi)}
-.noktalar i.on{background:var(--bakir);width:20px;border-radius:4px}
 .izgara{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:12px}
 .tur{background:var(--kag);border:1.5px solid var(--cizgi);border-radius:18px;padding:16px 12px;cursor:pointer;text-align:left;transition:.15s}
 .tur .ik{width:44px;height:44px;border-radius:14px;background:#f3e2cc;color:var(--kahve);display:flex;align-items:center;justify-content:center;margin-bottom:8px}
@@ -277,29 +274,22 @@ nav button.aktif{color:var(--kahve);background:#f3e2cc}
       <p class="ipucu">Falcılar sana adınla seslensin diye.</p>
     </div>
     <div class="kart gunun" id="gunun"></div>
-    <button class="btn buyuk" id="basla">Tüm fallar ve falcılar</button>
-    <p class="ipucu" style="text-align:center;margin:12px 0 0">ya da hemen seç: 7 fal türü, 7 falcı</p>
+    <h2 class="ne-bak">Ne baktıralım?</h2>
     <div class="kisa-yol" id="kisa-yol"></div>
-    <div class="satir" style="margin-top:6px"><button class="btn ikincil" data-tavsiye="ana-not"></button><button class="btn ikincil" data-kur="ana-not"></button></div>
+    <div class="satir" style="margin-top:6px"><button class="btn ikincil" data-tavsiye="ana-not"></button></div>
     <p class="ipucu" id="ana-not" style="text-align:center"></p>
-  </div>
-
-  <!-- 1: tür -->
-  <div id="adim-1" class="gizli">
-    <div class="adim-bas"><button class="geri" data-geri="0" aria-label="Geri"></button><h2>Ne baktıralım?</h2><div class="noktalar"><span class="adimno">1/3</span></div></div>
-    <div class="izgara" id="turler"></div>
   </div>
 
   <!-- 2: falcı -->
   <div id="adim-2" class="gizli">
-    <div class="adim-bas"><button class="geri" data-geri="1" aria-label="Geri"></button><h2>Falcını seç</h2><div class="noktalar"><span class="adimno">2/3</span></div></div>
+    <div class="adim-bas"><button class="geri" data-geri="0" aria-label="Geri"></button><h2>Falcını seç</h2></div>
     <button class="btn ikincil farketmez" id="farketmez">Fark etmez, sen seç</button>
     <div class="izgara" id="falcilar"></div>
   </div>
 
   <!-- 3: girdi -->
   <div id="adim-3" class="gizli">
-    <div class="adim-bas"><button class="geri" data-geri="2" aria-label="Geri"></button><h2 id="girdi-baslik">Hazırlık</h2><div class="noktalar"><span class="adimno">3/3</span></div></div>
+    <div class="adim-bas"><button class="geri" data-geri="2" aria-label="Geri"></button><h2 id="girdi-baslik">Hazırlık</h2></div>
     <div class="secilen" id="secilen"></div>
     <div class="kart" id="girdi"></div>
     <button class="btn buyuk" id="bak">Falıma bak</button>
@@ -377,7 +367,6 @@ const FALCILAR = {
 };
 
 // ---------------------------------------------------------------- simgeler ve portreler
-const TUR_ACIK = {kahve:"Fincanın ne diyor?", el:"Avucundaki yollar", tarot:"Üç kart, üç zaman", ruya:"Gördüğünün tabiri", yildizname:"Adının yıldızı", niyet:"Olur mu, olmaz mı?", ask:"İki isim, bir uyum"};
 const IK = {
   ask:`<path d="M9.5 18.5S3.5 15 3.5 10.6A3.2 3.2 0 0 1 9.5 9a3.2 3.2 0 0 1 5.6 1"/><path d="M15.5 21s-5-3-5-6.7a2.8 2.8 0 0 1 5-1.7 2.8 2.8 0 0 1 5 1.7c0 3.7-5 6.7-5 6.7z"/>`,
   kahve:`<path d="M5 9h12v4.5A5.5 5.5 0 0 1 11.5 19h-1A5.5 5.5 0 0 1 5 13.5z"/><path d="M17 10.5h1.2a2.6 2.6 0 0 1 0 5.2H16.5"/><path d="M3 21.5h18"/><path d="M9 2.5c-1 1.4 1 2.6 0 4M13 2.5c-1 1.4 1 2.6 0 4"/>`,
@@ -534,13 +523,39 @@ function svgResim(svg, w){
 // ---------------------------------------------------------------- adımlar
 let adim = 0;
 function adimGit(n){
-  if(n===2 && falcilariOf(durum.tur).length < 2) n = 1;
-  adim = n; for(let i=0;i<4;i++) $("#adim-"+i).classList.toggle("gizli", i!==n);
+  if(n===1 || (n===2 && falcilariOf(durum.tur).length < 2)) n = 0;
+  adim = n; for(const i of [0,2,3]) $("#adim-"+i).classList.toggle("gizli", i!==n);
   if(n===3) secilenCiz();
   if(n===0) selamCiz();
   if(typeof kurGuncelle === "function" && $("#kur-kapat")) try{ kurGuncelle(); }catch(e){}
-  window.scrollTo(0,0);
+  window.scrollTo(0,0); yolEsleSonra();
 }
+// ---------------------------------------------------------------- telefonun geri tuşu
+// Geçmişte açık olan her ekran için bir kayıt durur: geri tuşu bir önceki ekrana döner, ana ekranda uygulamadan çıkarır.
+let yol = [], sonYer = "fal0", yolBekle = 0;
+const yer = () => { const s = ["fal","sonuc","gecmis","ayar"].find(x => !$("#s-"+x).classList.contains("gizli")); return s==="fal" ? "fal"+adim : s; };
+function yolEsleSonra(){ clearTimeout(yolBekle); yolBekle = setTimeout(yolEsle, 0); }
+function yolEsle(){
+  const y = yer();
+  if(y !== sonYer){
+    const i = yol.indexOf(y);
+    if(y==="fal0") yol = [];
+    else if(i >= 0) yol = yol.slice(0, i);
+    else if(y==="gecmis" || y==="ayar" || sonYer==="sonuc" || (y==="sonuc" && sonYer!=="gecmis")) yol = ["fal0"];   // sonuçtan geri: form değil ana ekran ya da Fallarım
+    else yol.push(sonYer);
+    sonYer = y;
+  }
+  const v = (history.state && history.state.nh) || 0, d = yol.length;
+  if(d < v) history.go(d - v);
+  else for(let k=v+1; k<=d; k++) history.pushState({nh:k}, "");
+}
+function geriAdim(){
+  const y = yol.pop(); if(!y) return;
+  const sonuctan = sonYer==="sonuc"; sesDur(); sonYer = y;
+  if(y.startsWith("fal")){ sekme("fal"); if(sonuctan){ durum.fotolar=[]; durum.tarot=[]; secimCiz(); tuttuCiz(); } adimGit(+y.slice(3)); } else sekme(y);
+}
+if("scrollRestoration" in history) history.scrollRestoration = "manual";
+window.addEventListener("popstate", e => { clearTimeout(yolBekle); const k = (e.state && e.state.nh) || 0; while(yol.length > k) geriAdim(); if(yol.length < k) yolEsle(); });
 // ---------------------------------------------------------------- günün falcısı: her günün kendi falcısı var, sözü her hafta değişir
 const GUN_FALCI = ["sevda","telve","elaldi","mualla","kadir","haticegul","fatos"];   // pazardan başlar
 const GUN_SOZ = {
@@ -603,9 +618,8 @@ function arayuzKur(){
   $("#farketmez").onclick = () => { const l = falcilariOf(durum.tur); durum.falci = l[Math.floor(Math.random()*l.length)]; secimCiz(); adimGit(3); };
   document.querySelectorAll("nav button").forEach(b => { const s = b.dataset.s;
     b.innerHTML = ik({fal:"kahve",gecmis:"liste",ayar:"ayar"}[s]) + ({fal:"Fal",gecmis:"Fallarım",ayar:"Ayarlar"}[s]); });
-  document.querySelectorAll("[data-geri]").forEach(b => { b.innerHTML = ik("geri"); b.onclick = () => adimGit(+b.dataset.geri); });
+  document.querySelectorAll("[data-geri]").forEach(b => { b.innerHTML = ik("geri"); b.onclick = () => adimGit(yol.length ? +yol[yol.length-1].slice(3) || 0 : 0); });
   dinleYaz(false); $("#paylas").innerHTML = ik("paylas") + "<span>Paylaş</span>";
-  $("#basla").onclick = () => { const ad = $("#ad").value.trim(); if(ad){ const a=ls("ayar")||{}; a.ad=ad; ls("ayar",a); } adimGit(1); };
   $("#kisa-yol").innerHTML = ["kahve","el","tarot","ruya","yildizname","niyet","ask"].map(k => `<button data-k="${k}">${ik(k)}${TURLER[k].ad}</button>`).join("");
   $("#kisa-yol").querySelectorAll("button").forEach(b => b.onclick = () => {
     const ad = $("#ad").value.trim(); if(ad){ const a=ls("ayar")||{}; a.ad=ad; ls("ayar",a); }
@@ -681,7 +695,7 @@ function sekme(ad){
   document.querySelectorAll("nav button").forEach(b => b.classList.toggle("aktif", b.dataset.s===ad || (ad==="sonuc"&&b.dataset.s==="fal")));
   if(ad==="gecmis") gecmisCiz();
   if(ad==="ayar") ayarDoldur();
-  window.scrollTo(0,0);
+  window.scrollTo(0,0); yolEsleSonra();
 }
 document.querySelectorAll("nav button").forEach(b => b.onclick = () => { sesDur(); const sonuctan = !$("#s-sonuc").classList.contains("gizli"); sekme(b.dataset.s); if(b.dataset.s==="fal" && sonuctan){ durum.fotolar=[]; durum.tarot=[]; secimCiz(); tuttuCiz(); adimGit(0); } });
 
@@ -691,9 +705,6 @@ function turSec(k){
   durum.tur = k; secimCiz(); adimGit(falcilariOf(k).length > 1 ? 2 : 3);
 }
 function secimCiz(){
-  $("#turler").innerHTML = Object.entries(TURLER).map(([k,t]) =>
-    `<div class="tur ${k===durum.tur?'sec':''}" data-k="${k}"><span class="ik">${ik(k)}</span><b>${t.ad}</b><small>${TUR_ACIK[k]}</small></div>`).join("");
-  $("#turler").querySelectorAll(".tur").forEach(e => e.onclick = () => turSec(e.dataset.k));
   const liste = falcilariOf(durum.tur);
   if(!liste.includes(durum.falci)) durum.falci = liste[0];
   $("#falcilar").innerHTML = liste.map(k => { const f = FALCILAR[k];
@@ -921,7 +932,7 @@ function sonucCiz(x, anim){
   sohbetCiz();
   if(anim && krizFal){ $("#sonuc").insertAdjacentHTML("beforeend", yardimKarti()); krizFal = false; }
 }
-$("#yeni").onclick = () => { sesDur(); durum.fotolar=[]; durum.tarot=[]; secimCiz(); tuttuCiz(); sekme("fal"); adimGit(1); };
+$("#yeni").onclick = () => { sesDur(); durum.fotolar=[]; durum.tarot=[]; secimCiz(); tuttuCiz(); sekme("fal"); adimGit(0); };
 
 // ---------------------------------------------------------------- sesli okuma (Gemini sesi, olmazsa telefonun sesi)
 const SESSIZ = "data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAIA+AAACABAAZGF0YQAAAAA=";
