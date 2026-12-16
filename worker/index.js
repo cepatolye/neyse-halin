@@ -3,7 +3,7 @@ import { DurableObject } from "cloudflare:workers";
 import { falSistemi, sohbetSistemi, TUR_AD } from "./istemler.js";
 import { hitapTemizle, kufurluMu } from "./havuz.js";
 const IZINLI = ["https://cepatolye.github.io"];
-const MODELLER = ["gemini-3.5-flash", "gemini-2.5-flash", "gemini-3.5-flash-lite", "gemini-2.5-flash-lite"];
+const MODELLER = ["gemini-3.5-flash", "gemini-3.5-flash-lite", "gemini-flash-lite-latest"];   // 2.5 ailesi kapandı (404)
 const SES_MODELLER = ["gemini-3.5-flash-tts", "gemini-2.5-flash-tts", "gemini-2.5-flash-preview-tts", "gemini-2.5-flash-lite-preview-tts"];
 const TURLER = ["kahve", "el", "tarot", "ruya", "yildizname", "niyet", "ask"];
 const FALCILAR = ["fatos", "elaldi", "haticegul", "telve", "kadir", "mualla", "sevda"];
@@ -50,8 +50,8 @@ async function dene(env, ilk, suzgec, govde, butce = 150000) {
     const hizli = !hizliYok && /^gemini-3/.test(m) && !govde.generationConfig?.responseModalities && !govde.generationConfig?.speechConfig;
     const yolla = hizli ? { ...govde, generationConfig: { ...govde.generationConfig, thinkingConfig: { thinkingLevel: "low" } } } : govde;
     try {
-      // ilk model en fazla 100 sn düşünebilir; geri kalan süre yedek (daha hızlı) modellere kalır
-      const sure = Math.max(8000, Math.min(i === 0 ? 100000 : 60000, bitis - Date.now()));
+      // ilk model en fazla 40 sn düşünebilir; kimse fal için bir buçuk dakika beklemez, sonra hızlı yedeğe geçilir (ses üretimi hariç)
+      const sure = Math.max(8000, Math.min(i === 0 ? (govde.generationConfig?.speechConfig ? 100000 : 40000) : 60000, bitis - Date.now()));
       r = await fetch(`${env.GEMINI_TABAN || API}/models/${m}:generateContent`, { method: "POST", signal: AbortSignal.timeout(sure),
         headers: { "Content-Type": "application/json", "x-goog-api-key": env.GEMINI_KEY }, body: JSON.stringify(yolla) });
       j = await r.json().catch(() => ({}));
@@ -176,12 +176,12 @@ async function isle(req, env, ctx) {
   if (!a.ok) return red(a);
   const iade = () => ctx.waitUntil(sayac.iade({ gun: g, cihaz, ipk, mod }).catch(() => {}));
 
-  const s = await dene(env, MODELLER, n => /flash/.test(n) && !/(image|tts|live|audio|preview|exp)/.test(n), kur.govde);
+  const s = await dene(env, MODELLER, n => /flash/.test(n) && !/(image|tts|live|audio|preview|exp|omni)/.test(n), kur.govde);
   if (!s.ok) { iade(); console.log("fal", s.son.join(" | ")); return yanit({ hata: "gemini", ayrinti: s.son.join(" | ").slice(0, 600) }, s.son.every(x => x.startsWith("429")) ? 429 : 502); }
   const aday = s.j.candidates?.[0];
   let metin = (aday?.content?.parts || []).filter(p => !p.thought).map(p => p.text || "").join("").trim();
   metin = hitapTemizle(metin);   // yasak hitaplar modelden kaçtıysa temizlenir
-  metin = metin.replace(/^[\s*_]*PAYLA\p{L}{0,2}[\s*_]*:/gimu, "\nPAYLAŞ:").trim();   // "PAYLAZ:" gibi bozuk etiketler
+  metin = metin.replace(/^[\s*_]*PAYLA\p{L}{0,2}[\s*_]*:/gimu, "\nPAYLAŞ:").replace(/,(?=\p{L})/gu, ", ").trim();   // "PAYLAZ:" gibi bozuk etiketler
   const pz = kur.tur === "ask" && String(b.kullanici || "").match(/uyum puanı: %(\d{2})/);
   if (pz) metin = metin.replace(/(%\s?|yüzde\s)(\d{1,3})\b/gi, (m, on, n) => n === pz[1] ? m : on + pz[1]);   // puan uygulamanınkiyle aynı kalsın
   if (!metin) { iade(); return yanit({ hata: "bos", neden: aday?.finishReason || s.j.promptFeedback?.blockReason || "?" }, 502); }
