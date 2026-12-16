@@ -349,7 +349,7 @@ nav button.aktif{color:var(--kahve);background:#f3e2cc}
       <p>Görüş ve önerin için: <a href="mailto:cepatolyeapp@gmail.com" style="color:var(--kahve);font-weight:700">cepatolyeapp@gmail.com</a> · Instagram: <a href="https://instagram.com/neysehalinapp" target="_blank" rel="noopener" style="color:var(--kahve);font-weight:700">@neysehalinapp</a></p>
     </div>
   </div>
-  <p class="uyari">Sürüm 36 · Neyse Halin eğlence amaçlıdır. Fallar yapay zekayla yorumlanır; sağlık, hukuk ya da para kararlarını fala göre vermeyin.<br>Rüya tabiri ve yıldızname gelenekten derlenmiş yorumlardır, dinî hüküm değildir.</p>
+  <p class="uyari">Sürüm 37 · Neyse Halin eğlence amaçlıdır. Fallar yapay zekayla yorumlanır; sağlık, hukuk ya da para kararlarını fala göre vermeyin.<br>Rüya tabiri ve yıldızname gelenekten derlenmiş yorumlardır, dinî hüküm değildir.</p>
 </section>
 </main>
 
@@ -1152,7 +1152,8 @@ function falTemizle(x){
 let kurOlay = null, kurIstek = false;
 function kurGoster(){ kurIstek = true; kurGuncelle(); }
 function kurGuncelle(){ const kapali = Date.now() - (ls("kurKapat")||0) < 7*864e5;
-  $("#kur-kart").classList.toggle("gizli", !kurIstek || kapali || kuruluMu() || adim !== 0); }
+  const iciAndroid = /Android/i.test(navigator.userAgent) && /Instagram|FBAN|FBAV|FB_IAB/i.test(navigator.userAgent);   // Reels'ten gelen: ilk falından sonra öner
+  $("#kur-kart").classList.toggle("gizli", !(kurIstek || (iciAndroid && gecmis().length)) || kapali || kuruluMu() || adim !== 0); }
 $("#kur-kapat").onclick = () => { ls("kurKapat", Date.now()); kurGuncelle(); };
 const kuruluMu = () => matchMedia("(display-mode: standalone)").matches || navigator.standalone;
 if("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(()=>{});
@@ -1167,6 +1168,8 @@ async function kurBas(hedef){
   if(kuruluMu()){ hedef.innerHTML = "Neyse Halin zaten telefonunda kurulu ☕"; return; }
   if(kurOlay){ kurOlay.prompt(); const c = await kurOlay.userChoice; kurOlay = null;
     if(c.outcome==="accepted"){ $("#kur-kart").classList.add("gizli"); hedef.innerHTML = "Kuruldu, ana ekranında ☕"; } return; }
+  if(uygIci && /Android/i.test(navigator.userAgent)){ olay("tarayicida-ac");
+    hedef.innerHTML = `Instagram'ın içinden kurulamıyor. <a style="color:inherit;font-weight:800" href="intent://${location.host}${location.pathname}#Intent;scheme=https;package=com.android.chrome;end">Chrome'da aç</a>, sonra orada <b>Kur</b>'a bas. Açılmazsa sağ üstteki <b>⋯</b> menüsünden <b>Tarayıcıda aç</b>'ı seç.`; return; }
   hedef.innerHTML = KUR_YARDIM() + " Böylece falların da kaybolmaz.";
 }
 $("#kur").onclick = () => kurBas($("#kur-yazi"));
