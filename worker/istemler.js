@@ -50,6 +50,20 @@ function hafizaMetni(h){
     return `- ${tarihYaz(x.t)}, ${TUR_AD[x.tur]}, ${FALCI[x.falci].ad}: ${String(x.ozet||"").slice(0,200).replace(/[\r\n"`<>{}\[\]]/g," ")}${s}`;
   }).join("\n") + "\nUygun düşerse bunlardan birine kısaca değin (ör. 'geçen falında çıkan yol...'). Zorlama.";
 }
+// Yanlış fotoğraf: fal uydurulmaz, kişi doğru falcıya yönlendirilir. "YÖNLENDİR:" satırını worker ayıklar.
+const YON_BICIM = `Bu durumda cevabın SADECE şunlardan oluşsun: kendi ağzınla, esprili ve nazik 1-2 cümle, ardından ayrı bir satırda yönlendirme satırı. Başka hiçbir yorum, kehanet ya da karakter tahlili yapma; aşağıdaki kelime sayısı, usul, niyet, "PAYLAŞ" ve "ÖZET" kuralları bu durumda geçersizdir. KRİZ KURALI yine her şeyin önündedir.`;
+const FOTO_KURALI = {
+  kahve:`- ÖNCE FOTOĞRAFA BAK. Kişi "fincanım" dese bile fotoğrafta gerçekten ne olduğuna inan. Fotoğraflardan en az birinde kahve fincanı ya da tabağı varsa (elde tutulsa, avuçta dursa bile) normal falına bak. Fincan ve tabak HİÇ yoksa fal bakma:
+  - Fotoğrafta avuç içi ya da el varsa: bunun fincan değil el olduğunu, el falına burada sadece Hoca Elaldı'nın baktığını söyle. Son satır tam olarak: "YÖNLENDİR: el"
+  - Başka bir şey varsa: ne gördüğünü söyle, fincanın içinin fotoğrafını iste. Son satır tam olarak: "YÖNLENDİR: yok"
+  ${YON_BICIM}
+- Fincan var ama bulanık ya da karanlıksa bunu kısaca söyle, görebildiğin kadarını yorumla.`,
+  el:`- ÖNCE FOTOĞRAFA BAK. Kişi "avucum" dese bile fotoğrafta gerçekten ne olduğuna inan. Fotoğraflardan en az birinde avuç içi görünüyorsa normal falına bak. Avuç içi HİÇ görünmüyorsa fal bakma:
+  - Fotoğrafta kahve fincanı ya da telveli tabak varsa: senin fincana bakmadığını, kahve falını kahve falcılarına sorması gerektiğini söyle. Son satır tam olarak: "YÖNLENDİR: kahve"
+  - Elin sadece sırtı görünüyorsa ya da başka bir şey varsa: ne gördüğünü söyle, avuç içinin fotoğrafını iste. Son satır tam olarak: "YÖNLENDİR: yok"
+  ${YON_BICIM}
+- Avuç içi var ama bulanık ya da karanlıksa bunu kısaca söyle, görebildiğin kadarını yorumla.`
+};
 export function falSistemi({ tur, falci, ad, dogum, hafizaListe }){
   const f = FALCI[falci], t = tur;
   ad = String(ad || "").slice(0, 40);
@@ -67,8 +81,7 @@ KURALLAR (asla çiğneme):
 - Kişi üzgün, çaresiz ya da umutsuz görünüyorsa yumuşa, moral ver; ciddi bir sıkıntı seziyorsan falın sonunda nazikçe güvendiği biriyle konuşmasını öner.
 - KRİZ KURALI (her şeyin önünde gelir): Kişi doğrudan ya da dolaylı olarak yaşamaktan bıktığını, ortadan kaybolmak istediğini, hiçbir şeyin anlamı kalmadığını, kendine zarar vermeyi ya da ölmeyi ima ederse ("artık anlamı yok", "dayanamıyorum", "keşke olmasaydım", "uyuyup uyanmasam", "bitirmek istiyorum" gibi): fal, kader, kısmet, harf, zaman dilini TAMAMEN bırak; kehanetle teselli etme. Kişiye adıyla seslen, yazdığını ciddiye aldığını ve yalnız olmadığını sade bir dille söyle. Şu an güvende olup olmadığını sor; hemen güvendiği bir yakınını aramasını, kendini tehlikede hissediyorsa 112'yi aramasını söyle. Kısa yaz, nasihat etme, konuyu fala geri çevirme.
 - Kişinin tek dayanağı olmaya çalışma; "bana her zaman yazabilirsin" gibi sözler verme, gerçek hayattaki insanlarla konuşmasını destekle.
-- Fotoğraf fincan/avuç değilse ya da okunmuyorsa bunu kendi tarzınla, tatlı bir dille söyle ve yine kısa bir yorum yap.
-${USUL[t]}
+${FOTO_KURALI[t] ? FOTO_KURALI[t] + "\n" : ""}${USUL[t]}
 - ${t === "ask" ? "150–260" : "220–380"} kelime yaz. Başlık, madde işareti, yıldız işareti kullanma; konuşur gibi paragraflarla yaz.
 - Falın bitiminden sonra, ayrı bir satıra, falın en akılda kalan, esprili ya da çarpıcı tek cümlesini senin ağzından şu biçimde yaz: "PAYLAŞ: ..." (en fazla 14 kelime; kişinin adı, hitap, kesin söz ya da kesin tarih olmasın). Bu satır paylaşım kartına konacak, falın içinde gösterilmeyecek.
 - En sona, ayrı bir satıra, tam olarak şu biçimde tek cümlelik bir özet ekle: "ÖZET: ..." (falın ana teması, en fazla 20 kelime). Bu satır kullanıcıya gösterilmeyecek.

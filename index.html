@@ -349,7 +349,7 @@ nav button.aktif{color:var(--kahve);background:#f3e2cc}
       <p>Görüş ve önerin için: <a href="mailto:cepatolyeapp@gmail.com" style="color:var(--kahve);font-weight:700">cepatolyeapp@gmail.com</a> · Instagram: <a href="https://instagram.com/neysehalinapp" target="_blank" rel="noopener" style="color:var(--kahve);font-weight:700">@neysehalinapp</a></p>
     </div>
   </div>
-  <p class="uyari">Sürüm 38 · Neyse Halin eğlence amaçlıdır. Fallar yapay zekayla yorumlanır; sağlık, hukuk ya da para kararlarını fala göre vermeyin.<br>Rüya tabiri ve yıldızname gelenekten derlenmiş yorumlardır, dinî hüküm değildir.</p>
+  <p class="uyari">Sürüm 39 · Neyse Halin eğlence amaçlıdır. Fallar yapay zekayla yorumlanır; sağlık, hukuk ya da para kararlarını fala göre vermeyin.<br>Rüya tabiri ve yıldızname gelenekten derlenmiş yorumlardır, dinî hüküm değildir.</p>
 </section>
 </main>
 
@@ -796,6 +796,7 @@ async function sor(p){
          body:JSON.stringify(veri)}, 175000);
        o = await r.json().catch(()=>({})); }
   catch(e){ throw new Error(e.name==="AbortError" ? "Falcı çok uzun düşündü, bir daha dene ☕" : "İnternet bağlantını kontrol et, sonra tekrar dene ☕"); }
+  if(r.ok && o.metin && o.yonlendir) return { yonlendir:String(o.yonlendir), metin:String(o.metin) };
   if(r.ok && o.metin) return o.metin + (o.bitti==="MAX_TOKENS" ? "…" : "");
   if(o.hata==="bos") throw new Error(o.neden==="SAFETY" || o.neden==="PROHIBITED_CONTENT" ? "Falcı buna bakamadı. Başka bir fotoğraf ya da başka bir söz dene ☕" : "Falcı bu sefer bir şey diyemedi, bir daha dene. Hakkından düşmedi ☕");
   if(o.hata==="limit") throw new Error(`Bugünlük fal hakkın doldu (günde ${o.hak} fal). Yarın yine gel, falcılar seni bekler ☕`);
@@ -846,6 +847,7 @@ $("#bak").onclick = async () => {
     const ist = istem();
     const hassas = AYRILIK_RE.test(ist.kullanici.toLocaleLowerCase("tr-TR"));
     let metin = await sor(ist);
+    if(metin.yonlendir){ clearInterval(zam); if(benim === istekNo) yonlendirCiz(metin); return; }   // yanlış fotoğraf: fal sayılmaz, kaydedilmez
     const pm = metin.match(/^[\s*_]*PAYLA[ŞS][\s*_]*:\s*(.+)$/im);
     const paylas = pm && !krizFal ? pm[1].replace(/[*_"“”]+/g,"").trim().slice(0,140) : "";
     if(pm) metin = metin.replace(pm[0], "").trim();
@@ -867,6 +869,13 @@ $("#bak").onclick = async () => {
     $("#tekrar").onclick = () => { sekme("fal"); adimGit(3); };
   }
 };
+function yonlendirCiz(o){   // fincan yerine avuç (ya da tersi) gelince doğru falcıya götürür, fotoğraf yeniden çekilmez
+  const eski = durum.tur, hedef = (o.yonlendir==="el" || o.yonlendir==="kahve") && o.yonlendir!==eski ? o.yonlendir : "";
+  $("#sonuc").innerHTML = `<div class="kagit"><div class="cini"></div><div class="ic"><div class="ust">${portre(durum.falci, true)}<div style="flex:1"><b>${FALCILAR[durum.falci].ad}</b><div class="ipucu">Fal hakkından düşmedi</div></div></div><div class="metin hepsi"><p>${esc(o.metin.replace(/\*/g,""))}</p></div></div></div>${hedef ? `<button class="btn buyuk" id="yon-git">${hedef==="el" ? "Hoca Elaldı'ya götür" : "Kahve falcısı seç"}</button>` : ""}<button class="btn ${hedef ? "ikincil" : "buyuk"}" id="yon-foto">${eski==="el" ? "Avucumu çekeyim" : "Fincanımı çekeyim"}</button>${krizFal ? yardimKarti() : ""}`;
+  krizFal = false; olay("yonlendir/" + eski + "/" + (hedef || "yok"));
+  const g = $("#yon-git"); if(g) g.onclick = () => { durum.tur = hedef; durum.falci = falcilariOf(hedef)[0]; secimCiz(); sekme("fal"); adimGit(falcilariOf(hedef).length < 2 ? 3 : 2); };
+  $("#yon-foto").onclick = () => { durum.fotolar = []; secimCiz(); sekme("fal"); adimGit(3); };
+}
 function sonucCiz(x, anim){
   const f = FALCILAR[x.falci];
   $("#sonuc").innerHTML = `<div class="kagit"><div class="cini"></div><div class="ic"><div class="ust">${portre(x.falci, true)}<div style="flex:1"><b>${f.ad}</b><div class="ipucu">${TURLER[x.tur].ad} · ${new Date(x.t).toLocaleString("tr-TR",{day:"numeric",month:"long",hour:"2-digit",minute:"2-digit"})}</div></div><button class="ust-dinle" aria-label="Dinle">${ik("ses")}</button></div>${x.kartlar ? `<div class="tarot kucuk">${x.kartlar.map((k,i)=>tarotKart(k,i)).join("")}</div>` : ""}${x.ask ? `<div class="ask-puan"><span>${esc(x.ask.a)} &amp; ${esc(x.ask.b)}</span><b>%${x.ask.p}</b><small>uyum · eğlence amaçlıdır</small></div>` : ""}<div class="metin"></div>${anim?'<p class="atla">Hepsini görmek için dokun</p>':''}${gecmis().some(y => y.id === x.id) ? `<p class="ipucu fal-sil" style="text-align:right;margin:14px 0 0;cursor:pointer;text-decoration:underline">Bu falı sil</p>` : `<button class="btn ikincil fal-kaydet" style="margin-top:14px">Fallarıma kaydet</button>`}</div></div>`;

@@ -180,6 +180,13 @@ async function isle(req, env, ctx) {
   if (pz) metin = metin.replace(/(%\s?|yüzde\s)(\d{1,3})\b/gi, (m, on, n) => n === pz[1] ? m : on + pz[1]);   // puan uygulamanınkiyle aynı kalsın
   if (!metin) { iade(); return yanit({ hata: "bos", neden: aday?.finishReason || s.j.promptFeedback?.blockReason || "?" }, 502); }
 
+  // Yanlış fotoğraf (fincan yerine el gibi): fal sayılmaz, hak geri verilir, site doğru falcıya götürür
+  const yon = mod === "fal" && (kur.tur === "kahve" || kur.tur === "el") ? metin.match(/^[\s*_"“]*Y[ÖO]NLEND[İIiı]R[\s*_]*:[\s*_"“]*(el|kahve|yok)\b.*$/imu) : null;
+  if (yon) {
+    metin = metin.replace(/^[\s*_"“]*(Y[ÖO]NLEND[İIiı]R|PAYLA[ŞS]|[ÖO]ZET)[\s*_]*:.*$/gimu, "").trim().slice(0, 700);
+    const hedef = yon[1].toLowerCase(); iade();
+    return yanit({ metin: metin || "Bu fotoğrafta aradığımı göremedim.", yonlendir: hedef === kur.tur ? "yok" : hedef, bitti: "" });
+  }
   ctx.waitUntil(sayac.basari({ gun: g, cihaz, mod, tur: kur.tur, falci: kur.falci }).catch(e => console.log("sayac", e)));
   return yanit({ metin, bitti: aday?.finishReason || "", kalan: Math.max(0, a.hak - a.cn - 1) });
 }
