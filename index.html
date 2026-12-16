@@ -349,7 +349,7 @@ nav button.aktif{color:var(--kahve);background:#f3e2cc}
       <p>Görüş ve önerin için: <a href="mailto:cepatolyeapp@gmail.com" style="color:var(--kahve);font-weight:700">cepatolyeapp@gmail.com</a> · Instagram: <a href="https://instagram.com/neysehalinapp" target="_blank" rel="noopener" style="color:var(--kahve);font-weight:700">@neysehalinapp</a></p>
     </div>
   </div>
-  <p class="uyari">Sürüm 41 · Neyse Halin eğlence amaçlıdır. Fallar yapay zekayla yorumlanır; sağlık, hukuk ya da para kararlarını fala göre vermeyin.<br>Rüya tabiri ve yıldızname gelenekten derlenmiş yorumlardır, dinî hüküm değildir.</p>
+  <p class="uyari">Sürüm 42 · Neyse Halin eğlence amaçlıdır. Fallar yapay zekayla yorumlanır; sağlık, hukuk ya da para kararlarını fala göre vermeyin.<br>Rüya tabiri ve yıldızname gelenekten derlenmiş yorumlardır, dinî hüküm değildir.</p>
 </section>
 </main>
 
@@ -638,7 +638,29 @@ function gunesBurcu(t){ if(!t) return ""; const d=new Date(t), g=d.getDate(), a=
   const sinir=[[1,20,"Oğlak","Kova"],[2,19,"Kova","Balık"],[3,21,"Balık","Koç"],[4,20,"Koç","Boğa"],[5,21,"Boğa","İkizler"],[6,22,"İkizler","Yengeç"],
     [7,23,"Yengeç","Aslan"],[8,23,"Aslan","Başak"],[9,23,"Başak","Terazi"],[10,23,"Terazi","Akrep"],[11,22,"Akrep","Yay"],[12,22,"Yay","Oğlak"]];
   const x=sinir[a-1]; return g < x[1] ? x[2] : x[3]; }
-function ebced(ad){ return [...ad.toLocaleLowerCase("tr-TR")].reduce((t,h)=>t+(EBCED[h]||0),0); }
+function ebcedLatin(ad){ return [...ad.toLocaleLowerCase("tr-TR")].reduce((t,h)=>t+(EBCED[h]||0),0); }
+// Yıldızname için aslına uygun ebced: isim eski yazıdaki harfleriyle hesaplanır (Hasan حسن = 118). Sözlükte yoksa Osmanlı imlasına göre çevrilir.
+const HARF = {"ا":1,"آ":1,"ء":1,"ب":2,"پ":2,"ج":3,"چ":3,"د":4,"ه":5,"ة":5,"و":6,"ؤ":6,"ز":7,"ژ":7,"ح":8,"ط":9,"ى":10,"ي":10,"ئ":10,"ك":20,"گ":20,"ل":30,"م":40,"ن":50,"س":60,"ع":70,"ف":80,"ص":90,"ق":100,"ر":200,"ش":300,"ت":400,"ث":500,"خ":600,"ذ":700,"ض":800,"ظ":900,"غ":1000};
+const ESKI_YAZI = new Map("ahmet احمد|mehmet محمد|muhammet محمد|muhammed محمد|mahmut محمود|mustafa مصطفى|ali على|hasan حسن|hüseyin حسين|osman عثمان|ömer عمر|bekir بكر|ebubekir ابوبكر|ibrahim ابراهيم|ismail اسماعيل|yusuf يوسف|yakup يعقوب|ishak اسحاق|musa موسى|isa عيسى|davut داود|süleyman سليمان|yunus يونس|eyüp ايوب|idris ادريس|ilyas الياس|nuh نوح|adem آدم|salih صالح|harun هارون|zekeriya زكريا|yahya يحيى|lokman لقمان|abdullah عبدالله|abdurrahman عبدالرحمن|abdulkadir عبدالقادر|abdülkadir عبدالقادر|kadir قادر|kemal كمال|cemal جمال|celal جلال|bilal بلال|hilal هلال|murat مراد|selim سليم|salim سالم|selami سلامى|halil خليل|halit خالد|hamza حمزه|hamit حميد|abdülhamit عبدالحميد|hakkı حقى|hakan خاقان|halis خالص|ihsan احسان|irfan عرفان|imran عمران|ramazan رمضان|recep رجب|şaban شعبان|bayram بيرام|cuma جمعه|kerim كريم|kazım كاظم|latif لطيف|lütfi لطفى|mansur منصور|mesut مسعود|metin متين|muhsin محسن|muharrem محرم|muzaffer مظفر|münir منير|naci ناجى|nazım ناظم|necati نجاتى|necip نجيب|necmettin نجم الدين|nihat نهاد|nizamettin نظام الدين|nuri نورى|nurettin نور الدين|orhan اورخان|rahmi رحمى|raşit راشد|reşat رشاد|rıza رضا|rıdvan رضوان|rüstem رستم|sabri صبرى|sadık صادق|sait سعيد|sami سامى|selahattin صلاح الدين|serdar سردار|sinan سنان|sefa صفا|suat سعاد|şakir شاكر|şerif شريف|şükrü شكرى|şemsettin شمس الدين|tahir طاهر|tahsin تحسين|talat طلعت|talip طالب|tarık طارق|tayyip طيب|tevfik توفيق|ubeydullah عبيدالله|vahit وحيد|vedat وداد|veli ولى|veysel ويسل|zafer ظفر|zeki زكى|ziya ضيا|adnan عدنان|arif عارف|asım عاصم|atıf عاطف|aziz عزيز|azmi عزمى|baki باقى|behçet بهجت|burhan برهان|cabir جابر|cafer جعفر|cahit جاهد|cihan جهان|emin امين|emir امير|enes انس|enver انور|erdem اردم|fahri فخرى|fahrettin فخر الدين|faruk فاروق|fatih فاتح|fazıl فاضل|ferhat فرهاد|ferit فريد|fevzi فوزى|fikret فكرت|fikri فكرى|fuat فؤاد|galip غالب|habip حبيب|haydar حيدر|hayri خيرى|hayrettin خير الدين|hidayet هدايت|hikmet حكمت|hilmi حلمى|hulusi خلوصى|hüsnü حسنى|hüsamettin حسام الدين|izzet عزت|ismet عصمت|kamil كامل|kenan كنعان|mazhar مظهر|mecit مجيد|mert مرد|mirza ميرزا|mithat مدحت|nebi نبى|nasuh نصوح|rauf رؤف|refik رفيق|resul رسول|rıfat رفعت|ruhi روحى|sabahattin صباح الدين|sadettin سعد الدين|sadullah سعدالله|seyfettin سيف الدين|şahin شاهين|turan توران|timur تيمور|yasin ياسين|yaşar ياشار|yavuz ياوز|yasir ياسر|zeynel زين العابدين|furkan فرقان|taha طه|bünyamin بنيامين|cebrail جبرائيل|mikail ميكائيل|cüneyt جنيد|uğur اوغور|aslan ارسلان|arslan ارسلان|fatma فاطمة|fadime فاطمة|ayşe عائشة|aişe عائشة|hatice خديجة|zeynep زينب|emine امينة|amine آمنة|meryem مريم|zehra زهرا|rukiye رقية|ümmügülsüm ام كلثوم|gülsüm كلثوم|halime حليمة|hacer هاجر|havva حوا|asiye آسية|sare سارة|sara سارة|safiye صفية|saliha صالحة|sümeyye سمية|hafize حافظة|hafsa حفصة|hamide حميدة|hanife حنيفة|hayriye خيرية|huriye حورية|hürriyet حريت|kadriye قدرية|kamile كاملة|kevser كوثر|kübra كبرى|latife لطيفة|leyla ليلى|lale لاله|makbule مقبولة|medine مدينه|mediha مديحة|melek ملك|meliha مليحة|melike ملكة|meral مرال|mualla معلى|muazzez معزز|münevver منور|müzeyyen مزين|naciye ناجية|naime نعيمة|nazan نازان|nazlı نازلى|nazife نظيفة|nazmiye نظمية|necla نجلا|necmiye نجمية|neriman نريمان|nermin نرمين|nesrin نسرين|neşe نشئه|nevin نوين|nezahat نزاهت|nigar نكار|nilüfer نيلوفر|nimet نعمت|nur نور|nuran نوران|nuray نوراى|nurcan نورجان|nurhan نورخان|nuriye نورية|pakize پاكيزه|perihan پريخان|rabia رابعة|rahime رحيمة|raziye راضية|refika رفيقة|remziye رمزية|reyhan ريحان|sabiha صبيحة|sabriye صبرية|sacide ساجدة|sadiye سعدية|saniye ثانية|sakine سكينة|seher سحر|selma سلمى|semiha سميحة|semra سمرا|sevda سودا|sıdıka صديقة|suzan سوزان|süheyla سهيلا|şehnaz شهناز|şerife شريفة|şeyma شيما|şirin شيرين|şükran شكران|şükriye شكرية|şule شعله|tuba طوبى|türkan تركان|ulviye علوية|vesile وسيلة|yasemin ياسمين|zahide زاهدة|zarife ظريفة|zekiye زكية|zeliha زليخا|züleyha زليخا|zerrin زرين|zübeyde زبيدة|zühal زحل|zühre زهرة|elif اليف|esma اسما|esra اسرى|feride فريدة|ferda فردا|figen فكن|fikriye فكرية|filiz فيليز|firdevs فردوس|gülizar كلعذار|güler كولر|gül كل|gülşen كلشن|gülay كل آى|gülhan كلخان|gülcan كلجان|gülnur كلنور|gülnaz كلناز|hale هاله|handan خندان|hasibe حسيبة|hülya خوليا|hüsniye حسنية|iffet عفت|inci اينجى|kerime كريمة|adalet عدالت|adile عادلة|afife عفيفة|aliye علية|arife عارفة|arzu آرزو|atiye عطية|azize عزيزة|aziza عزيزة|banu بانو|bedia بديعة|bedriye بدرية|behiye بهية|belkıs بلقيس|besime بسيمة|beyza بيضا|canan جانان|cemile جميلة|cemre جمره|ceyda جيدا|didem ديدم|dilek ديلك|dilara دلارا|dürdane دردانه|ebru ابرو|eda ادا|emel امل|fahriye فخرية|faize فائزة|fazilet فضيلت|fevziye فوزية|müjgan مژكان|müberra مبرا|rana رعنا|ruken روكن|sultan سلطان|ümit اميد|ümran عمران|nihal نهال|nihan نهان|nida ندا|nisa نسا|sena ثنا|sude سوده|seda صدا|şebnem شبنم|büşra بشرى|betül بتول|berrin برين|merve مروه|müge موكه|feyza فيضا|feyzullah فيض الله|hayrunnisa خير النسا|nurhayat نور حيات|hayat حيات|rojda روژدا|berfin برفين|baran باران|cemil جميل|nazmi نظمى|kadri قدرى|necdet نجدت|şevket شوكت|saadet سعادت|servet ثروت|sedat سداد|selçuk سلجوق|ertuğrul ارطغرل|orhun اورخون|alaattin علاء الدين|bahri بحرى|bahar بهار|bedri بدرى|bahattin بها الدين|muammer معمر|mukaddes مقدس|nezihe نزيهة|perran پران|zekai ذكائى|zülfikar ذو الفقار|zülfiye زلفية|yeter يتر|songül صوك كل|gülten كلتن|aynur آى نور|aysel آيسل".split("|").map(x => { const i = x.indexOf(" "); return [x.slice(0,i), x.slice(i+1)]; }));
+const sadeAd = ad => ad.trim().toLocaleLowerCase("tr-TR").replace(/â/g,"a").replace(/î/g,"i").replace(/û/g,"u");
+function osmanlica(ad){   // sözlükte olmayan isim: kalın/ince ünlüye göre harf seçer
+  const h = [...ad];
+  const duz = {b:"ب",p:"پ",c:"ج","ç":"چ",d:"د",f:"ف",h:"ه",j:"ژ",l:"ل",m:"م",n:"ن",r:"ر","ş":"ش",v:"و",w:"و",y:"ى",z:"ز",t:"ت",x:"خ"};
+  return h.map((c,i) => {
+    const bas = i===0, son = i===h.length-1;
+    const unlu = (h.slice(i+1).join("").match(/^[^aeıioöuü]?([aeıioöuü])/) || [])[1] || (h.slice(0,i).join("").match(/([aeıioöuü])[^aeıioöuü]*$/) || [])[1] || "", kalin = "aıou".includes(unlu) && !!unlu;
+    if(c===h[i-1] && duz[c]) return "";                       // çift harf (şedde) bir sayılır
+    if(c==="a") return "ا"; if(c==="e") return bas ? "ا" : son ? "ه" : "";
+    if(c==="ı"||c==="i") return bas ? "اى" : "ى";
+    if("oöuü".includes(c)) return bas ? "او" : "و";
+    if(c==="k"||c==="q") return kalin ? "ق" : "ك"; if(c==="s") return kalin ? "ص" : "س";
+    if(c==="g"||c==="ğ") return kalin ? "غ" : "گ";
+    return duz[c] || ""; }).join("");
+}
+const eskiYazi = ad => sadeAd(ad).split(/[\s-]+/).map(x => ESKI_YAZI.get(x) || osmanlica(x)).join(" ");
+const sozlukte = ad => sadeAd(ad).split(/[\s-]+/).every(x => ESKI_YAZI.has(x));
+function ebced(ad){ return [...eskiYazi(ad)].reduce((t,h) => t+(HARF[h]||0), 0); }
+const adYaz = ad => sozlukte(ad) ? `${ad} (\u2067${eskiYazi(ad)}\u2069)` : ad;   // emin olduğumuz yazılışı gösterir
 function yildizname(ad, anne){
   const a = ebced(ad), b = ebced(anne), top = a+b, kalan = top % 12 || 12, z = BURCLAR[kalan-1];
   return {a,b,top,kalan,burc:z[0],eski:ESKI_AD[kalan-1],mizac:MIZAC[z[2]],gezegen:z[1],element:z[2],gun:z[3],renk:z[4],tas:z[5]};
@@ -694,7 +716,7 @@ function girdiCiz(){
   else if(t==="yildizname") h = `<h2>Yıldızname</h2><label>Adın</label><input id="yad" value="${esc((ls('ayar')||{}).ad)}">
       <label>Annenin adı</label><input id="anne">
       <label>Doğum tarihin (isteğe bağlı)</label><input id="ydogum" type="date" value="${esc((ls('ayar')||{}).dogum)}">
-      <p class="ipucu">Yıldızname, adın ve annenin adının ebced hesabıyla bakılır. Doğum tarihini de yazarsan güneş burcunla karşılaştırır.</p>`;
+      <p class="ipucu">Yıldızname, adın ve annenin adının eski yazıdaki harfleriyle, ebced hesabıyla bakılır. Doğum tarihini de yazarsan güneş burcunla karşılaştırır.</p>`;
   else if(t==="ask"){ const a = ls("ayar")||{};
     h = `<h2>Aşk uyumu</h2><p class="ipucu">İki ismi yaz. Doğum tarihlerini biliyorsan ekle, burçlarınız da yoruma girsin; bilmiyorsan boş bırak.</p>
       <label for="ask1">Birinci isim</label><input id="ask1" maxlength="30" value="${esc(a.ad)}">
@@ -745,7 +767,7 @@ function kucult(dosya){
 // ---------------------------------------------------------------- istem
 function askPuan(a, b){   // aynı iki isim hep aynı puanı verir, sıra fark etmez; 55-97 arası
   const n = [a, b].map(x => x.trim().toLocaleLowerCase("tr-TR").replace(/\s+/g, " ")).sort();
-  let h = (ebced(n[0]) * 7 + ebced(n[1]) * 7) >>> 0;
+  let h = (ebcedLatin(n[0]) * 7 + ebcedLatin(n[1]) * 7) >>> 0;   // aşk puanları değişmesin diye eski hesap
   for(const ch of n.join("|")) h = (Math.imul(h, 31) + ch.codePointAt(0)) >>> 0;
   return 55 + (h % 43);
 }
@@ -838,7 +860,7 @@ $("#bak").onclick = async () => {
     yildizname:["x"]
   }[durum.tur], 5);
   if(durum.tur==="yildizname"){ const ad=$("#yad").value.trim(), an=$("#anne").value.trim(), y=yildizname(ad,an);
-    adimlar=[`${ad} adının harflerini ebcede vuruyor`,`${ad} = ${y.a}`,`${an} adının harflerini ebcede vuruyor`,`${an} = ${y.b}`,
+    adimlar=[`${ad} adının harflerini ebcede vuruyor`,`${adYaz(ad)} = ${y.a}`,`${an} adının harflerini ebcede vuruyor`,`${adYaz(an)} = ${y.b}`,
       `topluyor: ${y.a} + ${y.b} = ${y.top}`,`12'ye bölüyor, kalan ${y.kalan}`,`yıldızın: ${y.eski} (${y.burc}) ✨`,`mizacın ${y.mizac.split(" ")[0]}`,`${y.gezegen} yıldızını okuyor`]; }
   $("#sonuc").innerHTML = `<div class="kagit"><div class="cini"></div><div class="bekle">${sahne(durum.tur, durum.falci)}<p id="adim"></p></div></div>`;
   let ai = 0; const yaz = () => { const e=$("#adim"); if(e){ const m=adimlar[Math.min(ai,adimlar.length-1)]; e.textContent = m.charAt(0).toLocaleUpperCase("tr-TR")+m.slice(1)+"..."; } ai++; };
@@ -854,7 +876,7 @@ $("#bak").onclick = async () => {
     const m = metin.match(/\n?[\s*_]*ÖZET[\s*_]*:\s*(.+?)\s*$/i);
     const ozet = m ? m[1].replace(/[*_]+/g,"").trim() : metin.replace(/[*_]+/g,"").slice(0,120);
     const temiz = (m ? metin.slice(0, m.index) : metin).replace(/\*\*/g,"").trim();
-    const hesap = durum.tur==="yildizname" ? (() => { const ad=$("#yad").value.trim(), an=$("#anne").value.trim(), y=yildizname(ad,an); return `${ad} ${y.a}, ${an} ${y.b}, toplamı ${y.top}. On ikiye bölününce kalan ${y.kalan}: yıldızın ${y.eski} (${y.burc}).\n\n`; })() : "";   // sayıları model değil uygulama yazar
+    const hesap = durum.tur==="yildizname" ? (() => { const ad=$("#yad").value.trim(), an=$("#anne").value.trim(), y=yildizname(ad,an); return `${adYaz(ad)} ${y.a}, ${adYaz(an)} ${y.b}, toplamı ${y.top}. On ikiye bölününce kalan ${y.kalan}: yıldızın ${y.eski} (${y.burc}).\n\n`; })() : "";   // sayıları model değil uygulama yazar
     const yeniFal = { id:Date.now(), t:Date.now(), tur:durum.tur, falci:durum.falci, metin:hesap + temiz, ozet, tuttu:null, ...(durum.tur==="ask" && durum.ask ? {ask:{...durum.ask}} : {}), ...(paylas ? {paylas} : {}), ...(hassas ? {hassas:true} : {}), ...(durum.tur==="tarot" ? {kartlar:[...durum.tarot]} : {}) };
     if(yeniFal.tur !== "ask"){ const g = gecmis(); g.unshift(yeniFal); ls("gecmis", g.slice(0,200)); }   // aşk uyumu sadece istenirse kaydedilir
     clearInterval(zam);
