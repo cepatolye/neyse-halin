@@ -1,7 +1,7 @@
 // Neyse Halin aracı sunucusu: Gemini anahtarı ve falcı talimatları burada gizli durur.
 import { DurableObject } from "cloudflare:workers";
 import { falSistemi, sohbetSistemi, TUR_AD } from "./istemler.js";
-import { hitapTemizle } from "./havuz.js";
+import { hitapTemizle, kufurluMu } from "./havuz.js";
 const IZINLI = ["https://cepatolye.github.io"];
 const MODELLER = ["gemini-3.5-flash", "gemini-2.5-flash", "gemini-3.5-flash-lite", "gemini-2.5-flash-lite"];
 const SES_MODELLER = ["gemini-3.5-flash-tts", "gemini-2.5-flash-tts", "gemini-2.5-flash-preview-tts", "gemini-2.5-flash-lite-preview-tts"];
@@ -42,18 +42,23 @@ async function modelListesi(env, suzgec) {
 
 // Sırayla modelleri dener; hepsi düşerse Google'ın güncel listesinden uygunları ekler. Toplam süre sınırlı.
 async function dene(env, ilk, suzgec, govde, butce = 150000) {
-  const son = [], adaylar = [...ilk], bitis = Date.now() + butce; let liste = false;
+  const son = [], adaylar = [...ilk], bitis = Date.now() + butce; let liste = false, tekrar = false, hizliYok = false;
   for (let i = 0; i < adaylar.length && i < 7 && Date.now() < bitis; i++) {
     const m = adaylar[i];
     let r, j;
+    // yeni modeller uzun uzun düşünüp falı 70 saniyeye çıkarıyordu: az düşünsün
+    const hizli = !hizliYok && /^gemini-3/.test(m) && !govde.generationConfig?.responseModalities && !govde.generationConfig?.speechConfig;
+    const yolla = hizli ? { ...govde, generationConfig: { ...govde.generationConfig, thinkingConfig: { thinkingLevel: "low" } } } : govde;
     try {
       // ilk model en fazla 100 sn düşünebilir; geri kalan süre yedek (daha hızlı) modellere kalır
       const sure = Math.max(8000, Math.min(i === 0 ? 100000 : 60000, bitis - Date.now()));
       r = await fetch(`${env.GEMINI_TABAN || API}/models/${m}:generateContent`, { method: "POST", signal: AbortSignal.timeout(sure),
-        headers: { "Content-Type": "application/json", "x-goog-api-key": env.GEMINI_KEY }, body: JSON.stringify(govde) });
+        headers: { "Content-Type": "application/json", "x-goog-api-key": env.GEMINI_KEY }, body: JSON.stringify(yolla) });
       j = await r.json().catch(() => ({}));
     } catch (e) { son.push(`zaman · ${m}`); continue; }
-    if (r.ok) return { ok: true, j, model: m };
+    if (r.ok && kufurluMu((j.candidates?.[0]?.content?.parts || []).map(p => p.text || "").join(""))) { son.push(`uygunsuz · ${m}`); if (!tekrar) { tekrar = true; adaylar.splice(i + 1, 0, m); } continue; }   // aynı modele bir kez daha yazdır, olmazsa sıradakine geç
+    if (r.ok) return { ok: true, j, model: m, son };
+    if (r.status === 400 && hizli) { hizliYok = true; adaylar.splice(i + 1, 0, m); son.push(`400 · ${m} · hızlı ayar`); continue; }   // model bu ayarı tanımıyorsa ayarsız dene
     son.push(`${r.status} · ${m} · ${(j.error && j.error.message || "").slice(0, 100)}`);
     if (![429, 404, 500, 503].includes(r.status)) break;
     if (!liste && i === adaylar.length - 1) {
@@ -176,6 +181,7 @@ async function isle(req, env, ctx) {
   const aday = s.j.candidates?.[0];
   let metin = (aday?.content?.parts || []).filter(p => !p.thought).map(p => p.text || "").join("").trim();
   metin = hitapTemizle(metin);   // yasak hitaplar modelden kaçtıysa temizlenir
+  metin = metin.replace(/^[\s*_]*PAYLA\p{L}{0,2}[\s*_]*:/gimu, "\nPAYLAŞ:").trim();   // "PAYLAZ:" gibi bozuk etiketler
   const pz = kur.tur === "ask" && String(b.kullanici || "").match(/uyum puanı: %(\d{2})/);
   if (pz) metin = metin.replace(/(%\s?|yüzde\s)(\d{1,3})\b/gi, (m, on, n) => n === pz[1] ? m : on + pz[1]);   // puan uygulamanınkiyle aynı kalsın
   if (!metin) { iade(); return yanit({ hata: "bos", neden: aday?.finishReason || s.j.promptFeedback?.blockReason || "?" }, 502); }
@@ -188,7 +194,7 @@ async function isle(req, env, ctx) {
     return yanit({ metin: metin || "Bu fotoğrafta aradığımı göremedim.", yonlendir: hedef === kur.tur ? "yok" : hedef, bitti: "" });
   }
   ctx.waitUntil(sayac.basari({ gun: g, cihaz, mod, tur: kur.tur, falci: kur.falci }).catch(e => console.log("sayac", e)));
-  return yanit({ metin, bitti: aday?.finishReason || "", kalan: Math.max(0, a.hak - a.cn - 1) });
+  return yanit({ ...(cihaz.startsWith("deneme-") ? { model: s.model, denenen: s.son } : {}), metin, bitti: aday?.finishReason || "", kalan: Math.max(0, a.hak - a.cn - 1) });
 }
 
 // ---------------------------------------------------------------- sayaç: tek bir Durable Object (SQLite), işlemler sırayla ve kesin
