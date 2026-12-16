@@ -3,22 +3,27 @@ name: Fotoğraf denemesi
 on: { workflow_dispatch: {} }
 permissions: { contents: read }
 jobs:
-  ara:
+  dene:
     runs-on: ubuntu-latest
     steps:
-      - name: Özgür lisanslı telve ve avuç fotoğrafı ara
+      - uses: actions/checkout@v4
+      - run: pip install -q pillow
+      - name: Fallar
         run: |
           python3 - <<'PY'
-          import json, urllib.request, urllib.parse, os
-          os.makedirs("f", exist_ok=True); UA = {"User-Agent": "cepatolye-test/1.0 (https://github.com/cepatolye/neyse-halin)"}
-          for ad, q in {"telve": "coffee cup reading tasseography", "telve2": "kahve falı", "telve3": "Turkish coffee grounds cup", "avuc": "human palm hand lines", "avuc2": "palmistry hand photo", "avuc3": "palm of hand"}.items():
-              u = "https://commons.wikimedia.org/w/api.php?" + urllib.parse.urlencode({"action": "query", "format": "json", "generator": "search", "gsrsearch": q + " filetype:bitmap", "gsrnamespace": 6, "gsrlimit": 8, "prop": "imageinfo", "iiprop": "url|extmetadata", "iiurlwidth": 900})
-              try:
-                  for i, p in enumerate(json.load(urllib.request.urlopen(urllib.request.Request(u, headers=UA)))["query"]["pages"].values()):
-                      ii = p["imageinfo"][0]; d = f"f/{ad}_{i}.jpg"
-                      try: open(d, "wb").write(urllib.request.urlopen(urllib.request.Request(ii["thumburl"], headers=UA)).read()); print(d, p["title"], ii["extmetadata"].get("LicenseShortName", {}).get("value"))
-                      except Exception as e: print(d, e)
-              except Exception as e: print(ad, e)
+          import base64, io, json, time, urllib.request, urllib.parse, urllib.error
+          from PIL import Image
+          UA = {"User-Agent": "cepatolye-test/1.0 (https://github.com/cepatolye/neyse-halin)"}; F = {}
+          for k, t in {"telve1": "File:Kahve falı 1.jpg", "telve2": "File:Kahve falı 2.jpg", "avuc": "File:Right Hand Palm.png"}.items():
+              u = "https://commons.wikimedia.org/w/api.php?" + urllib.parse.urlencode({"action": "query", "format": "json", "titles": t, "prop": "imageinfo", "iiprop": "url", "iiurlwidth": 1000})
+              ii = list(json.load(urllib.request.urlopen(urllib.request.Request(u, headers=UA)))["query"]["pages"].values())[0]["imageinfo"][0]
+              im = Image.open(io.BytesIO(urllib.request.urlopen(urllib.request.Request(ii["thumburl"], headers=UA)).read())).convert("RGB"); b = io.BytesIO(); im.save(b, "JPEG", quality=85); F[k] = base64.b64encode(b.getvalue()).decode()
+              im.thumbnail((560, 560)); b = io.BytesIO(); im.save(b, "JPEG", quality=70); print("RESIM", k, base64.b64encode(b.getvalue()).decode(), flush=True)
+          for i, v in enumerate(json.load(open(".github/deneme.json"))):
+              g = {"mod": "fal", "cihaz": f"deneme-ajan-{int(time.time())}-{i}", **{k: v[k] for k in ("tur", "falci", "kullanici", "ad", "dogum", "hafiza")}, "resimler": [{"mime": "image/jpeg", "data": F[v["foto"]]}] if v["foto"] else []}
+              t0 = time.time()
+              try: o = json.load(urllib.request.urlopen(urllib.request.Request("https://neyse-halin.cepatolyeapp.workers.dev/fal", json.dumps(g).encode(), {"Content-Type": "application/json", "Origin": "https://cepatolye.github.io", "User-Agent": "Mozilla/5.0 deneme"}), timeout=180))
+              except urllib.error.HTTPError as e: o = {"hata": e.code, "govde": e.read().decode()[:600]}
+              except Exception as e: o = {"hata": str(e)}
+              print("FAL", json.dumps({"i": i, "sn": round(time.time() - t0, 1), **{k: v[k] for k in ("tur", "falci", "ad", "foto", "kullanici")}, "cevap": o}, ensure_ascii=False), flush=True); time.sleep(11)
           PY
-      - uses: actions/upload-artifact@v4
-        with: { name: fotolar, path: f }
