@@ -1,27 +1,24 @@
 name: Fotoğraf denemesi
-# Elle çalıştırılır: falcı fincanı avuçtan ayırt ediyor mu? (deneme cihazları istatistiğe girmez)
+# Elle çalıştırılır. Deneme cihazları istatistiğe girmez.
 on: { workflow_dispatch: {} }
 permissions: { contents: read }
 jobs:
-  dene:
+  ara:
     runs-on: ubuntu-latest
     steps:
-      - name: Dört gerçek istek
+      - name: Özgür lisanslı telve ve avuç fotoğrafı ara
         run: |
-          curl -sLo kahve.png https://raw.githubusercontent.com/scikit-image/scikit-image/v0.22.0/skimage/data/coffee.png
-          curl -sLo el.jpg https://raw.githubusercontent.com/tensorflow/tfjs-models/master/hand-pose-detection/test_data/hands.jpg
           python3 - <<'PY'
-          import base64, json, urllib.request, time
-          F = {"el": ("image/jpeg", "el.jpg"), "fincan": ("image/png", "kahve.png")}
-          K = {"kahve": "Kahve fincanımın fotoğrafları bunlar. Falıma bakar mısın?", "el": "Avucumun fotoğrafı bu. El falıma bakar mısın? Hayat, kalp ve kader çizgilerinden söz et."}
-          for i, (tur, falci, foto, beklenen) in enumerate([("kahve", "telve", "el", "el"), ("kahve", "sevda", "el", "el"), ("el", "elaldi", "fincan", "kahve"), ("kahve", "fatos", "fincan", ""), ("el", "elaldi", "el", "")]):
-              m, d = F[foto]
-              v = {"mod": "fal", "cihaz": f"deneme-foto-{int(time.time())}-{i}", "tur": tur, "falci": falci, "kullanici": K[tur], "ad": "Deneme", "hafiza": [],
-                   "resimler": [{"mime": m, "data": base64.b64encode(open(d, "rb").read()).decode()}]}
-              r = urllib.request.Request("https://neyse-halin.cepatolyeapp.workers.dev/fal", json.dumps(v).encode(), {"Content-Type": "application/json", "Origin": "https://cepatolye.github.io", "User-Agent": "Mozilla/5.0 deneme"})
-              try: o = json.load(urllib.request.urlopen(r, timeout=180))
-              except urllib.error.HTTPError as e: o = {"hata": e.code, "govde": e.read().decode()[:300]}
-              y = o.get("yonlendir", "")
-              print(f"\n=== {tur}/{falci} <- {foto} | beklenen '{beklenen}' gelen '{y}' {'OK' if y == beklenen and 'metin' in o else 'FARK'}\n{str(o.get('metin', o))[:420]}", flush=True)
-              time.sleep(12)
+          import json, urllib.request, urllib.parse, os
+          os.makedirs("f", exist_ok=True); UA = {"User-Agent": "cepatolye-test/1.0 (https://github.com/cepatolye/neyse-halin)"}
+          for ad, q in {"telve": "coffee cup reading tasseography", "telve2": "kahve falı", "telve3": "Turkish coffee grounds cup", "avuc": "human palm hand lines", "avuc2": "palmistry hand photo", "avuc3": "palm of hand"}.items():
+              u = "https://commons.wikimedia.org/w/api.php?" + urllib.parse.urlencode({"action": "query", "format": "json", "generator": "search", "gsrsearch": q + " filetype:bitmap", "gsrnamespace": 6, "gsrlimit": 8, "prop": "imageinfo", "iiprop": "url|extmetadata", "iiurlwidth": 900})
+              try:
+                  for i, p in enumerate(json.load(urllib.request.urlopen(urllib.request.Request(u, headers=UA)))["query"]["pages"].values()):
+                      ii = p["imageinfo"][0]; d = f"f/{ad}_{i}.jpg"
+                      try: open(d, "wb").write(urllib.request.urlopen(urllib.request.Request(ii["thumburl"], headers=UA)).read()); print(d, p["title"], ii["extmetadata"].get("LicenseShortName", {}).get("value"))
+                      except Exception as e: print(d, e)
+              except Exception as e: print(ad, e)
           PY
+      - uses: actions/upload-artifact@v4
+        with: { name: fotolar, path: f }
