@@ -3,7 +3,7 @@ import { DurableObject } from "cloudflare:workers";
 import { falSistemi, sohbetSistemi, TUR_AD } from "./istemler.js";
 import { hitapTemizle, kufurluMu } from "./havuz.js";
 const IZINLI = ["https://cepatolye.github.io"];
-const MODELLER = ["gemini-3.5-flash", "gemini-3.5-flash-lite", "gemini-flash-lite-latest"];   // 2.5 ailesi kapandı (404)
+const MODELLER = ["gemini-3.5-flash-lite", "gemini-flash-lite-latest", "gemini-3.5-flash"];   // önce hızlı olan: büyük model ücretsiz kotada 30-70 sn bekletiyordu.   // 2.5 ailesi kapandı (404)
 const SES_MODELLER = ["gemini-3.5-flash-tts", "gemini-2.5-flash-tts", "gemini-2.5-flash-preview-tts", "gemini-2.5-flash-lite-preview-tts"];
 const TURLER = ["kahve", "el", "tarot", "ruya", "yildizname", "niyet", "ask"];
 const FALCILAR = ["fatos", "elaldi", "haticegul", "telve", "kadir", "mualla", "sevda"];
@@ -51,7 +51,7 @@ async function dene(env, ilk, suzgec, govde, butce = 150000) {
     const yolla = hizli ? { ...govde, generationConfig: { ...govde.generationConfig, thinkingConfig: { thinkingLevel: "low" } } } : govde;
     try {
       // ilk model en fazla 40 sn düşünebilir; kimse fal için bir buçuk dakika beklemez, sonra hızlı yedeğe geçilir (ses üretimi hariç)
-      const sure = Math.max(8000, Math.min(i === 0 ? (govde.generationConfig?.speechConfig ? 100000 : 40000) : 60000, bitis - Date.now()));
+      const sure = Math.max(8000, Math.min(i === 0 ? (govde.generationConfig?.speechConfig ? 100000 : 25000) : 45000, bitis - Date.now()));
       r = await fetch(`${env.GEMINI_TABAN || API}/models/${m}:generateContent`, { method: "POST", signal: AbortSignal.timeout(sure),
         headers: { "Content-Type": "application/json", "x-goog-api-key": env.GEMINI_KEY }, body: JSON.stringify(yolla) });
       j = await r.json().catch(() => ({}));

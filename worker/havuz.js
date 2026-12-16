@@ -18,7 +18,7 @@ export const SOZ = {
     kapanis: ["bir atasözüyle mühürle", "kısa bir öğütle bitir", "sabır ve vakit üzerine tek cümleyle bitir"]
   },
   haticegul: {
-    sozler: ["Gönül kimi severse güzel odur", "Gönül işleri ince iştir", "Kalbin kapısı aralanıyor", "Pembe bir haber yolda",
+    sozler: ["Gönül kimi severse güzel odur", "Kalbin kapısı aralanıyor", "Pembe bir haber yolda",
       "Bir tebessüm seni bekliyor", "Gönlün çiçek açacak", "Göz göze gelince anlarsın", "Aşkın mevsimi değişiyor",
       "Kalbinin pusulası doğru gösteriyor", "Bir mektup gibi gelecek"],
     acilis: ["gönül meselesine doğrudan gir", "romantik bir imgeyle (çiçek, mektup, bahar) başla", "önce kalbin halini sor gibi bir cümleyle başla"],
