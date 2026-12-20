@@ -4,7 +4,7 @@ import { falSistemi, sohbetSistemi, TUR_AD, BAKIS, bakisMetni, bakisOzet } from 
 import { kalipBul } from "./havuz.js";
 import { hitapTemizle, kufurluMu } from "./havuz.js";
 const IZINLI = ["https://cepatolye.github.io"];
-const BAKIS_MODELLER = ["gemini-3.5-flash", "gemini-flash-latest", "gemini-3.5-flash-lite", "gemini-flash-lite-latest"];   // fotoğraf taraması: görüşü güçlü olan önce, yoğunsa hafife düşer
+const BAKIS_MODELLER = ["gemini-3.5-flash", "gemini-3.5-flash-lite", "gemini-flash-lite-latest"];   // fotoğraf taraması: görüşü güçlü olan önce (en çok 13 sn), yoğunsa hızlıya düşer
 const MODELLER = ["gemini-3.5-flash-lite", "gemini-flash-lite-latest", "gemini-3.5-flash"];   // önce hızlı olan: büyük model ücretsiz kotada 30-70 sn bekletiyordu.   // 2.5 ailesi kapandı (404)
 const SES_MODELLER = ["gemini-3.5-flash-tts", "gemini-2.5-flash-tts", "gemini-2.5-flash-preview-tts", "gemini-2.5-flash-lite-preview-tts"];
 const TURLER = ["kahve", "el", "tarot", "ruya", "yildizname", "niyet", "ask"];
@@ -43,7 +43,7 @@ async function modelListesi(env, suzgec) {
 }
 
 // Sırayla modelleri dener; hepsi düşerse Google'ın güncel listesinden uygunları ekler. Toplam süre sınırlı.
-async function dene(env, ilk, suzgec, govde, butce = 150000, kalipBak = false) {
+async function dene(env, ilk, suzgec, govde, butce = 150000, kalipBak = false, ilkSure = 25000) {
   const son = [], adaylar = [...ilk], bitis = Date.now() + butce; let liste = false, tekrar = false, hizliYok = false, yedek = null, ikinci = false;
   for (let i = 0; i < adaylar.length && i < 7 && Date.now() < bitis; i++) {
     const m = adaylar[i];
@@ -53,7 +53,7 @@ async function dene(env, ilk, suzgec, govde, butce = 150000, kalipBak = false) {
     const yolla = hizli ? { ...govde, generationConfig: { ...govde.generationConfig, thinkingConfig: { thinkingLevel: "low" } } } : govde;
     try {
       // ilk model en fazla 40 sn düşünebilir; kimse fal için bir buçuk dakika beklemez, sonra hızlı yedeğe geçilir (ses üretimi hariç)
-      const sure = Math.max(8000, Math.min(i === 0 ? (govde.generationConfig?.speechConfig ? 100000 : 25000) : 45000, bitis - Date.now()));
+      const sure = Math.max(8000, Math.min(i === 0 ? (govde.generationConfig?.speechConfig ? 100000 : ilkSure) : 45000, bitis - Date.now()));
       r = await fetch(`${env.GEMINI_TABAN || API}/models/${m}:generateContent`, { method: "POST", signal: AbortSignal.timeout(sure),
         headers: { "Content-Type": "application/json", "x-goog-api-key": env.GEMINI_KEY }, body: JSON.stringify(yolla) });
       j = await r.json().catch(() => ({}));
@@ -97,7 +97,7 @@ async function bakisYap(env, tur, resimler) {
   const govde = { systemInstruction: { parts: [{ text: BAKIS[tur] }] },
     contents: [{ role: "user", parts: [...resimler.map(r => ({ inline_data: { mime_type: r.mime, data: r.data } })), { text: "Fotoğrafları yönteme göre tara, sadece JSON ver." }] }],
     generationConfig: { temperature: 0.2, maxOutputTokens: 3000, responseMimeType: "application/json", mediaResolution: "MEDIA_RESOLUTION_HIGH" } };
-  const s = await dene(env, BAKIS_MODELLER, n => /flash/.test(n) && !/(image|tts|live|audio|preview|exp|omni)/.test(n), govde, 30000);
+  const s = await dene(env, BAKIS_MODELLER, n => /flash/.test(n) && !/(image|tts|live|audio|preview|exp|omni)/.test(n), govde, 24000, false, 13000);
   if (!s.ok) return { hata: s.son };
   const yazi = (s.j.candidates?.[0]?.content?.parts || []).filter(p => !p.thought).map(p => p.text || "").join("");
   try { const j = JSON.parse(yazi.replace(/^```(?:json)?|```$/g, "").trim()); return { j, model: s.model }; } catch (e) { return { hata: ["json"] }; }
@@ -209,7 +209,7 @@ async function isle(req, env, ctx) {
     bak = await bakisYap(env, kur.tur, kur.govde.contents[0].parts.filter(p => p.inline_data).map(p => ({ mime: p.inline_data.mime_type, data: p.inline_data.data })));
     if (bak && bak.j) kur = falGovdesi(b, bakisMetni(kur.tur, bak.j));
   }
-  const s = await dene(env, MODELLER, n => /flash/.test(n) && !/(image|tts|live|audio|preview|exp|omni)/.test(n), kur.govde, 150000, sohbet ? false : { min: kur.falci === "kadir" ? 90 : kur.tur === "yildizname" ? 160 : 130 });
+  const s = await dene(env, MODELLER, n => /flash/.test(n) && !/(image|tts|live|audio|preview|exp|omni)/.test(n), kur.govde, 150000, sohbet ? false : { min: kur.falci === "kadir" ? 60 : kur.tur === "yildizname" ? 160 : 130 });
   if (!s.ok) { iade(); console.log("fal", s.son.join(" | ")); return yanit({ hata: "gemini", ayrinti: s.son.join(" | ").slice(0, 600) }, s.son.every(x => x.startsWith("429")) ? 429 : 502); }
   const aday = s.j.candidates?.[0];
   let metin = (aday?.content?.parts || []).filter(p => !p.thought).map(p => p.text || "").join("").trim();

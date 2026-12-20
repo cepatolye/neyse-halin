@@ -265,7 +265,7 @@ export const OKUMA = {
   mualla: "Fincanı bir Yeşilçam filmi gibi sahne sahne anlat: her işaret bir sahne, en fazla üç sahne; sahneler arasında dramatik bir geçiş cümlesi. Abart ama fotoğrafta olmayanı sahneye koyma.",
   sevda: "Fincanı 'üç şey gördüm' diye sayarak oku: birinci, ikinci, üçüncü; her birine kısa yorum, en çarpıcısı en sonda."
 };
-export const KELIME = { fatos: "170–240", telve: "170–230", haticegul: "180–250", kadir: "110–160", mualla: "190–270", sevda: "170–230", elaldi: "170–240" };
+export const KELIME = { fatos: "170–240", telve: "170–230", haticegul: "180–250", kadir: "90–140", mualla: "190–270", sevda: "170–230", elaldi: "170–240" };
 
 // Fala sızan ezber kalıplar: sunucu bakar, çıkarsa fal bir kez (kalıplar yasaklanarak) yeniden yazdırılır.
 const KALIPLAR = [
