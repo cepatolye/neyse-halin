@@ -4,7 +4,7 @@ import { falSistemi, sohbetSistemi, TUR_AD, BAKIS, bakisMetni, bakisOzet } from 
 import { kalipBul } from "./havuz.js";
 import { hitapTemizle, kufurluMu } from "./havuz.js";
 const IZINLI = ["https://cepatolye.github.io"];
-const BAKIS_MODELLER = ["gemini-3.5-flash", "gemini-3.5-flash-lite", "gemini-flash-lite-latest"];   // fotoğraf taraması: görüşü güçlü olan önce (en çok 13 sn), yoğunsa hızlıya düşer
+const BAKIS_MODELLER = ["gemini-3.5-flash-lite", "gemini-flash-lite-latest", "gemini-3.5-flash"];   // fotoğraf taraması: ücretsiz kotada 3.5 Flash hep zaman aşımına düşüyordu; bölge bölge tarama hızlı modelle de işareti buluyor
 const MODELLER = ["gemini-3.5-flash-lite", "gemini-flash-lite-latest", "gemini-3.5-flash"];   // önce hızlı olan: büyük model ücretsiz kotada 30-70 sn bekletiyordu.   // 2.5 ailesi kapandı (404)
 const SES_MODELLER = ["gemini-3.5-flash-tts", "gemini-2.5-flash-tts", "gemini-2.5-flash-preview-tts", "gemini-2.5-flash-lite-preview-tts"];
 const TURLER = ["kahve", "el", "tarot", "ruya", "yildizname", "niyet", "ask"];
