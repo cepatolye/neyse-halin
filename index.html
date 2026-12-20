@@ -339,7 +339,7 @@ nav button.aktif{color:var(--kahve);background:#f3e2cc}
       <p>Görüş ve önerin için: <a href="mailto:cepatolyeapp@gmail.com" style="color:var(--kahve);font-weight:700">cepatolyeapp@gmail.com</a> · Instagram: <a href="https://instagram.com/neysehalinapp" target="_blank" rel="noopener" style="color:var(--kahve);font-weight:700">@neysehalinapp</a></p>
     </div>
   </div>
-  <p class="uyari">Sürüm 42 · Neyse Halin eğlence amaçlıdır. Fallar yapay zekayla yorumlanır; sağlık, hukuk ya da para kararlarını fala göre vermeyin.<br>Rüya tabiri ve yıldızname gelenekten derlenmiş yorumlardır, dinî hüküm değildir.</p>
+  <p class="uyari">Sürüm 43 · Neyse Halin eğlence amaçlıdır. Fallar yapay zekayla yorumlanır; sağlık, hukuk ya da para kararlarını fala göre vermeyin.<br>Rüya tabiri ve yıldızname gelenekten derlenmiş yorumlardır, dinî hüküm değildir.</p>
 </section>
 </main>
 
@@ -791,7 +791,7 @@ function istem(){
   const niyet = ($("#niyet")||{}).value?.trim();
   let kullanici = "", resimler = [];
   if(t==="kahve"){ kullanici = "Kahve fincanımın fotoğrafları bunlar. Falıma bakar mısın?"; resimler = durum.fotolar; }
-  else if(t==="el"){ kullanici = "Avucumun fotoğrafı bu. El falıma bakar mısın? Hayat, kalp ve kader çizgilerinden söz et."; resimler = durum.fotolar; }
+  else if(t==="el"){ kullanici = "Avucumun fotoğrafı bu. El falıma bakar mısın?"; resimler = durum.fotolar; }
   else if(t==="tarot") kullanici = `Tarot'tan üç kart çektim. Geçmiş: ${durum.tarot[0]}. Şimdi: ${durum.tarot[1]}. Gelecek: ${durum.tarot[2]}. Bu açılımı yorumla.`;
   else if(t==="ruya") kullanici = "Rüyamı tabir eder misin? Rüyam: " + $("#ruya").value.trim();
   else if(t==="yildizname"){ const ad=$("#yad").value.trim(), an=$("#anne").value.trim(), y=yildizname(ad,an);
@@ -819,9 +819,10 @@ function eksikMi(){
 // ---------------------------------------------------------------- Gemini
 const WORKER = "https://neyse-halin.cepatolyeapp.workers.dev";
 function cihazNo(){ let c = ls("cihaz"); if(!c){ c = crypto.randomUUID ? crypto.randomUUID() : (Date.now().toString(36) + "-" + Math.random().toString(36).slice(2)); ls("cihaz", c); } return c; }
+let sonGordu = "";   // falcının fotoğrafta not ettikleri: gösterilmez, sonraki fallarda hafıza olur
 async function sor(p){
   const a = ls("ayar")||{};
-  const hafiza = gecmis().slice(0,6).map(x => ({ t:x.t, tur:x.tur, falci:x.falci, ozet:x.ozet, tuttu:x.tuttu }));
+  const hafiza = gecmis().slice(0,6).map(x => ({ t:x.t, tur:x.tur, falci:x.falci, ozet:x.ozet, tuttu:x.tuttu, ...(x.gordu ? {gordu:x.gordu} : {}) }));
   const veri = { mod:"fal", cihaz:cihazNo(), tur:durum.tur, falci:durum.falci, kullanici:p.kullanici,
     resimler:p.resimler.map(b => ({ mime:b.mime, data:b.data })), ad:a.ad || "", dogum:a.dogum || "", hafiza: durum.tur==="ask" ? [] : hafiza };
   let r, o;
@@ -830,7 +831,7 @@ async function sor(p){
        o = await r.json().catch(()=>({})); }
   catch(e){ throw new Error(e.name==="AbortError" ? "Falcı çok uzun düşündü, bir daha dene ☕" : "İnternet bağlantını kontrol et, sonra tekrar dene ☕"); }
   if(r.ok && o.metin && o.yonlendir) return { yonlendir:String(o.yonlendir), metin:String(o.metin) };
-  if(r.ok && o.metin) return o.metin + (o.bitti==="MAX_TOKENS" ? "…" : "");
+  if(r.ok && o.metin){ sonGordu = String(o.gordu||"").slice(0,300); return o.metin + (o.bitti==="MAX_TOKENS" ? "…" : ""); }
   if(o.hata==="bos") throw new Error(o.neden==="SAFETY" || o.neden==="PROHIBITED_CONTENT" ? "Falcı buna bakamadı. Başka bir fotoğraf ya da başka bir söz dene ☕" : "Falcı bu sefer bir şey diyemedi, bir daha dene. Hakkından düşmedi ☕");
   if(o.hata==="limit") throw new Error(`Bugünlük fal hakkın doldu (günde ${o.hak} fal). Yarın yine gel, falcılar seni bekler ☕`);
   if(o.hata==="tavan") throw new Error("Bugün falcıların önünde çok sıra var, günün kotası doldu. Yarın yine gel ☕");
@@ -888,7 +889,7 @@ $("#bak").onclick = async () => {
     const ozet = m ? m[1].replace(/[*_]+/g,"").trim() : metin.replace(/[*_]+/g,"").slice(0,120);
     const temiz = (m ? metin.slice(0, m.index) : metin).replace(/\*\*/g,"").trim();
     const hesap = durum.tur==="yildizname" ? (() => { const ad=$("#yad").value.trim(), an=$("#anne").value.trim(), y=yildizname(ad,an); return `${adYaz(ad)} ${y.a}, ${adYaz(an)} ${y.b}, toplamı ${y.top}. On ikiye bölününce kalan ${y.kalan}: yıldızın ${y.eski} (${y.burc}).\n\n`; })() : "";   // sayıları model değil uygulama yazar
-    const yeniFal = { id:Date.now(), t:Date.now(), tur:durum.tur, falci:durum.falci, metin:hesap + temiz, ozet, tuttu:null, ...(durum.tur==="ask" && durum.ask ? {ask:{...durum.ask}} : {}), ...(paylas ? {paylas} : {}), ...(hassas ? {hassas:true} : {}), ...(durum.tur==="tarot" ? {kartlar:[...durum.tarot]} : {}) };
+    const yeniFal = { id:Date.now(), t:Date.now(), tur:durum.tur, falci:durum.falci, metin:hesap + temiz, ozet, tuttu:null, ...(sonGordu ? {gordu:sonGordu} : {}), ...(durum.tur==="ask" && durum.ask ? {ask:{...durum.ask}} : {}), ...(paylas ? {paylas} : {}), ...(hassas ? {hassas:true} : {}), ...(durum.tur==="tarot" ? {kartlar:[...durum.tarot]} : {}) };
     if(yeniFal.tur !== "ask"){ const g = gecmis(); g.unshift(yeniFal); ls("gecmis", g.slice(0,200)); }   // aşk uyumu sadece istenirse kaydedilir
     clearInterval(zam);
     if(benim !== istekNo) return;          // bu arada başka bir fal açıldı: yeni fal geçmişte bekliyor
@@ -1023,9 +1024,14 @@ function yardimKarti(){ const ad = (ls("ayar")||{}).ad;
 
 // ---------------------------------------------------------------- falcıyla sohbet
 const SORU_SINIRI = 5;
-const ONERI = { kahve:["Şu yolu biraz aç","O harf kimi gösteriyor?","Ne zaman olacak?","Kısmetim nereden gelecek?","O kuş ne haber getiriyor?","Nelere dikkat edeyim?"], el:["Kalp çizgimi biraz daha aç","Önümüzdeki yıl nasıl geçer?","Para çizgim ne diyor?","İş hayatım nasıl gider?","Güçlü yanım ne?","Kader çizgim ne söylüyor?"],
+const ONERI = { kahve:["En belirgin işaret ne demek?","Ne zaman olacak?","Kısmetim nereden gelecek?","Nelere dikkat edeyim?","Tabakta ne var?"], el:["Önümüzdeki yıl nasıl geçer?","İş hayatım nasıl gider?","Güçlü yanım ne?","Kalp çizgimi biraz daha aç","Hangi yanımı geliştirmeliyim?"],
   tarot:["Gelecek kartını biraz aç","Kime dikkat etmeliyim?","Ne zaman olacak?","Şimdi kartı bana ne diyor?","Hangi kart en önemli?","Ne yapmalıyım?"], ruya:["Bu rüya hayırlı mı?","Rüyamdaki kişi kim olabilir?","Ne yapmam lazım?","Bu rüyayı neden gördüm?","Rüyamdaki yer ne anlama geliyor?","İyiye mi işaret?"],
   yildizname:["Hangi işler bana uğurlu?","Gönül işlerim nasıl?","Bu yıl neye dikkat edeyim?"], ask:["Güçlü yanımız ne?","Nelere dikkat edelim?","Bu bağı ne güçlendirir?"], niyet:["Ne zaman olur?","Neyi değiştirmeliyim?","Başka ne görüyorsun?","Önümdeki engel ne?","Kim yardım eder?","Şartı ne?"] };
+// Falın kendi metninde geçen şeye göre öneri: falda kuş yoksa "o kuş" sorulmaz
+const ONERI_KOSUL = { kahve:[[/kuş/i,"O kuş ne haber getiriyor?"],[/harf/i,"O harf kimi gösteriyor?"],[/\byol/i,"Şu yolu biraz aç"],[/halka|yüzük/i,"O halka ne anlatıyor?"]],
+  el:[[/kader çizgi/i,"Kader çizgim ne söylüyor?"],[/akıl çizgi/i,"Akıl çizgim ne diyor?"]] };
+const oneriSec = x => { const k = (ONERI_KOSUL[x.tur]||[]).filter(([r]) => r.test(x.metin||"")).map(([,o]) => o).sort(() => Math.random() - .5).slice(0,2);
+  return [...k, ...[...(ONERI[x.tur]||[])].sort(() => Math.random() - .5)].filter((o,i,a) => a.indexOf(o)===i).slice(0,3); };
 async function sohbetSor(soru){
   const x = sonFal; if(!x) return;
   if(await bakimKontrol()) throw new Error("Bakımdayız 🛠️ " + (+bakim.dk > 0 ? `Yaklaşık ${Math.round(+bakim.dk)} dakika sonra tekrar sor.` : "Birazdan tekrar sor."));
@@ -1049,7 +1055,7 @@ function sohbetCiz(){
   const f = FALCILAR[x.falci], m = x.sohbet || [], kalan = SORU_SINIRI - m.length;
   k.innerHTML = `<div class="kart"><h2>${yonelme(f.ad.split(" ").pop())} sor</h2>
     <div class="baloncuklar">${m.map(y => `<div class="bal ben"></div><div class="bal o">${portre(x.falci)}<div></div></div>`).join("")}</div>
-    ${kalan > 0 ? `<div class="oneri">${(m.length ? [] : (x.oneri = x.oneri || [...(ONERI[x.tur]||[])].sort(() => Math.random() - .5).slice(0,3))).map(o=>`<button>${o}</button>`).join("")}</div>
+    ${kalan > 0 ? `<div class="oneri">${(m.length ? [] : (x.oneri = x.oneri || oneriSec(x))).map(o=>`<button>${o}</button>`).join("")}</div>
       <div class="sor-satir"><textarea id="soru" rows="2" maxlength="400" placeholder="Falınla ilgili merak ettiğini sor ya da derdini anlat"></textarea><button class="btn" id="sor-btn" style="width:auto;margin:0;padding:0 18px">Sor</button></div>
       <p class="ipucu">Bu fal için ${kalan} sorun kaldı.</p>` : `<p class="ipucu">Bu falın sohbeti burada tamamlandı. İstediğin zaman yine gel.</p>`}
     <div id="sohbet-hata"></div>${m.some(y => krizMi(y.s)) ? yardimKarti() : ""}</div>`;
@@ -1189,7 +1195,7 @@ function falTemizle(x){
   const id = Number(x.id), t = Number(x.t); if(!Number.isFinite(id) || !Number.isFinite(t)) return null;
   const str = (v, n) => String(v ?? "").slice(0, n);
   return { id, t, tur:x.tur, falci:x.falci, metin:str(x.metin, 20000), ozet:str(x.ozet, 300),
-    tuttu: ["tuttu","tutmadi","belki"].includes(x.tuttu) ? x.tuttu : null, ...(x.sorma ? {sorma:true} : {}), ...(x.hassas ? {hassas:true} : {}), ...(x.paylas ? {paylas:str(x.paylas,160)} : {}), ...(x.ask && typeof x.ask === "object" ? { ask:{ a:str(x.ask.a,30), b:str(x.ask.b,30), p:Math.min(97, Math.max(55, Math.round(+x.ask.p) || 55)), ba:str(x.ask.ba,12), bb:str(x.ask.bb,12), bas:!!x.ask.bas } } : {}),
+    tuttu: ["tuttu","tutmadi","belki"].includes(x.tuttu) ? x.tuttu : null, ...(x.sorma ? {sorma:true} : {}), ...(x.hassas ? {hassas:true} : {}), ...(x.paylas ? {paylas:str(x.paylas,160)} : {}), ...(x.gordu ? {gordu:str(x.gordu,300)} : {}), ...(x.ask && typeof x.ask === "object" ? { ask:{ a:str(x.ask.a,30), b:str(x.ask.b,30), p:Math.min(97, Math.max(55, Math.round(+x.ask.p) || 55)), ba:str(x.ask.ba,12), bb:str(x.ask.bb,12), bas:!!x.ask.bas } } : {}),
     ...(Array.isArray(x.kartlar) ? { kartlar: x.kartlar.filter(k => TAROT.includes(k)).slice(0,3) } : {}),
     ...(Array.isArray(x.sohbet) ? { sohbet: x.sohbet.slice(0,5).map(m => ({ s:str(m&&m.s,400), c:str(m&&m.c,4000), t:Number(m&&m.t)||0 })) } : {}) };
 }

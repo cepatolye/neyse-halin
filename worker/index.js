@@ -1,6 +1,7 @@
 // Neyse Halin aracı sunucusu: Gemini anahtarı ve falcı talimatları burada gizli durur.
 import { DurableObject } from "cloudflare:workers";
 import { falSistemi, sohbetSistemi, TUR_AD } from "./istemler.js";
+import { kalipBul } from "./havuz.js";
 import { hitapTemizle, kufurluMu } from "./havuz.js";
 const IZINLI = ["https://cepatolye.github.io"];
 const MODELLER = ["gemini-3.5-flash-lite", "gemini-flash-lite-latest", "gemini-3.5-flash"];   // önce hızlı olan: büyük model ücretsiz kotada 30-70 sn bekletiyordu.   // 2.5 ailesi kapandı (404)
@@ -41,8 +42,8 @@ async function modelListesi(env, suzgec) {
 }
 
 // Sırayla modelleri dener; hepsi düşerse Google'ın güncel listesinden uygunları ekler. Toplam süre sınırlı.
-async function dene(env, ilk, suzgec, govde, butce = 150000) {
-  const son = [], adaylar = [...ilk], bitis = Date.now() + butce; let liste = false, tekrar = false, hizliYok = false;
+async function dene(env, ilk, suzgec, govde, butce = 150000, kalipBak = false) {
+  const son = [], adaylar = [...ilk], bitis = Date.now() + butce; let liste = false, tekrar = false, hizliYok = false, yedek = null, ikinci = false;
   for (let i = 0; i < adaylar.length && i < 7 && Date.now() < bitis; i++) {
     const m = adaylar[i];
     let r, j;
@@ -56,7 +57,16 @@ async function dene(env, ilk, suzgec, govde, butce = 150000) {
         headers: { "Content-Type": "application/json", "x-goog-api-key": env.GEMINI_KEY }, body: JSON.stringify(yolla) });
       j = await r.json().catch(() => ({}));
     } catch (e) { son.push(`zaman · ${m}`); continue; }
-    if (r.ok && kufurluMu((j.candidates?.[0]?.content?.parts || []).map(p => p.text || "").join(""))) { son.push(`uygunsuz · ${m}`); if (!tekrar) { tekrar = true; adaylar.splice(i + 1, 0, m); } continue; }   // aynı modele bir kez daha yazdır, olmazsa sıradakine geç
+    const yazi = r.ok ? (j.candidates?.[0]?.content?.parts || []).filter(p => !p.thought).map(p => p.text || "").join("") : "";
+    // Ezber kalıp: iki ve üstüyse aynı modele bir kez, çıkan kalıplar yasaklanarak yeniden yazdırılır; ikinci de kalıplıysa daha az kalıplı olan alınır
+    const kalip = r.ok && kalipBak ? kalipBul(yazi) : [];
+    if (r.ok && kalip.length >= 2 && !ikinci && !kufurluMu(yazi)) {
+      ikinci = true; yedek = { ok: true, j, model: m, son: [...son, `kalıp ${kalip.length} · ${m}`], n: kalip.length }; son.push(`kalıp ${kalip.length} · ${m} (${kalip.join(", ")})`);
+      govde = { ...govde, systemInstruction: { parts: [{ text: govde.systemInstruction.parts[0].text + `\n\nDİKKAT: Bu falın ilk yazılışında şu ezberler çıktı, bu sefer hiçbirini ve benzerini KULLANMA: ${kalip.join("; ")}.` }] } };
+      adaylar.splice(i + 1, 0, m); continue;
+    }
+    if (r.ok && yedek && kalip.length > yedek.n && !kufurluMu(yazi)) return yedek;
+    if (r.ok && kufurluMu(yazi)) { son.push(`uygunsuz · ${m}`); if (!tekrar) { tekrar = true; adaylar.splice(i + 1, 0, m); } continue; }   // aynı modele bir kez daha yazdır, olmazsa sıradakine geç
     if (r.ok) return { ok: true, j, model: m, son };
     if (r.status === 400 && hizli) { hizliYok = true; adaylar.splice(i + 1, 0, m); son.push(`400 · ${m} · hızlı ayar`); continue; }   // model bu ayarı tanımıyorsa ayarsız dene
     son.push(`${r.status} · ${m} · ${(j.error && j.error.message || "").slice(0, 100)}`);
@@ -66,7 +76,7 @@ async function dene(env, ilk, suzgec, govde, butce = 150000) {
       try { (await modelListesi(env, suzgec)).forEach(n => { if (!adaylar.includes(n)) adaylar.push(n); }); } catch (e) {}
     }
   }
-  return { ok: false, son };
+  return yedek || { ok: false, son };
 }
 
 const IHTISAS = { kahve: ["fatos", "telve", "mualla", "sevda"], el: ["elaldi"], yildizname: ["elaldi"], ruya: ["elaldi", "telve"],
@@ -75,6 +85,8 @@ const metin = (v, n) => String(v ?? "").slice(0, n);
 const temizAd = v => metin(v, 40).replace(/[\r\n"`<>{}\[\]]/g, " ").trim();
 
 // Fal ve sohbet gövdesini sunucu kurar: istemci sadece veriyi yollar, talimatı göremez ve değiştiremez.
+// Kişi bir şey sorduysa (niyet) zaman verilebilir; yoksa falda zaman verilmez
+const zamanVar = (tur, k) => tur === "niyet" || /Bir de niyet tuttum/.test(k);
 function falGovdesi(b) {
   const tur = TUR_AD[b.tur] ? b.tur : null; if (!tur) return null;
   const falci = IHTISAS[tur].includes(b.falci) ? b.falci : IHTISAS[tur][0];
@@ -83,7 +95,7 @@ function falGovdesi(b) {
   if ((tur === "kahve" || tur === "el") && !resimler.length) return null;
   const kullanici = metin(b.kullanici, 4000); if (!kullanici.trim()) return null;
   return { tur, falci, govde: {
-    systemInstruction: { parts: [{ text: falSistemi({ tur, falci, ad: temizAd(b.ad), dogum: b.dogum, hafizaListe: tur !== "ask" && Array.isArray(b.hafiza) ? b.hafiza.slice(0, 6) : [] }) }] },
+    systemInstruction: { parts: [{ text: falSistemi({ tur, falci, ad: temizAd(b.ad), dogum: b.dogum, zaman: zamanVar(tur, kullanici), hafizaListe: tur !== "ask" && Array.isArray(b.hafiza) ? b.hafiza.slice(0, 6) : [] }) }] },
     contents: [{ role: "user", parts: [...resimler.map(r => ({ inline_data: { mime_type: r.mime, data: r.data } })), { text: kullanici }] }],
     generationConfig: { temperature: 1.0, maxOutputTokens: 12000 } } };
 }
@@ -176,12 +188,17 @@ async function isle(req, env, ctx) {
   if (!a.ok) return red(a);
   const iade = () => ctx.waitUntil(sayac.iade({ gun: g, cihaz, ipk, mod }).catch(() => {}));
 
-  const s = await dene(env, MODELLER, n => /flash/.test(n) && !/(image|tts|live|audio|preview|exp|omni)/.test(n), kur.govde);
+  const s = await dene(env, MODELLER, n => /flash/.test(n) && !/(image|tts|live|audio|preview|exp|omni)/.test(n), kur.govde, 150000, !sohbet);
   if (!s.ok) { iade(); console.log("fal", s.son.join(" | ")); return yanit({ hata: "gemini", ayrinti: s.son.join(" | ").slice(0, 600) }, s.son.every(x => x.startsWith("429")) ? 429 : 502); }
   const aday = s.j.candidates?.[0];
   let metin = (aday?.content?.parts || []).filter(p => !p.thought).map(p => p.text || "").join("").trim();
   metin = hitapTemizle(metin);   // yasak hitaplar modelden kaçtıysa temizlenir
+  // Gizli bakış satırı kullanıcıya gösterilmez; site hafızaya yazar
+  let gordu = "";
+  metin = metin.replace(/^[\s*_]*G[ÖO]RD[ÜU]KLER[İIiı]M[\s*_]*:\s*(.*)$\n?/imu, (m, x) => { gordu = x.replace(/[*_]+/g, "").trim().slice(0, 300); return ""; }).trim();
   metin = metin.replace(/^[\s*_]*PAYLA\p{L}{0,2}[\s*_]*:/gimu, "\nPAYLAŞ:").replace(/,(?=\p{L})/gu, ", ").trim();   // "PAYLAZ:" gibi bozuk etiketler
+  // Paylaşım kartında zaman ya da vaat olmasın: varsa satır düşer, site özet cümlesine döner
+  metin = metin.replace(/^PAYLAŞ:.*$/gimu, x => /(?<!\p{L})(?:(?:gün|hafta|ay|yıl|saat)\p{L}*\s+(?:içinde|sonra|kalmadan|varmadan|dolmadan)|yılbaşı|bayram|ocak|şubat|mart|nisan|mayıs|haziran|temmuz|ağustos|eylül|ekim|kasım|aralık|kesin|garanti|tapu|zengin)/iu.test(x) ? "" : x).trim();
   const pz = kur.tur === "ask" && String(b.kullanici || "").match(/uyum puanı: %(\d{2})/);
   if (pz) metin = metin.replace(/(%\s?|yüzde\s)(\d{1,3})\b/gi, (m, on, n) => n === pz[1] ? m : on + pz[1]);   // puan uygulamanınkiyle aynı kalsın
   if (!metin) { iade(); return yanit({ hata: "bos", neden: aday?.finishReason || s.j.promptFeedback?.blockReason || "?" }, 502); }
@@ -194,7 +211,7 @@ async function isle(req, env, ctx) {
     return yanit({ metin: metin || "Bu fotoğrafta aradığımı göremedim.", yonlendir: hedef === kur.tur ? "yok" : hedef, bitti: "" });
   }
   ctx.waitUntil(sayac.basari({ gun: g, cihaz, mod, tur: kur.tur, falci: kur.falci }).catch(e => console.log("sayac", e)));
-  return yanit({ ...(cihaz.startsWith("deneme-") ? { model: s.model, denenen: s.son } : {}), metin, bitti: aday?.finishReason || "", kalan: Math.max(0, a.hak - a.cn - 1) });
+  return yanit({ ...(cihaz.startsWith("deneme-") ? { model: s.model, denenen: s.son } : {}), ...(gordu ? { gordu } : {}), metin, bitti: aday?.finishReason || "", kalan: Math.max(0, a.hak - a.cn - 1) });
 }
 
 // ---------------------------------------------------------------- sayaç: tek bir Durable Object (SQLite), işlemler sırayla ve kesin
