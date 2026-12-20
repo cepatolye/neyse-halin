@@ -77,14 +77,14 @@ export const OKUMA = {
   mualla: "Fincanı bir Yeşilçam filmi gibi sahne sahne anlat: her işaret bir sahne, en fazla üç sahne; sahneler arasında dramatik bir geçiş cümlesi. Abart ama fotoğrafta olmayanı sahneye koyma.",
   sevda: "Fincanı 'üç şey gördüm' diye sayarak oku: birinci, ikinci, üçüncü; her birine kısa yorum, en çarpıcısı en sonda."
 };
-export const KELIME = { fatos: "160–240", telve: "150–230", haticegul: "170–250", kadir: "90–150", mualla: "190–270", sevda: "150–220", elaldi: "150–230" };
+export const KELIME = { fatos: "170–240", telve: "170–230", haticegul: "180–250", kadir: "110–160", mualla: "190–270", sevda: "170–230", elaldi: "170–240" };
 
-// Fala sızan ezber kalıplar: sunucu sayar, iki ve üstü çıkarsa fal bir kez yeniden yazdırılır.
+// Fala sızan ezber kalıplar: sunucu bakar, çıkarsa fal bir kez (kalıplar yasaklanarak) yeniden yazdırılır.
 const KALIPLAR = [
   ["iki arada kalmak", /iki ara(da|ya)\s*(kal|sıkış)|iki arada(?!\p{L})|iki aradasın|iki cami arası/u],
-  ["yalan mı", /yalan m[ıi](?!\p{L})/u], ["dertler akıp gidecek", /(dert|sıkıntı)\p{L}*\s+(de\s+)?(akıp|uçup)\s+gid/u],
-  ["uzaktan haber", /uzaktan\s+(gelecek\s+|bir\s+)?haber/], ["müjdeli haber", /müjdeli\s+(bir\s+)?haber/], ["kuş lekesi", /kuş lekesi/],
-  ["kapı çalınacak/açılacak", /kapı\p{L}*\s+(çal|açıl)/u], ["yüzün gülecek", /yüzün\s+gül/], ["üç vakte", /üç vakte/],
+  ["yalan mı", /yalan m[ıi](?!\p{L})/u], ["dertler akıp gidecek", /(dert|sıkıntı)\p{L}*\s+(de\s+)?(akıp|uçup)\s+gid|akıp\s+gid(er|ecek)/u],
+  ["uzaktan haber", /uzaktan\s+(gelecek\s+)?(bir\s+)?haber/], ["müjdeli haber", /müjdeli\s+(bir\s+)?haber/], ["kuş lekesi", /kuş lekesi/],
+  ["kapı çalınacak/açılacak", /kapı\p{L}*\s+(çal|açıl|aralan)/u], ["yüzün gülecek", /yüzün\s+gül/], ["üç vakte", /üç vakte/],
   ["kıskanan var", /kıskanan\p{L}*\s+var|kıskananların/u], ["arkandan konuşan", /arkandan\s+konuş/], ["esmer biri", /esmer/],
   ["enerjini sömüren", /enerji\p{L}*\s+(sömür|em)/u], ["derin nefes", /derin\s+bir\s+nefes/], ["omuzlarındaki yük", /omuz\p{L}*\s+(\p{L}+\s+)?yük/u],
   ["kendine iyi bak", /kendine\s+iyi\s+bak/], ["olacağına varır", /olacağına\s+varır/], ["evrenin", /evren(in|den)/], ["içsel/ruhsal", /içsel|ruhsal/],

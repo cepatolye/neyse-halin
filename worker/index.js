@@ -58,9 +58,9 @@ async function dene(env, ilk, suzgec, govde, butce = 150000, kalipBak = false) {
       j = await r.json().catch(() => ({}));
     } catch (e) { son.push(`zaman · ${m}`); continue; }
     const yazi = r.ok ? (j.candidates?.[0]?.content?.parts || []).filter(p => !p.thought).map(p => p.text || "").join("") : "";
-    // Ezber kalıp: iki ve üstüyse aynı modele bir kez, çıkan kalıplar yasaklanarak yeniden yazdırılır; ikinci de kalıplıysa daha az kalıplı olan alınır
+    // Ezber kalıp çıkarsa aynı modele bir kez, çıkan kalıplar yasaklanarak yeniden yazdırılır; ikinci de kalıplıysa daha az kalıplı olan alınır
     const kalip = r.ok && kalipBak ? kalipBul(yazi) : [];
-    if (r.ok && kalip.length >= 2 && !ikinci && !kufurluMu(yazi)) {
+    if (r.ok && kalip.length >= 1 && !ikinci && !kufurluMu(yazi)) {
       ikinci = true; yedek = { ok: true, j, model: m, son: [...son, `kalıp ${kalip.length} · ${m}`], n: kalip.length }; son.push(`kalıp ${kalip.length} · ${m} (${kalip.join(", ")})`);
       govde = { ...govde, systemInstruction: { parts: [{ text: govde.systemInstruction.parts[0].text + `\n\nDİKKAT: Bu falın ilk yazılışında şu ezberler çıktı, bu sefer hiçbirini ve benzerini KULLANMA: ${kalip.join("; ")}.` }] } };
       adaylar.splice(i + 1, 0, m); continue;
@@ -86,7 +86,7 @@ const temizAd = v => metin(v, 40).replace(/[\r\n"`<>{}\[\]]/g, " ").trim();
 
 // Fal ve sohbet gövdesini sunucu kurar: istemci sadece veriyi yollar, talimatı göremez ve değiştiremez.
 // Kişi bir şey sorduysa (niyet) zaman verilebilir; yoksa falda zaman verilmez
-const zamanVar = (tur, k) => tur === "niyet" || /Bir de niyet tuttum/.test(k);
+const zamanVar = (tur, k) => (tur === "niyet" || /Bir de niyet tuttum/.test(k)) && !/eski sevgili|eski eş|geri d[öo]n|d[öo]ner mi|barış|ayrıl/i.test(k);
 function falGovdesi(b) {
   const tur = TUR_AD[b.tur] ? b.tur : null; if (!tur) return null;
   const falci = IHTISAS[tur].includes(b.falci) ? b.falci : IHTISAS[tur][0];
@@ -198,7 +198,7 @@ async function isle(req, env, ctx) {
   metin = metin.replace(/^[\s*_]*G[ÖO]RD[ÜU]KLER[İIiı]M[\s*_]*:\s*(.*)$\n?/imu, (m, x) => { gordu = x.replace(/[*_]+/g, "").trim().slice(0, 300); return ""; }).trim();
   metin = metin.replace(/^[\s*_]*PAYLA\p{L}{0,2}[\s*_]*:/gimu, "\nPAYLAŞ:").replace(/,(?=\p{L})/gu, ", ").trim();   // "PAYLAZ:" gibi bozuk etiketler
   // Paylaşım kartında zaman ya da vaat olmasın: varsa satır düşer, site özet cümlesine döner
-  metin = metin.replace(/^PAYLAŞ:.*$/gimu, x => /(?<!\p{L})(?:(?:gün|hafta|ay|yıl|saat)\p{L}*\s+(?:içinde|sonra|kalmadan|varmadan|dolmadan)|yılbaşı|bayram|ocak|şubat|mart|nisan|mayıs|haziran|temmuz|ağustos|eylül|ekim|kasım|aralık|kesin|garanti|tapu|zengin)/iu.test(x) ? "" : x).trim();
+  metin = metin.replace(/^PAYLAŞ:.*$/gimu, x => kalipBul(x).length || /(?<!\p{L})(?:(?:gün|hafta|ay|yıl|saat)\p{L}*\s+(?:içinde|sonra|kalmadan|varmadan|dolmadan)|yılbaşı|bayram|ocak|şubat|mart|nisan|mayıs|haziran|temmuz|ağustos|eylül|ekim|kasım|aralık|kesin|garanti|tapu|zengin)/iu.test(x) ? "" : x).trim();
   const pz = kur.tur === "ask" && String(b.kullanici || "").match(/uyum puanı: %(\d{2})/);
   if (pz) metin = metin.replace(/(%\s?|yüzde\s)(\d{1,3})\b/gi, (m, on, n) => n === pz[1] ? m : on + pz[1]);   // puan uygulamanınkiyle aynı kalsın
   if (!metin) { iade(); return yanit({ hata: "bos", neden: aday?.finishReason || s.j.promptFeedback?.blockReason || "?" }, 502); }
