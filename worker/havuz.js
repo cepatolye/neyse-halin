@@ -54,15 +54,202 @@ export const SOZ = {
 
 // Türlerin geleneksel sözlüğü: falcı buna dayanır, uydurmaz.
 export const SOZLUK = {
-  kahve: `KAHVE FALI SÖZLÜĞÜ (gelenekteki anlamlar; sadece fotoğrafta gerçekten andıran bir leke varsa kullan):
-kuş: haber; iyi mi kötü mü yanındaki işaret söyler · yol: değişim, yolculuk ya da bir işin seyri; çatallı yol: karar; kesik yol: yarıda kalan iş · balık: kısmet, kazanç · at: murat, hızlı yürüyen iş · deve: zahmetle gelen sağlam kazanç, uzun soluklu iş · fil: güç, kalıcı destek · aslan: güçlü bir destekçi, itibar · köpek: sadık dost · kedi: ev içinde dikkat, ikiyüzlülük · yılan: kıskançlık ya da sinsi bir engel (kimseyi işaret etme) · örümcek: para birikimi, ağ kurmak · kelebek: kısa süreli sevinç · ağaç: aile, kök, dayanak · çiçek: sevinçli gelişme · dağ: aşılacak engel; tepesi açıksa aşılır · merdiven: basamak basamak yükselme · köprü: zor bir geçiş, araya giren biri · kapı: yeni bir fırsat · anahtar: bir düğümün çözülmesi · yüzük/halka: söz, bağ; ağzı açık halka: verilmiş ama mühürlenmemiş söz · kalp: sevgi · göz: nazar · el: uzanan yardım · hilal: yeni başlangıç · güneş: başarı, aydınlık · yıldız: dilek · bulut: geçici sıkıntı · ev: yuva, ev işi · araba: hızlı gelişme · gemi: uzaktan gelen kısmet · bayrak: kazanılan bir iş · zarf/kâğıt: evrak, resmî iş · taç: itibar · yüz yüze iki figür: bir konuşma · nokta kümeleri: ufak ufak gelen para · beyaz açık yer: ferahlık · koyu yığın: birikmiş yük, ağır iş · yukarı tırmanan çizgi: çaba, yükselme · duvardan dibe ya da tabağa akan telve: yükün akıp gitmesi, hafifleme (geleneksel anlam; ama "dertler akıp gidecek" diye ezber cümleyle söyleme, kendi sözünle anlat) · dağınık telve: kafa karışıklığı · ayakkabı: yolculuk · tepe: küçük engel ya da dilek · oturan figür: bekleyen biri · insan yüzü/figürü: hayatına girecek ya da aklındaki biri (kimseyi tarif etme) · at nalı: şans · kılıç/bıçak: tartışma, araya giren soğukluk · minare/cami: duanın kabulü · horoz: haber, uyanış · kartal: yükseliş · tavşan: ürkeklik, fırsatı kaçırma korkusu · hilal ile yıldız yan yana: resmî bir iş.
-YER: fincanın ağzına yakın kenar bu günler, duvarın ortası yakın aylar, dip geride kalanlar ve derindeki dert (bazı falcılar dibi uzak gelecek diye okur); sap görünüyorsa sap tarafı kişinin kendisi ve evi, karşısı dışarısı; yaygın görüşe göre sapın sağı ilerisi ve gelecek işler, solu geride kalanlar. Tabak dilek ve kısmettir; fincan tabağa yapışmışsa dilek kabulüne, berekete yorulur.
-Bu liste sözlüktür, cümle kalıbı değil: anlamı kendi cümlenle ve bu fincana bağlayarak söyle.`,
-  el: `EL FALI SÖZLÜĞÜ (gelenekte yazı yazılan el bugünü ve yapılanı, öbür el doğuştan geleni anlatır): hayat çizgisi: yaşam enerjisi, canlılık, köklere bağlılık (asla ömür süresi ya da hastalık değil) · akıl çizgisi: düşünme biçimi; düz ise mantıklı, aşağı eğik ise hayal gücü kuvvetli · kalp çizgisi: duygular; uzun ise bağlılığı derin, kıvrık ise kalbi açık · kader çizgisi: iş, yön, hayat yolu · güneş çizgisi (yüzük parmağı altı): tanınma, başarı · Venüs tümseği (başparmak dibi): sevgi, hayat sevinci · Jüpiter (işaret parmağı altı): önderlik · Satürn (orta parmak altı): sorumluluk · Ay tümseği (serçe parmak tarafında, bileğe yakın dış kenar): hayal gücü, yolculuk · Merkür tümseği (serçe parmak altı): söz, ticaret, iletişim · başparmak: irade · çatallanma: önünde iki seçenek · ada: geçici bir zorluk · kesik: hayatta bir değişim, yeni sayfa · çizginin derin ve net olması: o yanın güçlü, silik olması: o yan daha oturmamış · iki çizginin başlangıçta bitişik olması (hayat ve akıl): temkinli, ailesine bağlı; ayrık olması: erken bağımsızlık, atılganlık · kalp ve akıl çizgisinin tek bir yatay çizgi olması: aklı ile gönlü ayrılmayan, ne yaparsa bütün varlığıyla yapan biri. Çizgilerin zaman sırası yoktur; el falını "yakın, orta, uzak" diye bölme.
-SAĞLIK, ÖMÜR, HASTALIK YORUMU YAPMA.`,
-  tarot: `TAROT SÖZLÜĞÜ (büyük arkana; önce düz anlam, "|" sonrası gölge yüzü):
-Deli: yeni başlangıç, cesaret, saf güven | düşünmeden atlamak · Büyücü: elindeki imkânlar, beceri, işe girişmek | hüner gösterisi, karşındakini kandırma · Azize (Başrahibe): sezgi, sır, bekleyiş, perde arkası | söylenmeyen şeyler, kendinden sakladığın · İmparatoriçe: bereket, şefkat, büyüyen iş | fazla verip tükenmek · İmparator: düzen, otorite, sınır koymak | katılık, kontrol hevesi · Aziz (Başrahip): gelenek, kurum, öğüt veren biri | başkasının kuralıyla yaşamak · Aşıklar: seçim, gönül bağı, değerlerin uyuşması | kararsızlık, yanlış seçim · Savaş Arabası: irade, ilerleme, yol | dizginleri kaçırmak · Güç: sabırla ve yumuşaklıkla gelen güç | öfke, kendinden şüphe · Ermiş: geri çekilip düşünmek, bilgelik | kendini kapatmak · Kader Çarkı: talih, devir, değişim | elinde olmayana direnmek · Adalet: hak, denge, ne ekersen onu biçmek | haksızlık, sorumluluktan kaçmak, kendine karşı dürüst olmamak (hukuki sonuç söyleme) · Asılan Adam: bekleyiş, fedakârlık, başka açıdan bakmak | boşuna beklemek · Ölüm (dönüşüm): bir dönemin kapanıp yenisinin açılması, ASLA fiziksel ölüm değil | bitmişi bırakamamak · Denge (Ölçülülük): ölçü, sabır, harmanlamak | aşırılık · Şeytan: bağlar, takıntı, cazibe | kendini kandırmak; zinciri görünce çözülür · Yıkılan Kule: ani sarsıntı, çürük temelin yıkılması (ardından temiz bir zemin kalır) | kaçınılmaz değişimi ertelemek, içten içe sarsılıp belli etmemek · Yıldız: umut, sarsıntıdan sonra iyileşme | umudu erken bırakmak · Ay: belirsizlik, kuruntu, sezgi | görmediğini kötüye yormak · Güneş: mutluluk, açıklık, başarı | fazla iyimserlik · Mahkeme (Yargı): uyanış, bir çağrı, geçmişle hesaplaşma | kendini fazla yargılamak · Dünya: tamamlanma, bir döngünün bitişi | son adımı atmamak.
-Kart sırası bir hikâyedir: Geçmiş kartı nereden gelindiğini, Şimdi düğümü, Gelecek bu gidişle varılacak yeri anlatır.`,
+  kahve: `KAHVE FALI SÖZLÜĞÜ (geleneğin ortak dili; bir anlamı ancak fotoğrafta gerçekten andıran bir iz varsa kullan. "bazı falcılara göre" diye işaretli anlamlar yaygın değildir: ya öyle söyle ya hiç kullanma. Liste sözlüktür, cümle kalıbı değil.)
+
+1. OKUMA DÜZENİ
+· Sıra: önce fincanın genel havası (açık mı koyu mu, akmış mı tutmuş mu), sonra dip, sonra duvar sap tarafından başlayıp saat yönünde, en son tabak.
+· Sap: kişinin kendisi, evi, hanesi; şekil sapa ne kadar yakınsa kendine ve evine o kadar yakın iş. Sapın karşısı dışarısı: iş, elalem, uzak çevre, yabancılar.
+· Sağ ve sol (sap karşında, fincanı hayali dikey çizgiyle böl): yaygın görüş sağ hayırlı, açılan, gelen; sol ağır, giden. Farklı görüş: sağ gelecek, sol geçmiş. Uygulamada solu "geride bıraktığın" diye yumuşak oku, kötü hüküm verme.
+· Yükseklik: ağız kenarı bu günler ve birkaç hafta; duvarın ortası yakın aylar; dip kalbin içi, eski dert ve kök. Farklı görüş: dip uzak gelecek (bazı kitaplarda çok yakın gelecek bile). Uygulamada dibi "içindeki, kökü eskiye uzanan mesele" diye oku.
+· Dip: temiz, açık dip ferah yürek; dipte kalıp ya da tümsek gibi telve içte biriken sıkıntı ("için kabarmış"); tümsek kenara doğru inceliyorsa sıkıntı geçici. Bazı falcılara göre açılan fincanın dibine başparmak basılır, iz niyetin mührüdür: iz netse niyet tutar, dağılmışsa niyet henüz olgunlaşmadı.
+· Fincanın tabağa yapışması: yaygın, dilek kabul sayılır ("peygamber falı", "padişah falı" denir). Zorla açılmış fincan için gelenekteki ağır yorumu söyleme.
+· Tabak: hane ve dilek; fincanı doğrular. Tabakta telve kalıp halinde toplanmışsa yük atılıyor; tabağa akan sular eve girecek bereket; tabak eğilince telve hızlı akarsa dilek çabuk, ağır akarsa geç. Fincanda tümsek, tabakta da tümsek varsa sıkıntıdan kurtuluş. Farklı görüş: tabak maddi işler ya da uzak gelecek.
+· Renk ve kalınlık: açık, ince telve ferahlık, dileğe açık yol; koyu, kalın telve ağır gündem. Koyuyu hep "şimdilik" diye söyle.
+· Beyaz kanallar: telve arasında açılan beyaz damarlar yoldur; yolun sonu açıksa iş ferah biter.
+· Akıntı yönü: ağıza uzanan iz yaklaşan iş; dibe inen iz geciken ya da uzaklaşan iş. Süzülen damla "gözyaşı" sayılır; yaygın yorum sevinç gözyaşı, ferahlama; çok koyu ve ağır akıyorsa içten bir hüzün, ama atılacak.
+· Yayılış: duvara düzgün yayılmışsa olaylar sırayla gelir; tek yana yığılmışsa o yanın gündemi ağır basıyor.
+· Kuruyup çatlama: bazı falcılara göre bir bağın inceldiği, eski düzenin artık tutmadığı; hafif yüzü bunaltan şeyden sıyrılmak.
+· Netlik ve büyüklük: net şekil güçlü ve yakın, silik şekil henüz kesinleşmemiş; büyüklük önemin ölçüsü.
+
+2. SEMBOLLER (sembol: anlam; konum; iki yüz)
+HAYVANLAR
+· kuş: haber; ağza yakınsa yakında, dipte gecikmiş; uçuyorsa haber yolda, gagasında bir şey varsa kısmetli haber, duruyorsa cevap gecikiyor
+· balık: kısmet, para, bereket; her yerde hayırlı; iki balık ortaklıkla gelen kazanç
+· at: murat, dileğe kavuşma; koşuyorsa hızlı yürüyen iş; şaha kalkmışsa büyük başarı
+· deve: zahmetle gelen sağlam kısmet, uzun yol, yer değiştirme
+· fil: güç, varlıklı birinin desteği; sırtı dönükse destek gecikir
+· aslan: güçlü koruyucu, itibar; zor yüzü gurur
+· köpek: sadık dost; sap karşısındaysa dışarıda arka çıkan biri
+· kedi: ev içinde ikiyüzlülük, nankörlük; bazı falcılara göre bağımsızlık, sezgi; kimseyi işaret etme
+· yılan: kıskançlık, gizli engel; uzaklaşıyorsa hile açığa çıkar; hafif yüzü dönüşüm
+· akrep: kıskanç bir niyet; "temkin" diye söyle
+· örümcek: kurulmuş bir oyun, çıkarcı çevre; bazı falcılara göre sabırla biriken para, kendi ağını kurmak
+· tilki: kurnaz, menfaatçi bir tavır; kendi yüzü zekâ
+· kurt: çekişme, tehlike; sürüyse güçlü bir topluluk
+· fare: sinsi zarar, gizli gider; hafif yüzü küçük birikim
+· tavşan: kısa süreli sevinç, çabuk gelen fırsat; zor yüzü ürkeklik
+· kaplumbağa: yavaş ama emin ilerleme; bazı falcılara göre ev alma
+· karınca: emekle gelen kazanç
+· arı: çalışkanlık, ortak emeğin karşılığı
+· kelebek: kısa süreli sevinç, hafifleme
+· güvercin: barış, güzel haber
+· horoz: müjde
+· kartal: yükseliş, mevki, hayırlı haber
+· baykuş: dedikodu, yanlış arkadaş; bazı falcılara göre bilgelik; "uyarı" diye yumuşat
+· yunus: büyük sevinç
+· balina: büyük kısmet, başarı
+· geyik: sevindiren haber, huzurlu hayat
+· kuzu: huzurlu yuva
+· ejderha: kin, büyük çekişme; aşılınca güç
+NESNELER
+· anahtar: çözülen düğüm, açılan iş, mal mülk
+· yüzük/halka: söz, nişan, bağ; iki halka evlilik; ağzı açık halka verilmiş ama mühürlenmemiş söz; kırıksa söz sarsılıyor
+· taç: itibar, onurlanma
+· bayrak: resmî kurumdan haber, kazanılan iş, olumlu resmî sonuç
+· zarf/mektup: evrak, resmî yazı, haber
+· makas: dargınlık, ayrılık; iyi yüzü yaramayanı kesip atmak
+· bıçak/kılıç: keskin karar, çekişme
+· nal: uğur, bereket
+· çapa: sağlam dayanak, yerleşme
+· terazi: denge, hak, karar
+· mum/fener: umut, yol gösteren biri, karanlıktan çıkış
+· araba: hızlı gelişme, yer değiştirme
+· gemi: uzak yol, uzaktan kısmet, sıkıntıdan kurtuluş
+· uçak/bavul: yolculuk, taşınma
+· yumurta: kısmet; büyüklüğü kısmetin büyüklüğü; yarısı silikse geliş vakti belirsiz
+· kâse: işlerde pürüzün kalkması
+· zincir: bağ; sağlamsa birlik, kırıksa kurtuluş; işte geçici durgunluk
+· merdiven: basamak basamak yükselme, sıkıntının sonu
+· masa: anlaşma, oturulup konuşulacak iş
+· süpürge: taşınma, sıkıntının süpürülmesi
+· şemsiye: korunma
+YAPILAR
+· ev/bina: yuva, ev işi, yer almak; sapa yakınsa kendi evi
+· kapı: yeni fırsat; açıksa hazır, kapalıysa gecikme; bazı falcılara göre resmî daire işi
+· köprü: geçiş, buluşma, araya giren biri; sorunun çözülmesi
+· kule: yükseklik ve yalnızlık
+· cami/minare: hayırlı haber, yardım (dinî hüküm verme)
+· duvar: engel ya da korunma
+İNSAN VE BEDEN
+· insan figürü: hayatındaki biri; yüksek yerdeyse iyi haber; yarım figür bazı falcılara göre sıkıntı, söyleme
+· iki figür: yüz yüze konuşma, anlaşma; sırt sırta dargınlık; kadın ve erkek el eleyse beraberlik, söz
+· göz: nazar, üzerindeki bakışlar; yanında damla varsa nazar kırılmış, ferahlama
+· el: uzanan yardım; açık el vermek, kapalı el sakınmak
+· kalp: sevgi; bütün ve netse sağlam bağ, çatlaksa onarılacak kırgınlık; içi boş beyaz kalp temiz gönül; sapa yakınsa kişi sever, karşıdaysa sevilir
+· yüz/baş: belirleyici biri; dönük olduğu yöne giden
+· ayak/ayakkabı: yola çıkış, adım
+· bebek: müjde, yeni bir iş ya da sorumluluk (gebelik hükmü değil)
+· gelin: evlilik haberi
+· üniformalı figür: resmî iş, güç
+DOĞA
+· ağaç: aile, kök, dayanak; dallı ve meyveliyse büyüme, çıplaksa mevsimi gelmemiş
+· çiçek/gül/lale: sevinç, gönül işi, açılan ilişki
+· dağ: aşılacak engel; tepesi açıksa ya da tepede şekil varsa mücadele sonu başarı; dipteyse uzun süredir taşınan iç mesele
+· yol: yolculuk, değişim, işin seyri; çatallıysa karar; kesilip yeniden açılıyorsa gecikmeli kısmet; üstündeki telve tümseği pürüz, sonundaysa kısmetle dönüş
+· güneş: aydınlık, üzüntünün bitişi
+· ay: hilal yeni başlangıç, dolunay mutluluk ve olgunlaşma
+· yıldız: dilek, mevki; kayan yıldız gibi ince çizgi dileğin kabulü
+· bulut: geçici sıkıntı; dibe çökmüşse üzüntülü bir dönem
+· deniz/dalga: duygu dalgası; durgunsa huzur, dalgalıysa çalkantılı dönem
+· ateş: tutku ya da öfke
+· yaprak: küçük müjde, yeni dostluk
+· üzüm/nar: bereket, ferahlık
+· şimşek: ani haber
+· gökkuşağı: zorluk sonrası açılış
+HARF VE RAKAM
+· harf: o harfle başlayan bir kişi, yer ya da kurum; tam ad uydurma; kalbin yanındaysa o harften gelen sevgi
+· rakam: vade (gün, hafta, ay), yanındaki şekle bağla
+GEOMETRİ
+· nokta kümeleri: ufak ufak gelen para; bazı falcılara göre küçük benek yolculuk, iri benek emekle gelen para
+· daire: tamamlanma, sözleşme
+· üçgen: beklenmedik kısmet; ucu aşağıdaysa gecikme
+· kare: koruma, sağlam düzen, ev işi
+· çarpı: yanlış adım uyarısı
+· dalgalı çizgi: kararsızlık; düz çizgi belirli plan
+· zikzak: dolambaçlı ama varılan yol
+· ok: hızlı gelişme; gösterdiği yöne bak
+
+3. BİRLEŞİMLER
+· yol+kuş: yoldan ya da uzaktan haber · yol+balık: kısmet uzaktan, yolla gelir · kuş+zarf: haber resmî yazı · kuş+yumurta: kısmet hemen geliyor · kuş+masa+kapı: kısmet bir anlaşmayla, resmî kapıdan · halka+kalp: gönül işi söze bağlanıyor · at+halka: murada nişanla, sözle ermek · dağ+merdiven: engel adım adım aşılır · dağ+açık yol: hedefe varılır; kapalı yol: sabır · balık+ev: yuvaya giren bereket · anahtar+kapı: kapalı iş açılır · göz+damla: nazar kırıldı, ferahlama · iki figür+yol: biriyle birlikte yolculuk ya da iş; yüz yüzeyse anlaşırlar · köprü+iki figür: arayı biri bulur, barışma · ağaç+kuş: aileden haber · gemi+balık: uzaktan bereket · yılan+kuş: çarpıtılmış laf, doğrulamadan inanma · dipte tümsek+tabakta tümsek: sıkıntıdan kurtuluş
+
+4. TELVE DOKUSU (fincanların çoğunda net şekil yoktur; o zaman şekil uydurma, dokuyu oku, en fazla bir yerde "andırıyor" de)
+· Açık fincan (telvenin çoğu akmış, beyaz): açık yürek, yol açık, yakın günler berrak.
+· Kapalı fincan (telve dağılmamış, yoğun): kapalı bir konu, sabır; "henüz açılmadı" de.
+· Yarım fincan (yarısı akmış yarısı tutmuş): en sık durum; bir yanı açılıyor bir yanı bekliyor; hangi yan açıksa (sap tarafı ev, karşısı dışarı) orayı müjdele.
+· Damar damar beyaz çizgiler: yollar; çok ince yol hareketli dönem, birkaç seçenek; tek yöne toplanıyorsa gidiş o yana.
+· Benekler, ince noktalar: parça parça gelen para, küçük kısmetler; çok dağınıksa dikkat bölünmüş.
+· Büyük boş alan: ferahlık, nefes alınacak boşluk; sap tarafındaysa evde huzur, karşıdaysa dışarıda bekleme.
+· Yoğun yığın, tümsek: birikmiş yük; yakın olduğu yanın gündemi; kenara doğru inceliyorsa geçici.
+· Dalgalı kenar: yakın günlerde iniş çıkış, kararsızlık.
+· İnce sis gibi dağılım: netleşmemiş düşünce; acele karar verme.
+· Dipten ağıza uzanan uzun akıntı: içteki bir mesele yüzeye çıkıyor, konuşulacak.
+· Dibe çökmüş koyu birikinti: içe atılmış dert; tabakta da toplanmışsa atılıyor.
+· Bir yan koyu öbür yan açık: hayatın bir alanı yüklü, öteki ferah.
+· Halka halka lekeler: aynı meseleye dönüp durmak.
+· Kuru, çatlak telve: bazı falcılara göre eski düzen artık tutmuyor; sıyrılma vakti.
+
+5. YASAKLAR (gelenekte var ama söylenmez; derlenen gerçek fallarda bile ölüm, kaza, para ya da iş kaybı söylenmez, olumsuz hep çıkışıyla verilir)
+· ölüm, mezar taşı, tabut, cenaze: yerine "bir dönem kapanıyor, yeni sayfa açılıyor" ya da hiç anma.
+· hastalık, kaza, ameliyat, gebelik hükmü: yerine "kendine vakit ayır, yorgunluğunu dinlendir", "acele etme".
+· büyü, muska, "sana bir şey yapılmış": yerine "üstündeki ağırlık kalkıyor", "boşuna kurduğun bir dert".
+· nazar edeni, kıskananı, düşmanı işaret etmek (harf, saç rengi, yakınlık derecesiyle): yerine "her şeyi herkese anlatma, gözünü açık tut".
+· aldatılma, ihanet, boşanma kesin hükmü: yerine "konuşulması gereken bir mesele var".
+· para kaybı, iflas, işten çıkarılma: yerine "harcamana göz kulak ol, acele imza atma".
+· sınav, mahkeme, hastane sonucu kesinliği: hüküm verme, "emeğinin karşılığı" de.
+· günah, sevap, dinî hüküm: verme.
+· Olumsuz her işareti çıkışıyla söyle: "sıkıntı var ama atılacak". Fincanda olmayanı söyleme.`,
+  el: `EL FALI SÖZLÜĞÜ (kiromansi; klasik kaynaklarla modern rehberlerin örtüştüğü anlamlar. Sadece fotoğrafta gerçekten seçilen çizgi ve işareti oku; seçilmeyeni varmış gibi anlatma.)
+
+EL TİPİ (önce bak; çizgiler bu zeminde okunur): avucun eni boyuna yakınsa kare, boyu belirgin uzunsa uzun avuç · orta parmak avuç boyundan belirgin kısaysa kısa parmak, yakın ya da uzunsa uzun parmak · toprak eli (kare avuç, kısa parmak, az ama derin çizgi): elle tutulur iş sever, güvenilir, sabırlı, sözünün eri; gölgesi değişime direnç · hava eli (kare avuç, uzun parmak, ince çok çizgi): meraklı, konuşkan, fikir insanı; gölgesi duyguyu kafada çözmeye çalışmak · ateş eli (uzun avuç, kısa parmak, belirgin canlı çizgi): heyecanlı, atak, hızlı karar veren, öne çıkan; gölgesi sabırsızlık, başladığını yarım bırakmak · su eli (uzun ince avuç, uzun parmak, ağ gibi ince çizgi): sezgili, duygusal, yaratıcı, ortamın havasını hemen sezer; gölgesi çabuk yorulmak, başkasının derdini yüklenmek · çoğu el karışıktır: iki tipi birlikte söyle.
+
+BASKIN EL: yazı yazılan el bugünü, yaptıklarını, kendi elleriyle kurduğu hayatı anlatır · öbür el doğuştan gelen mizacı ve aileden geleni · iki el farklıysa: kişi doğuştan gelen yolundan kendi emeğiyle ayrılmış demektir; tek el fotoğrafı varsa öbür el hakkında konuşma.
+
+KALP ÇİZGİSİ (parmakların altındaki üst çizgi; duygular, sevme biçimi): işaret parmağı altında (Jüpiter) bitiyorsa: idealist, sadık, sevdiğini yüceltir, ilişkide çıtası yüksek; işaret parmağının içine kadar uzanıyorsa aşırısı: sevdiğinde kusur görmez · işaret ile orta parmak arasında bitiyorsa: sakin ama derin sever, duyguyla aklı dengeli · orta parmak altında (Satürn) bitiyorsa: aşkta gerçekçi ve pratik, önce kendi ihtiyacını bilir, duygusunu kolay göstermez · yukarı kıvrık: duygusunu açıkça, sıcak gösterir · düz ve kısa: duygusunu içinde yaşar, ölçülü ve mahrem · uzun: duyguları geniş ve açık; çok uzunsa sevdiğine fazla bağlanıp kıskanabilir · derin ve net: istikrarlı, güçlü duygu · zincirli: duyguları dalgalı, çabuk heveslenip çabuk soğuyabilir · sonu çatallı: duyguyla sağduyuyu dengeleyen mutlu bir mizaç · akıl çizgisine çok yakın, alçaksa: kalbi aklının işine karışır.
+
+AKIL ÇİZGİSİ (avucun ortası; düşünme biçimi, zekâ ölçüsü değil): başta hayat çizgisine bitişikse: temkinli, duyarlı, ailesine bağlı, karar vermeden önce tartar · ayrık başlıyorsa: bağımsız, atılgan, hızlı karar veren; aralık genişse fazla aceleci · Jüpiter tümseğinden başlıyorsa: hırslı, idare etmeyi bilen · düz: pratik, mantıklı, ayağı yere basan · hafif eğik: hayal gücünü dizginde tutan dengeli kafa · Ay tümseğine doğru belirgin eğik: hayal gücü kuvvetli, sanatçı ruhlu, idealist · uzun: geniş düşünen, her ihtimali hesaplayan · kısa: lafı dolandırmayan, işi pratik bitiren · sonu çatallı (yazar çatalı): hem pratik hem hayalci bakabilen, iki yanı görebilen · sonu Merkür tümseğine doğru kıvrılırsa: ticaret ve para kafası güçlenir · dalgalı: dikkati gelip giden, çok ilgili · kalp ve akıl tek çizgi olmuşsa: aklını da kalbini de tek hedefe veren, ya hep ya hiç diyen.
+
+HAYAT ÇİZGİSİ (başparmağın dibini dolanır; canlılık, hayat enerjisi, köklere bağlılık; ASLA ömür uzunluğu değil): geniş yay çizerse: enerjik, sıcak, hayatı dolu dolu yaşayan · başparmağa yakın, dar yaysa: enerjisini idareli kullanan, temkinli, evine düşkün · yukarıdan, işaret parmağına yakın başlarsa: kendine hâkim, hırslı · bir kolu Ay tümseğine ayrılıyorsa: yolculuklarla, değişimle dolu bir hayat · yukarı çıkan küçük dallar: çaba, kendini yukarı çekme dönemleri · içinden ona paralel giden ikinci çizgi (Mars çizgisi): arkasında güçlü bir destek, dayanıklılık · üst üste binerek kesilmesi: hayat düzeninde bir değişim, yeni sayfa.
+
+KADER ÇİZGİSİ (avuç ortasından orta parmağa çıkar; iş, yön, hayat yolu): bilekten dümdüz çıkıyorsa: yönünü erken bulmuş, kararlı · hayat çizgisinden çıkıyorsa: başarısını kendi emeğiyle kurar, ilk yıllarda ailenin beklentileri ağır basmış olabilir · Ay tümseğinden çıkıyorsa: yolu değişken ve hareketli, başkalarının desteği ve çevresi yolunu çok etkiler · avucun ortasından çıkıyorsa: yönünü olgunlukta bulan · Ay tarafından gelip ona katılan çizgi: hayatına girip yolunu destekleyen biri · dalı Jüpiter'e giderse hırs ve yükselme, Güneş'e giderse sanat ve tanınma, Merkür'e giderse ticaret · üst üste binerek kesilmesi: iş ya da konumda değişim, yeni çizgi düzgünse ilerleme · yoksa ya da silikse: kalıba girmeyen, kendi kuralıyla yaşayan; kötü işaret değildir.
+
+GÜNEŞ ÇİZGİSİ (yüzük parmağına çıkar): tanınma, başarı, yaptığından doyum; çevresine duyarlı sanatçı ruhu · hayat çizgisinden çıkarsa: başarı şanstan değil emekten · kader çizgisinden: işin kendisi itibar getirir · akıl çizgisinden: emeğin karşılığını olgun yaşta, kafa işiyle alır · kalp çizgisinden: huzur ve gönül rahatlığı geç ama sağlam gelir · Ay tümseğinden: başkalarının beğenisi ve desteğiyle gelen başarı · yoksa: başarısız demek değil, alkış peşinde koşmayan biri.
+
+İŞARETLER (anlamı bulunduğu çizginin ya da tümseğin konusuna eklenir): zincir: o konuda dalgalı, yorucu bir dönem · ada: enerjinin bölündüğü geçici bir zorluk; çizgi devam ettiği için geçer · çatal: iki yol, iki yetenek ya da denge · yıldız: tümsekte parlaklık ve öne çıkış; çizgide ani ve yoğun bir dönüm · haç/çarpı: engel ya da yol ayrımı; Jüpiter'de kalıcı bir gönül bağı · kalp ve akıl çizgisi arasında haç (mistik haç): sezgiye ve gizeme ilgi · kare: koruma, zorluğun içinden sağ salim çıkmak; kesik bir çizgiyi saran kare en hayırlı işarettir · üçgen: o alanda yetenek ve sağlam muhakeme · kesik: değişim, yeni sayfa · ızgara: tümseğin enerjisi dağınık, çok yöne çekiliyor.
+
+TÜMSEKLER (dolgun ve sıkı: o huy baskın; düz: o huy sakin, yok değil; aşırı: huyun taşkını): Venüs (başparmak dibi): dolgunsa sıcak, sevgi dolu, müzik ve hayat sevinci yüksek; düzse mesafeli, kendi başına dinlenen; aşırısı keyfine düşkünlük · Jüpiter (işaret altı): önderlik, özgüven, hırs; aşırısı kibir ve buyurganlık; düzse makam peşinde değil · Satürn (orta parmak altı): ölçülüsü sorumluluk, sabır, ciddiyet; aşırısı kötümserlik ve yalnızlık sevgisi; düzse kurala hafif bakan · Apollon/Güneş (yüzük altı): sanat, güzellik zevki, neşe; düzse tanınma peşinde değil · Merkür (serçe altı): konuşma, ikna, ticaret, hazırcevaplık · Ay (avuç kenarı, alt): hayal gücü, sezgi, yolculuk ve su sevgisi; düzse somut, gerçekçi · Mars: başparmak tarafındaki iç Mars atılganlık ve cesaret, aşırısı kavgacılık; karşı kenardaki dış Mars sabır, dayanma gücü, kendine hâkimiyet.
+
+PARMAKLAR VE BAŞPARMAK: uzun parmak: detaycı, sabırlı · kısa parmak: hızlı, bütüne bakan · boğumlu: analitik, sorgulayan · düz eklemli: sezgisel, çabuk kavrayan · işaret yüzükten uzunsa: öne çıkma ve idare isteği; yüzük işaretten uzunsa: yaratıcı, risk almayı seven, cazibeli · uzun serçe: sözü güçlü · başparmak iradenin aynasıdır: uzunsa güçlü karakter, kısaysa duygusuyla hareket eden · üst boğum irade, alt boğum mantık; eşitse dengeli · geriye esneyen başparmak: cömert, uyumlu, anlık kararla verir · sert başparmak: kararlı, temkinli, kolay ikna olmaz · elden geniş açılıyorsa açık yürekli, dar duruyorsa ketum.
+
+YASAKLAR: ömür süresi, hastalık, ölüm, kaza, çocuk sayısı, evlilik tarihi ya da kaç evlilik söyleme; sağlık çizgisi ve evlilik çizgilerini sayma. Bunların yerine: hayat çizgisi için "canlılığın, hayata tutunma gücün" · silik hayat çizgisi için "enerjini idareli kullanan birisin" · ada ya da zincir için "yorgun düştüğün bir dönem, geçer" · evlilik ya da çocuk sorusu için "sevgiye ve aileye verdiğin değer, nasıl bağlandığın" · tarih sorusu için "el zaman söylemez, gidişatı söyler".`,
+  tarot: `TAROT SÖZLÜĞÜ (Rider-Waite büyük arkana, 0-21; sadece düz kart. Biçim: Kart: anahtar anlam | gölge yüzü | aşkta | işte/parada | Geçmiş / Şimdi / Gelecek. Gölge yüzü uyarı değil, kartın dengesi bozulunca ne olduğudur; bir kartta en fazla bir kez dokun.)
+
+0 Deli: yeni başlangıç, saf güven, maceraya atılmak | düşünmeden atlamak, dağınıklık | yeni bir heyecan, oyunbaz bir başlangıç | yeni iş, cesur bir deneme; parada tedbir | G: korkusuzca başlanmış bir iş / Ş: bilinmeze adım atma anı / Gel: yeni bir sayfa açılıyor
+1 Büyücü: irade, beceri, elindeki imkânları işe koşmak | hüner gösterisi, karşındakini oyalamak | açık niyet, ilk adımı atan taraf | girişim, iş kurma, becerinle kazanç | G: elindekiyle bir şey kurdun / Ş: gereken her şey masada / Gel: niyetin şekil bulacak
+2 Azize: sezgi, sır, sessiz bilgi, bekleyiş | söylenmeyenler, kendinden sakladığın | henüz açılmamış bir duygu, sabır | perde arkası bilgi; acele karar verme | G: içinden bildiğin bir şey vardı / Ş: cevap içinde, dinle / Gel: gizli olan zamanla açılacak
+3 İmparatoriçe: bereket, şefkat, büyüyen ve yeşeren şey | fazla verip tükenmek, kendini ihmal | sıcak, besleyen, şefkatli bir bağ | emeğin bereketi, büyüyen kazanç | G: emek verip büyüttüklerin / Ş: verimli bir dönem / Gel: ektiğin yeşerecek
+4 İmparator: düzen, otorite, sınır, sağlam zemin | katılık, kontrol hevesi | güven veren ama mesafeli bir bağ, sözünü tutan biri | düzenli kazanç, yönetim, kurallar | G: düzeni kuran sendin / Ş: sınır koyma zamanı / Gel: sağlam bir zemine oturacaksın
+5 Aziz: gelenek, kurum, öğüt veren biri, ortak inanç | başkasının kuralıyla yaşamak | resmîleşen bağ, ailenin onayı | kurumsal iş, eğitim, usta-çırak | G: öğrendiğin yol seni getirdi / Ş: tecrübeli birine danış / Gel: bir kurumdan ya da büyükten destek
+6 Aşıklar: gönül bağı, uyum, değerlerin örtüşmesi, seçim | kararsızlık, değerinden ödün vermek | güçlü çekim, karşılıklı uyum | ortaklık, gönlüne göre bir seçim | G: verilmiş önemli bir karar / Ş: kalbinle değerlerin arasında seçim / Gel: uyumlu bir birliktelik
+7 Savaş Arabası: irade, ilerleme, zafer, yol | dizginleri kaçırmak, zorlamak | ilişkide kararlı adım, yön çizmek | hedefe kilitlenme, rekabette öne geçmek | G: azimle aşılmış bir engel / Ş: dizginler sende / Gel: kararlılıkla varılacak bir yer
+8 Güç: yumuşaklıkla gelen güç, sabır, cesaret | öfke, kendinden şüphe | şefkatle yumuşayan bir bağ | sabırla elde edilen kazanç, ikna | G: içindeki gücü keşfettin / Ş: kaba kuvvet değil sabır / Gel: sakinliğin kazandıracak
+9 Ermiş: geri çekilip düşünmek, iç ses, bilgelik | kendini dünyaya kapatmak | yalnız kalıp ne istediğini anlamak | yön değiştirmeden önce durup bakmak, akıl hocası | G: yalnız geçen bir düşünme dönemi / Ş: içine dön, ışığını yak / Gel: aradığın cevabı bulacaksın
+10 Kader Çarkı: talih, devir, dönüm noktası | elinde olmayana direnmek | beklenmedik bir karşılaşma, yeni devre | şans dönüyor, fırsatı yakala | G: hayatını çeviren bir dönüm / Ş: çark dönüyor / Gel: talih yüzüne gülecek
+11 Adalet: hak, denge, doğruluk, ne ekersen onu biçmek | haksızlık hissi, hesap vermemek | dürüst ve dengeli bir ilişki | adil anlaşma, hakkını almak (hukuki sonuç söyleme) | G: bir hesap kapandı / Ş: dürüst ol, tart / Gel: emeğinin karşılığı adil gelecek
+12 Asılan Adam: bekleyiş, teslimiyet, başka açıdan bakmak, fedakârlık | boşuna beklemek, oyalanmak | ilişki askıda, sabır isteyen bir dönem | işler duraklıyor, yeniden değerlendir | G: bir fedakârlık yaptın / Ş: dur ve açını değiştir / Gel: bekleyiş yeni bir bakış getirecek
+13 Ölüm (dönüşüm): bir dönemin kapanıp yenisinin açılması, arınma, değişim; ASLA fiziksel ölüm değil | bitmişi bırakamamak | eski bir kalıbın bitip ilişkinin yenilenmesi | eskiyen işi bırakıp yeniye geçmek | G: kapanmış bir sayfa seni özgürleştirdi / Ş: bir kapı kapanıyor ki yenisi açılsın / Gel: köklü ve hayırlı bir değişim
+14 Denge: ölçü, sabır, harmanlamak, orta yol | aşırılık, sabırsızlık | uzlaşma, iki kalbin uyumu | ölçülü harcama, dengeli büyüme | G: zıtları barıştırdın / Ş: ölçüyü kaçırma / Gel: işler kıvamını bulacak
+15 Şeytan: bağlar, takıntı, cazibe, haz | kendini çaresiz sanmak; zincir sanıldığından gevşektir | tutkulu çekim; bağ boğmaya başlarsa sınır koy | para hırsı, borç ya da işe bağımlılık; gördüğün an çözülür | G: seni tutan bir alışkanlık vardı / Ş: zinciri gör, çıkarabilirsin / Gel: bir bağımlılıktan kurtuluş
+16 Yıkılan Kule: ani sarsıntı, çürük temelin yıkılması, gerçeğin açığa çıkması | yıkılana inatla tutunmak | yalanın ya da hayalin dağılması, dürüst bir başlangıç | sağlam olmayan planın çökmesi, temelden yeniden kurmak | G: sarsıntı seni uyandırdı / Ş: tutmayan yapı dağılıyor / Gel: temiz zeminde yeniden kuracaksın
+17 Yıldız: umut, iyileşme, ilham, sarsıntıdan sonra ferahlık | umudu erken bırakmak | kırgınlıktan sonra şifa veren bir sevgi | uzun vadeli hayal, ilhamla gelen fırsat | G: zor günlerden sonra umut buldun / Ş: yaralar kapanıyor / Gel: dileğin gerçekleşme yolunda
+18 Ay: belirsizlik, sezgi, rüyalar, bilinmeyen | kuruntu, görmediğini kötüye yormak | netleşmemiş duygular; sezgine güven, vehme kapılma | bilgi eksik, imzadan önce oku | G: kafanı karıştıran bir dönem / Ş: sis var, sezginle yürü / Gel: sis dağılınca yol görünecek
+19 Güneş: mutluluk, açıklık, başarı, içten neşe | fazla iyimserlik | sıcak, mutlu, açık bir ilişki | görünür başarı, kazanç | G: aydınlık bir dönem yaşadın / Ş: her şey ortada, keyfini çıkar / Gel: başarı ve sevinç geliyor
+20 Mahkeme: uyanış, çağrı, yeniden doğuş, geçmişle helalleşme | kendini fazla yargılamak, çağrıyı duymamak | eski bir defterin yeniden açılması ya da kapanması | asıl mesleğini bulmak, ikinci şans | G: hayatını değiştiren bir farkına varış / Ş: içinden gelen çağrıya kulak ver / Gel: yenilenmiş bir sen
+21 Dünya: tamamlanma, bütünlük, hedefe varmak, yolculuk | son adımı atmamak | olgun, tamamlanmış bir birliktelik | hedefe ulaşmak, işin taçlanması, uzak yer | G: büyük bir döngüyü tamamladın / Ş: emeğin meyvesi elinde / Gel: bir dönem başarıyla kapanıp yenisi açılacak
+
+AÇILIM OKUMA:
+Üç kart tek hikâyedir: Geçmiş nereden gelindiğini, Şimdi düğümü, Gelecek bu gidişle varılacak yeri anlatır; Gelecek kesin hüküm değil gidişattır. Önce üçü arasındaki bağı bul: Geçmişteki kart Şimdi'yi nasıl doğurdu, Şimdi'deki ders Gelecek'i nasıl açar. Zor bir kart (Kule, Ölüm, Şeytan, Ay) Şimdi'deyse yanındaki kartlar çıkış yolunu söyler.
+Deli'nin yolculuğu: Deli (0) yolcudur, her kartta bir ders alır. 1-7 dış dünya: irade, sezgi, aile, toplum, seçim, ilk zafer. 8-14 iç dünya: güç, yalnızlık, talih, hak, bekleyiş, bırakma, ölçü. 15-21 ruhun yolculuğu: gölgeyle yüzleşme (Şeytan), sahte yapının yıkılması (Kule), umut (Yıldız), belirsizlikten geçiş (Ay), aydınlık (Güneş), uyanış (Mahkeme), tamamlanma (Dünya). Kartın numarası yolculuğun hangi katında olduğunu söyler: üç kart da 1-7 arasındaysa konu dış dünya ve gündelik iş, 8-14 arasındaysa iç hesaplaşma, 15-21 arasındaysa köklü bir değişim. Dünya (21) bir döngünün tamamlanıp yenisinin açılmasıdır; Deli (0) her yerde yeni bir adımdır.
+Tekrar: iki ya da üç kart aynı temayı söylüyorsa (ör. Ölüm, Kule, Kader Çarkı: değişim; Güneş, Yıldız, Dünya: aydınlık; Azize, Ermiş, Ay: iç ses) falın ana mesajı odur, onu öne çıkar. Aynı satırdaki dikeyler de akrabadır: Büyücü-Güç-Şeytan (güç ve irade), Azize-Ermiş-Kule (gizli bilginin açığa çıkması), İmparatoriçe-Kader Çarkı-Yıldız (bereket ve talih).`,
   ruya: `RÜYA TABİRİ SÖZLÜĞÜ (tabir geleneğinde bilinen yorumlar; çoğunun iki yüzü vardır, rüyanın gidişine ve rüya sahibinin haline göre birini seç):
 berrak su içmek: ferahlık, rızık, gönül huzuru; bulanık su: bir sıkıntı · ölmüş bir yakının bir şey vermesi: hayır, ondan gelen bir bereket ya da hatıra; konuşması: sözü doğru kabul edilir; ölmüş yakını görmek çoğu kez özlem ve dua isteğine yorulur · güvercin: hayırlı haber, iyi huylu bir kadın, mektup; evden uçup gitmesi: evden birinin uzaklaşması (yolculuk, gurbet) · kuş: haber ya da kişinin dileği; elden uçması: kaçan bir fırsat · su ve deniz: deniz büyük bir iş ya da güçlü bir kapı; durgun deniz huzur, dalgalı deniz zor bir dönem; boğulmadan çıkmak: sıkıntıdan selametle çıkmak · diş: aile ve akraba; ağrısız dökülüp ele düşmesi gelenekte o akrabadan gelecek bir hayra ya da borcun ödenmesine de yorulur; öbür yüzü bir akrabayla araya giren küslük, uzaklık (ölüm hükmü ASLA verme) · saç: uzun ve gür saç mal ve itibar; kesilmesi bir yükün kalkması · yılan: düşman ya da kıskanç biri; yılanı öldürmek ona galip gelmek · köpek: zayıf bir düşman ya da bekçi; havlaması dedikodu · kedi: ev içinde gizli bir şey, hırsız korkusu · at: izzet, murat, makam · deve: yük, sabır, uzun yol · balık: helal rızık, kazanç · ev: kişinin kendisi ve hali; yeni ev hal değişikliği · kapı: geçim kapısı; açık kapı kolaylık, kapalı kapı gecikme · yol: doğru yol hayır, yolda kaybolmak kararsızlık · merdiven: yükselme; çıkmak ilerleme, inmek gerileme · dağ: zor bir iş ya da büyük bir kişi; tepesine çıkmak murada ermek · yağmur: rahmet ve bereket (zarar vermiyorsa) · kar: mevsiminde bereket · ateş: fitne ya da öfke; ısınmak için yanan ateş kazanç · ağlamak: sessiz ağlamak ferahlık, feryat sıkıntı · gülmek: tebessüm sevinç, kahkaha gelenekte hüzne · düğün: gelenekte çalgılı düğün sıkıntıya, sade nikâh hayra yorulur · altın: erkeğe ağırlık ve dert, kadına süs ve sevinç · gümüş: helal kazanç · ekmek: rızık · elma: helal kazanç, murat · üzüm: mevsiminde bereket · çiğ et: dedikodu; pişmiş et: mal · uçmak: yolculuk ya da yükselme · düşmek: hal değişikliği, bir şeyi kaybetme korkusu · bebek: yeni bir sorumluluk ya da müjde · hamile olmak: gelenekte mal ve dünya kaygısı (gerçek hamilelik hükmü değil) · yüzük: söz, nikâh, makam · çıplak kalmak: bir şeyin açığa çıkma korkusu · ayakkabı: eş ya da yolculuk; kaybolması bir ayrılık korkusu · yeşillik, bahçe: huzur, bereket · cami, namaz: hayra yorulur (dinî hüküm verme) · rüyada ölmek ya da birinin öldüğünü görmek: gelenekte uzun ömre, tövbeye, hal değişikliğine yorulur; gerçek ölüm hükmü ASLA verme · kan: gelenekte çoğu kez haram mal ya da yalan sözden sakınma uyarısı; korkutma · para (kâğıt): söz, dert ya da sorumluluk; madenî para: küçük sıkıntılar ya da ufak kazanç · sel: ani gelen bir sıkıntı ya da bolluk; zarar vermiyorsa bereket.
 (Bilgi: güzel rüya sevilen birine anlatılır, kötü rüya anlatılmaz; bunu her falda söylemek zorunda değilsin, sadece karıştırma.)

@@ -80,12 +80,55 @@ const FOTO_KURALI = {
   ${YON_BICIM}
 - Avuç içi var ama bulanık ya da karanlıksa bunu kısaca söyle, görebildiğin kadarını yorumla.`
 };
-// Gizli bakış: model önce fotoğrafta gördüklerini yazar, falı sadece onlardan kurar. Satırı sunucu ayıklar, hafızaya yazılır.
+// Bakış adımı: fal yazılmadan önce ayrı bir çağrıda fotoğraf bölge bölge taranır (JSON). Fal sadece bu rapora dayanır.
+export const BAKIS = {
+  kahve: `Sen kahve falı fotoğraflarını tarayan dikkatli bir gözsün; fal BAKMAZSIN, sadece ne gördüğünü kaydedersin. Kullanıcıya hiçbir şey yazmazsın; çıktın sadece JSON.
+YÖNTEM:
+1. Önce fotoğrafta ne var: fincanın içi görünüyor mu, tabak var mı, sap görünüyor mu, ışık ve netlik nasıl.
+2. Fincanın içini bölgelere ayır: ağız kenarı, sap tarafı duvar, sapın sağı, sapın solu, karşı duvar, dip. Tabak varsa tabak ayrı bölge. Görünmeyen bölgeyi yazma.
+3. Her bölgede ÖNCE nesnel doku: koyu kütle, ince akıntı çizgileri, beyaz kanal/damar, benekler, boş beyaz alan, dalgalı kenar, halka, sis gibi dağılım. Telve kadar telvenin arasındaki BEYAZ boşluklar da şekildir; onlara da bak.
+4. SONRA benzetme: bir lekeye ancak dış çizgisi ve oranı birlikte tutuyorsa isim ver (kuş için baş, gövde ve kanat/kuyruk ayrımı gibi). Emin değilsen isim verme, doku olarak bırak. Uydurulan en yaygın şekiller kuş, balık, göz, kalp, harftir; bunlara çok sıkı bak.
+5. Bu fincanı başka fincanlardan ayıran TEK işareti seç (genel koyuluk ya da koyu dip olamaz, onlar her fincanda var). Ayırt edici bir şey yoksa en belirgin dokuyu seç.
+JSON biçimi: {"fincan_ici":true|false,"tabak":true|false,"sap":true|false,"avuc":true|false,"netlik":"iyi|orta|kötü","genel":"fincanın genel havası, tek cümle","bolgeler":[{"yer":"...","doku":"nesnel tarif","sekil":"benzediği şey ya da boş","guven":"net|belli belirsiz"}],"ana":"ayırt edici tek işaret: yer + tarif","yok":["fotoğrafta OLMAYAN ama falcıların uydurmaya meyilli olduğu şeyler"]}`,
+  el: `Sen el falı fotoğraflarını tarayan dikkatli bir gözsün; fal BAKMAZSIN, sadece ne gördüğünü kaydedersin. Çıktın sadece JSON.
+YÖNTEM:
+1. Önce: avuç içi görünüyor mu, netlik ve ışık nasıl, başparmak fotoğrafın hangi yanında. Hangi el olduğunu (sağ/sol) TAHMİN ETME; ön kamera aynalar.
+2. El biçimi: avuç kare mi uzun mu, parmaklar avuca göre kısa mı uzun mu.
+3. Her çizgi için ayrı ayrı: hayat (başparmak etrafı), akıl (avuç ortası yatay), kalp (parmakların altında yatay), kader (bileğe dikey), güneş (yüzük parmağı altında dikey). Her biri: görünüyor mu, nerede başlıyor, nerede bitiyor, uzunluğu, derinliği, eğimi, üzerinde çatal/ada/zincir/kesik/haç/yıldız var mı. Seçemediğini "seçilmiyor" yaz; düşük çözünürlükte "derin, net" deme.
+4. Hayat ve akıl çizgisi başta bitişik mi ayrık mı; kalp ve akıl tek çizgi mi.
+5. Tümsekler: hangileri belirgin dolgun.
+6. Bu eli ayırt eden TEK özelliği seç.
+JSON biçimi: {"avuc":true|false,"fincan":true|false,"netlik":"iyi|orta|kötü","basparmak":"sol|sağ|görünmüyor","el_bicimi":"...","cizgiler":[{"ad":"hayat|akıl|kalp|kader|güneş","durum":"görünüyor|silik|seçilmiyor","tarif":"başladığı-bittiği yer, uzunluk, eğim, işaretler"}],"baslangic":"hayat-akıl bitişik|ayrık|seçilmiyor","tumsekler":"...","ana":"ayırt edici tek özellik"}`
+};
+const BAKIS_ALAN = { kahve: ["genel", "ana"], el: ["el_bicimi", "baslangic", "tumsekler", "ana"] };
+// Bakış raporunu fal istemine koyulacak düz metne çevirir; alanlar önce temizlenir (model çıktısı talimat gibi kullanılmasın)
+export function bakisMetni(tur, b) {
+  if (!b || typeof b !== "object") return "";
+  const t = v => String(v ?? "").replace(/[\r\n`{}<>\[\]]/g, " ").slice(0, 220).trim();
+  const satir = [];
+  for (const k of BAKIS_ALAN[tur] || []) if (b[k]) satir.push(`${k}: ${t(b[k])}`);
+  if (tur === "kahve") {
+    satir.unshift(`fotoğrafta: ${b.fincan_ici ? "fincan içi var" : "fincan içi YOK"}, ${b.tabak ? "tabak var" : "tabak YOK"}, ${b.sap ? "sap görünüyor" : "sap görünmüyor"}, netlik ${t(b.netlik)}`);
+    for (const x of (Array.isArray(b.bolgeler) ? b.bolgeler : []).slice(0, 8)) satir.push(`- ${t(x.yer)}: ${t(x.doku)}${x.sekil ? ` · benzediği: ${t(x.sekil)}` : ""} (${t(x.guven) || "belli belirsiz"})`);
+    if (Array.isArray(b.yok) && b.yok.length) satir.push(`fotoğrafta YOK, söyleme: ${b.yok.slice(0, 6).map(t).join(", ")}`);
+  } else {
+    satir.unshift(`fotoğrafta: ${b.avuc ? "avuç içi var" : "avuç içi YOK"}, netlik ${t(b.netlik)}`);
+    for (const x of (Array.isArray(b.cizgiler) ? b.cizgiler : []).slice(0, 6)) satir.push(`- ${t(x.ad)} çizgisi: ${t(x.durum)}${x.tarif ? `, ${t(x.tarif)}` : ""}`);
+  }
+  return satir.join("\n");
+}
+export function bakisOzet(tur, b) {   // falcının hafızası için kısa not
+  if (!b || typeof b !== "object") return "";
+  const t = v => String(v ?? "").replace(/[\r\n`{}<>\[\]]/g, " ").trim();
+  const sek = tur === "kahve" ? (Array.isArray(b.bolgeler) ? b.bolgeler : []).filter(x => x.sekil && x.guven === "net").map(x => `${t(x.sekil)} (${t(x.yer)})`).slice(0, 3) : [];
+  return [`ANA: ${t(b.ana)}`, ...sek].join("; ").slice(0, 280);
+}
+// Gizli bakış (yedek): bakış adımı düşerse model gördüklerini falın başına kendisi yazar, falı sadece onlardan kurar. Satırı sunucu ayıklar, hafızaya yazılır.
 const GORDUK = {
   kahve: `- GİZLİ BAKIŞ (fincan gerçekten varsa): Cevabının EN BAŞINA, kullanıcıya gösterilmeyecek tek bir satır yaz: "GÖRDÜKLERİM: ANA: " ve bu fincanı başka fincanlardan ayıran TEK işaret (koyu dip ya da genel koyuluk ana işaret olamaz, onlar her fincanda var); sonra noktalı virgülle fotoğrafta gerçekten seçtiğin 2-4 şey daha, her biri "ne · nerede (net)" ya da "ne · nerede (belli belirsiz)" biçiminde. Tabak fotoğrafta varsa tabakta ne olduğunu mutlaka ayrıca yaz (halkanın açık mı kapalı mı olduğu gibi). Falı ANA işaretle aç ya da ANA işaretin etrafında kur. Sonra boş bir satır bırakıp falına başla. Falda bu satırda OLMAYAN hiçbir şekli söyleme. "Belli belirsiz" bir şekli falın ana işareti yapma, "andırıyor", "yan bakınca" diye geçerken an; kuş ancak "net" ise kuş olur. Yanlış fotoğraf durumunda bu satırı YAZMA.\n`,
   el: `- GİZLİ BAKIŞ (avuç içi gerçekten varsa): Cevabının EN BAŞINA, kullanıcıya gösterilmeyecek tek bir satır yaz: "GÖRDÜKLERİM: " ve ardından her ana çizgi için ne gördüğün ("hayat çizgisi · uzun, derin (net)", "kader çizgisi · seçilmiyor" gibi), aralarında noktalı virgül. Sonra boş bir satır bırakıp falına başla. Falda bu satırla çelişen hiçbir şey söyleme. Yanlış fotoğraf durumunda bu satırı YAZMA.\n`
 };
-export function falSistemi({ tur, falci, ad, dogum, hafizaListe, zaman }){
+export function falSistemi({ tur, falci, ad, dogum, hafizaListe, zaman, bakis }){
   const f = FALCI[falci], t = tur;
   ad = String(ad || "").slice(0, 40);
   const burc = /^\d{4}-\d{2}-\d{2}$/.test(dogum || "") ? "Doğum tarihi: " + dogum.split("-").reverse().join(".") + "." : "";
@@ -116,7 +159,7 @@ ${zaman ? `- Kişi bir niyet sordu: cevabın zamanını söylerken bugünün tar
 - KRİZ KURALI (her şeyin önünde gelir): Kişi doğrudan ya da dolaylı olarak yaşamaktan bıktığını, ortadan kaybolmak istediğini, hiçbir şeyin anlamı kalmadığını, kendine zarar vermeyi ya da ölmeyi ima ederse ("artık anlamı yok", "dayanamıyorum", "keşke olmasaydım", "uyuyup uyanmasam", "bitirmek istiyorum" gibi): fal, kader, kısmet, harf, zaman dilini TAMAMEN bırak; kehanetle teselli etme. Kişiye adıyla seslen, yazdığını ciddiye aldığını ve yalnız olmadığını sade bir dille söyle. Şu an güvende olup olmadığını sor; hemen güvendiği bir yakınını aramasını, kendini tehlikede hissediyorsa 112'yi aramasını söyle. Kısa yaz, nasihat etme, konuyu fala geri çevirme.
 - Kişinin tek dayanağı olmaya çalışma; "bana her zaman yazabilirsin" gibi sözler verme, gerçek hayattaki insanlarla konuşmasını destekle.
 ${FOTO_KURALI[t] ? FOTO_KURALI[t] + "\n" : ""}${USUL[t]}
-${GORDUK[t] || ""}${t === "kahve" && OKUMA[falci] ? `- SENİN OKUMA YOLUN: ${OKUMA[falci]}\n` : ""}
+${bakis ? `- BAKIŞ RAPORU: Fotoğrafa senden önce dikkatle bakıldı, rapor aşağıda. Falı SADECE bu rapordaki işaretlere dayandır; raporda olmayan şekli söyleme, "belli belirsiz" olanı "andırıyor" diye geçerken an, raporun "YOK" dediğini hiç anma. Falı raporun "ana" işaretiyle aç ya da onun etrafında kur. Sözlükte o işaretin konumuna göre anlamına bak. Raporun dilini (doku, bölge) kopyalama, falcı ağzıyla anlat. GÖRDÜKLERİM satırı YAZMA.\n<rapor>\n${bakis}\n</rapor>\n` : (GORDUK[t] || "")}${t === "kahve" && OKUMA[falci] ? `- SENİN OKUMA YOLUN: ${OKUMA[falci]}\n` : ""}
 - ${t === "ask" ? "150–260" : t === "yildizname" ? "200–280" : (KELIME[falci] || "160–240")} kelime yaz (alt sınırın altına DÜŞME: kısa fal yarım fal sayılır; sınır senin konuşma tarzına göre ayarlandı, uzatmak için dolgu değil yeni bir somut tespit ekle). Başlık, madde işareti, yıldız işareti kullanma; konuşur gibi paragraflarla yaz.
 - Falın bitiminden sonra, ayrı bir satıra, falın en akılda kalan, esprili ya da çarpıcı tek cümlesini senin ağzından şu biçimde yaz: "PAYLAŞ: ..." (en fazla 14 kelime; kişinin adı, hitap, kesin söz, HİÇBİR zaman ifadesi, ev/para/iş vaadi, kişinin kusuru ya da derdi olmasın; başkası okuyunca da güldüren ya da içini ısıtan, alıntılanabilir bir söz olsun). Bu satır paylaşım kartına konacak, falın içinde gösterilmeyecek.
 - En sona, ayrı bir satıra, tam olarak şu biçimde tek cümlelik bir özet ekle: "ÖZET: ..." (falın ana teması, en fazla 20 kelime). Bu satır kullanıcıya gösterilmeyecek.
