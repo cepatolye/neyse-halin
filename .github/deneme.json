@@ -1,1 +1,118 @@
-[{"tur": "kahve", "falci": "fatos", "foto": "telve1", "ad": "Elif", "dogum": "2002-05-14", "kullanici": "Kahve fincanımın fotoğrafları bunlar. Falıma bakar mısın? Bir de niyet tuttum: \"Haftaya iş görüşmem var, kabul edilir miyim?\". Falın sonunda bu niyete özel bir şey söyle.", "hafiza": []}, {"tur": "kahve", "falci": "telve", "foto": "telve1", "ad": "Nurten", "dogum": "1968-11-02", "kullanici": "Kahve fincanımın fotoğrafları bunlar. Falıma bakar mısın?", "hafiza": []}, {"tur": "kahve", "falci": "sevda", "foto": "telve2", "ad": "Zeynep", "dogum": "2005-08-21", "kullanici": "Kahve fincanımın fotoğrafları bunlar. Falıma bakar mısın?", "hafiza": []}]
+[
+{
+"tur": "kahve",
+"falci": "fatos",
+"foto": "telve1",
+"ad": "Elif",
+"dogum": "2002-05-14",
+"kullanici": "Kahve fincanımın fotoğrafları bunlar. Falıma bakar mısın? Bir de niyet tuttum: \"Haftaya iş görüşmem var, kabul edilir miyim?\". Falın sonunda bu niyete özel bir şey söyle.",
+"hafiza": []
+},
+{
+"tur": "kahve",
+"falci": "telve",
+"foto": "telve1",
+"ad": "Nurten",
+"dogum": "1968-11-02",
+"kullanici": "Kahve fincanımın fotoğrafları bunlar. Falıma bakar mısın?",
+"hafiza": [
+{
+"t": 1797024732361.0,
+"tur": "kahve",
+"falci": "fatos",
+"ozet": "Fincanda ince bir yol ve tabakta açıklık; yakında kısa bir yolculuk ve ferahlık",
+"tuttu": "tutmadi"
+}
+]
+},
+{
+"tur": "kahve",
+"falci": "mualla",
+"foto": "telve2",
+"ad": "Selin",
+"dogum": "1990-03-09",
+"kullanici": "Kahve fincanımın fotoğrafları bunlar. Falıma bakar mısın? Bir de niyet tuttum: \"Bu yıl ev alabilecek miyiz?\". Falın sonunda bu niyete özel bir şey söyle.",
+"hafiza": []
+},
+{
+"tur": "kahve",
+"falci": "sevda",
+"foto": "telve2",
+"ad": "Zeynep",
+"dogum": "2005-08-21",
+"kullanici": "Kahve fincanımın fotoğrafları bunlar. Falıma bakar mısın?",
+"hafiza": []
+},
+{
+"tur": "el",
+"falci": "elaldi",
+"foto": "avuc",
+"ad": "Merve",
+"dogum": "1995-01-30",
+"kullanici": "Avucumun fotoğrafı bu. El falıma bakar mısın? Hayat, kalp ve kader çizgilerinden söz et.",
+"hafiza": []
+},
+{
+"tur": "tarot",
+"falci": "kadir",
+"foto": "",
+"ad": "Burak",
+"dogum": "",
+"kullanici": "Tarot'tan üç kart çektim. Geçmiş: Ay. Şimdi: Yıkılan Kule. Gelecek: Yıldız. Bu açılımı yorumla. Bir de niyet tuttum: \"İşimi değiştirsem mi?\". Falın sonunda bu niyete özel bir şey söyle.",
+"hafiza": []
+},
+{
+"tur": "tarot",
+"falci": "haticegul",
+"foto": "",
+"ad": "Derya",
+"dogum": "1993-07-12",
+"kullanici": "Tarot'tan üç kart çektim. Geçmiş: Aşıklar. Şimdi: Şeytan. Gelecek: Güneş. Bu açılımı yorumla. Bir de niyet tuttum: \"Eski sevgilim geri döner mi?\". Falın sonunda bu niyete özel bir şey söyle.",
+"hafiza": []
+},
+{
+"tur": "ruya",
+"falci": "elaldi",
+"foto": "",
+"ad": "Ayşe",
+"dogum": "",
+"kullanici": "Rüyamı tabir eder misin? Rüyam: Rahmetli annem bana bir tas su uzattı, içtim. Sonra evin damından bembeyaz bir güvercin uçtu.",
+"hafiza": []
+},
+{
+"tur": "ruya",
+"falci": "telve",
+"foto": "",
+"ad": "Gülsüm",
+"dogum": "",
+"kullanici": "Rüyamı tabir eder misin? Rüyam: Rüyamda ön dişlerim döküldü, elime aldım. Sonra denize girdim, dalgalar çok büyüktü ama boğulmadım.",
+"hafiza": []
+},
+{
+"tur": "yildizname",
+"falci": "elaldi",
+"foto": "",
+"ad": "Hasan",
+"dogum": "1987-09-05",
+"kullanici": "Yıldızname'me bakar mısın? Adım: Hasan. Annemin adı: Fatma. Ebced hesabı: adımın ebcedi 118, annemin adının ebcedi 135, toplam 253. 12'ye bölümden kalan 1, yani yıldızım Koç (eski adıyla Hamel burcu). Gezegenim Mars (Merih), unsurum ateş, mizacım safravi (sıcak ve kuru), uğurlu günüm Salı, rengim kırmızı, taşım yakut. Doğum tarihime göre güneş burcum ise Başak. Yıldızname burcumla güneş burcumu kısaca karşılaştır: ikisi farklı, yıldıznamenin isimden, güneş burcunun doğumdan geldiğini söyle ve iki yanımı birlikte yorumla.",
+"hafiza": []
+},
+{
+"tur": "niyet",
+"falci": "fatos",
+"foto": "",
+"ad": "Emine",
+"dogum": "",
+"kullanici": "Bir niyet tuttum, niyetim şu: Bu yıl ehliyetimi alabilecek miyim?. Bu niyetin olup olmayacağına dair falıma bak.",
+"hafiza": []
+},
+{
+"tur": "ask",
+"falci": "sevda",
+"foto": "",
+"ad": "Can",
+"dogum": "",
+"kullanici": "Aşk uyumumuza bakar mısın? Birinci kişi: Can (Koç burcu). İkinci kişi: Deniz (Yengeç burcu). Uygulamanın ebced hesabıyla bulduğu uyum puanı: %93. Bu puanı aynen kullan.",
+"hafiza": []
+}
+]
