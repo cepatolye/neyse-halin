@@ -66,6 +66,20 @@ async function modelListesi(env, suzgec) {
 // Sırayla modelleri dener; hepsi düşerse Google'ın güncel listesinden uygunları ekler. Toplam süre sınırlı.
 // k (kota bağlamı): bugün kotası biten modeller atlanır, dakika sınırına takılan model kısa bir beklemeyle sona eklenir,
 // Google yoğunsa (500/503) model 2 sn sonra bir kez daha denenir; her başarılı istek modele yazılır.
+// Cloudflare Workers AI ile fal yazımı (deneme: ücretsiz ikinci kota adayı). Gemini gövdesini OpenAI biçimine çevirir.
+async function cfYaz(env, model, govde) {
+  if (!env.AI) return { ok: false, son: ["cf: AI bağlantısı yok"] };
+  const sys = govde.systemInstruction?.parts?.[0]?.text || "";
+  const content = (govde.contents?.[0]?.parts || []).map(p => p.inline_data ? { type: "image_url", image_url: { url: `data:${p.inline_data.mime_type};base64,${p.inline_data.data}` } } : { type: "text", text: p.text || "" });
+  const t0 = Date.now();
+  try {
+    const r = await env.AI.run(model, { messages: [{ role: "system", content: sys }, { role: "user", content }], max_tokens: 1800, temperature: 0.9 });
+    const txt = r?.response ?? r?.choices?.[0]?.message?.content ?? "";
+    const metin = typeof txt === "string" ? txt : JSON.stringify(txt);
+    return { ok: !!metin.trim(), j: { candidates: [{ content: { parts: [{ text: metin }] } }] }, model: "cf:" + model, son: [`cf ${Date.now() - t0} ms`, JSON.stringify(r?.usage || {})] };
+  } catch (e) { return { ok: false, son: ["cf hata: " + String(e?.message || e).slice(0, 400)] }; }
+}
+
 async function dene(env, ilk, suzgec, govde, butce = 150000, kalipBak = false, ilkSure = 25000, k = null) {
   const son = [], adaylar = [...ilk], bitis = Date.now() + butce; let liste = false, tekrar = false, hizliYok = false, yedek = null, ikinci = false;
   const bekleme = {}, geriKondu = new Set(); let gunlukDusen = 0, digerDusen = 0;
@@ -275,7 +289,8 @@ async function isle(req, env, ctx) {
   }
   // Kahve falı önce büyük modelle (40 sn sınır); yetişmezse ya da kotası bittiyse hızlı modele düşer. Tasarruf modunda doğrudan hızlı model.
   const kahveBuyuk = kur.tur === "kahve" && !sohbet && !tasarruf;
-  const s = await dene(env, kahveBuyuk ? ["gemini-3.5-flash", ...MODELLER.filter(x => x !== "gemini-3.5-flash")] : MODELLER, n => /flash/.test(n) && !/(image|tts|live|audio|preview|exp|omni)/.test(n), kur.govde, 150000, sohbet || tasarruf ? false : { min: kur.falci === "kadir" ? 60 : kur.tur === "yildizname" ? 160 : kur.tur === "kahve" ? (bak?.j?.bolgeler?.length >= 4 ? 180 : 150) : 130, rapor: kur.tur === "kahve" && bak?.j ? [bak.j.ana, bak.j.genel, ...(bak.j.yan || []), bak.j.bag, ...(bak.j.bolgeler || []).flatMap(x => [x.doku, x.sekil])].join(" ").toLocaleLowerCase("tr-TR") : "" }, kahveBuyuk ? 40000 : 25000, k);
+  const cfModel = cihaz.startsWith("deneme-") && /^@cf\/[\w.\/-]+$/.test(String(b.cfmodel || "")) ? b.cfmodel : "";   // yalnız denemede
+  const s = cfModel ? await cfYaz(env, cfModel, kur.govde) : await dene(env, kahveBuyuk ? ["gemini-3.5-flash", ...MODELLER.filter(x => x !== "gemini-3.5-flash")] : MODELLER, n => /flash/.test(n) && !/(image|tts|live|audio|preview|exp|omni)/.test(n), kur.govde, 150000, sohbet || tasarruf ? false : { min: kur.falci === "kadir" ? 60 : kur.tur === "yildizname" ? 160 : kur.tur === "kahve" ? (bak?.j?.bolgeler?.length >= 4 ? 180 : 150) : 130, rapor: kur.tur === "kahve" && bak?.j ? [bak.j.ana, bak.j.genel, ...(bak.j.yan || []), bak.j.bag, ...(bak.j.bolgeler || []).flatMap(x => [x.doku, x.sekil])].join(" ").toLocaleLowerCase("tr-TR") : "" }, kahveBuyuk ? 40000 : 25000, k);
   kaydet();
   if (!s.ok) {
     iade(); console.log("fal", s.son.join(" | "));
