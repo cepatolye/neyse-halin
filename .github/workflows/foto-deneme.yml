@@ -1,6 +1,9 @@
 name: Fotoğraf denemesi
 # Elle çalıştırılır. Deneme cihazları istatistiğe girmez.
-on: { workflow_dispatch: {} }
+on:
+  workflow_dispatch:
+    inputs:
+      tur: { description: "Yalnız bu tür (boş = hepsi), ör. kahve", required: false, default: "" }
 permissions: { contents: read }
 jobs:
   dene:
@@ -19,7 +22,7 @@ jobs:
               ii = list(json.load(urllib.request.urlopen(urllib.request.Request(u, headers=UA)))["query"]["pages"].values())[0]["imageinfo"][0]
               im = Image.open(io.BytesIO(urllib.request.urlopen(urllib.request.Request(ii["thumburl"], headers=UA)).read())).convert("RGB"); b = io.BytesIO(); im.save(b, "JPEG", quality=85); F[k] = base64.b64encode(b.getvalue()).decode()
               im.thumbnail((560, 560)); b = io.BytesIO(); im.save(b, "JPEG", quality=70); print("RESIM", k, base64.b64encode(b.getvalue()).decode(), flush=True)
-          for i, v in enumerate(json.load(open(".github/deneme.json"))):
+          for i, v in enumerate(x for x in json.load(open(".github/deneme.json")) if not "${{ inputs.tur }}" or x["tur"] == "${{ inputs.tur }}"):
               g = {"mod": "fal", "cihaz": f"deneme-ajan-{int(time.time())}-{i}", **{k: v[k] for k in ("tur", "falci", "kullanici", "ad", "dogum", "hafiza")}, "resimler": [{"mime": "image/jpeg", "data": F[v["foto"]]}] if v["foto"] else []}
               t0 = time.time()
               for deneme in range(3):   # Gemini yoğunsa (503/429) yarım dakika bekleyip yeniden dener
