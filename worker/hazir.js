@@ -325,6 +325,257 @@ const YONLENDIR = {
   telve: { el: "Bu fincan değil, el. Ben el okumam; el falına el falcısı bakar.", yok: "Bu fotoğrafta fincanın içi görünmüyor. Işığa tut, içini çek, öyle getir bana." }
 };
 
+P.mualla = {
+  acilis: {
+    koyu: ["Görüyorum... görüyorum! Fincan kapkara bir film perdesi gibi açıldı önümde. Işıklar sönsün, başlıyoruz!",
+      "Ayyy, inanamıyorum! Bu fincan sessiz sinema değil, tam bir dram filmi. Telve her köşeye oturmuş, sahne sahne anlatacağım.",
+      "Kristal küre buğulandı! Koyu, kalabalık bir fincan bu; her duvarda başka bir sahne var. Perde aralanıyor!"],
+    acik: ["Görüyorum... görüyorum! Fincan aydınlık, tıpkı bir yaz akşamı çekilmiş Yeşilçam sahnesi gibi. Başlıyoruz!",
+      "Ayyy, ne ferah bir fincan! Telve ince ince dağılmış; bu fincanda gözyaşından çok kahkaha var. Perde aralanıyor!",
+      "Kristal küre parladı! Açık, hafif bir fincan bu; az sahne ama hepsi unutulmaz. Işıklar sönsün!"],
+    karisik: ["Görüyorum... görüyorum! Fincan yarısı gölge yarısı ışık; tam bir aşk ve entrika filmi. Başlıyoruz!",
+      "Ayyy, inanamıyorum! Bu fincanda hem dram hem komedi var. Sahne sahne gideceğim, kemerlerini bağla!",
+      "Kristal küre buğulandı... Fincan karışık, ama karışık fincan iyi film çıkarır. Perde aralanıyor!"]
+  },
+  doku: {
+    koyu: ["{Yer} telve kapkara toplanmış, fırtınalı bir gecenin bulutları gibi. Aklını kemiren bir mesele var burada! Ama her fırtınalı gecenin bir sabahı vardır, bu da \"şimdilik\".",
+      "Sahne karanlık: {yer} koyu bir yığın var. Biriktirip biriktirip söylemediğin bir söz bu; filmin o en gergin anı. Ama söylediğin an müzik değişiyor!",
+      "{Yer} telve kalınlaşmış, tıpkı kötü adamın gölgesi gibi. Ağır bir gündem bu; ama Yeşilçam'da kötü adam hiç kazanmaz, bunu unutma."],
+    akinti: ["{Yer} incecik akıntılar süzülmüş, sanki bir kadının yanağından inen gözyaşı! Ama bu sevinç gözyaşı; kıpırdamayan bir iş yürümeye başlamış.",
+      "Sahne hareketli: {yer} telve çizgi çizgi akmış. Bir gidiş geliş, bir koşturma var; trenler kalkıyor, kapılar çarpıyor!",
+      "{Yer} ince bir iz uzanıyor, filmde peşinden koşulan mektup gibi. Yarım kalmış bir iş seni bırakmamış, geri geliyor!"],
+    kanal: ["{Yer} koyunun arasından bembeyaz bir yol açılmış, perdenin arkasından sızan ışık gibi! Tıkalı sandığın işin önü açık.",
+      "Ayyy, şuraya bak: {yer} beyaz bir damar geçiyor. Kahramanın kaçış yolu bu! Sıkıştığın yerden bir çıkış var.",
+      "{Yer} beyaz bir kanal kıvrılıyor, sahil yolunda giden üstü açık bir araba gibi. Yolun ucu açık, rüzgâr senden yana."],
+    benek: ["{Yer} telve tane tane serpilmiş, balo salonunda saçılan konfetiler gibi! Ufak paralar, küçük kısmetler; azı da tatlı.",
+      "{Yer} irili ufaklı benekler var. Küçük sürprizler bunlar; filmin ortasında beklenmedik bir misafir gibi tatlı bir sevinç.",
+      "Sahne kıpır kıpır: {yer} nokta nokta telve. Ufak ufak işler, ama toplayınca seni rahatlatan bir kazanç."],
+    bos: ["{Yer} bembeyaz bir boşluk var, tıpkı gelinliğin eteği gibi! Dertsiz yer burası; o tarafta için ferah.",
+      "Sahne aydınlık: {yer} telve hiç tutmamış. Burası filmin o huzurlu deniz kenarı sahnesi; seni yoran bir şey yok.",
+      "{Yer} açık kalmış, ışıl ışıl. Bu ferahlık senin; uzun zamandır ilk defa rahatladığın bir alan var."],
+    halka: ["{Yer} telve halka yapmış, nişan yüzüğü gibi parlıyor! Halka sözdür; verilmiş bir söz yerini bulmaya bakıyor.",
+      "Ayyy, {yer} bir çember dönüyor! Etrafında bir kalabalık var, tıpkı baloda seni saran davetliler gibi; ama halkanın kapısı açık.",
+      "{Yer} yuvarlak bir iz kalmış. Söz meselesi bu; filmde verilen o yeminli söz gibi, tutulmaya bakıyor."],
+    sis: ["{Yer} telve sis gibi dağılmış, Boğaz'da puslu bir sabah gibi. Henüz netleşmemiş bir iş; acele etme, sis kalkınca vapur görünecek!",
+      "Sahne puslu: {yer} hiçbir şey seçilmiyor. Karar veremediğin bir mesele var; biraz bekle, perde aralanacak.",
+      "{Yer} telve buğulu camdaki nefes gibi. Ne olduğunu sen de tam bilmiyorsun; zaman her şeyi gösterecek."],
+    karisik: ["{Yer} biraz koyu biraz açık, alacalı bir sahne. İyisi kötüsü karışık bir dönem; ama mutlu sona doğru gidiyoruz.",
+      "{Yer} telve kıpır kıpır. Hareketli günler bunlar; bir evden bir eve koşturan film kahramanı gibisin.",
+      "{Yer} ne yığılmış ne dağılmış; filmin sakin ara sahnesi. Bu iş seni ne üzer ne sevindirir, yoluna girer."],
+    aralik: ["{Yer} koyu telvenin arasında beyaz pencereler açılmış! Karanlık bir odaya vuran ışık gibi; dert var ama çaresi de içinde.",
+      "Ayyy, {yer} telve kalın ama arası delik deşik, ışık sızıyor. Sıkıştığın bir mesele bu; ama nefes alacak yer hep var!",
+      "{Yer} koyuyla beyaz dans ediyor, tango gibi! Bir yanda dert, bir yanda ferahlık; sen ışığa doğru adım at."],
+    dalga: ["{Yer} telvenin kenarı dalga dalga, fırtınalı bir deniz gibi! İnişli çıkışlı günler; ama her dalga kıyıya vurur.",
+      "{Yer} kıvrım kıvrım bir iz var, dağ yolunda giden bir otobüs gibi. Dolambaçlı ama varacağı yere varıyor.",
+      "Sahne çalkantılı: {yer} telve dalgalanmış. Gönlün de şu sıralar gelgitli; telaşlanma, deniz durulur."],
+    leke: ["{Yer} küçücük koyu bir leke var, kâğıda düşmüş bir mürekkep damlası gibi. Ufak bir dert; bir telefonla, bir sözle silinir.",
+      "{Yer} tek bir leke duruyor. Filmde bir yanlış anlaşılma sahnesi bu kadar; büyütme, bir konuşmayla düzelir.",
+      "Ayyy, {yer} minicik bir leke! Çevresi tertemiz; tek başına duran dert yayılmaz, sana değmez."]
+  },
+  toparla: {
+    karma: ["Şimdi bütün sahneleri yan yana koyuyorum: gözyaşı da var, kahkaha da. Ama bu film mutlu sonla biten filmlerden!",
+      "Bütün sahneler bir araya gelince ne görüyorum biliyor musun? Dert de çare de aynı filmde oynuyor; başrol çarede."],
+    agir: ["Bütün sahneleri yan yana koyuyorum: ağır bir film bu, dramı bol. Ama en ağır filmin bile jeneriği umutla akar!",
+      "Sahneleri topladım: fincan kalabalık, kalabalık film de çok konuşulur. Yükü tek başına taşıma, yardımcı oyuncuların var."],
+    ferah: ["Bütün sahneleri yan yana koyuyorum: bu bir romantik komedi! Ağır bir sahne görmedim, yolun açık.",
+      "Sahneleri topladım: hafif, aydınlık bir film bu. Derdin az, sahnelerin güzel."]
+  },
+  yeranlam: {
+    sap: ["Sap tarafı senin evin, kendindir; bu sahne senin kendi odanda çekiliyor!", "Sapa yakın olan sana yakındır; bu iş evinin içinde."],
+    karsi: ["Karşı duvar dışarısıdır; bu sahne sokakta, iş yerinde, kalabalığın ortasında!", "Sapın karşısı elalemdir; bu iş dışarıdan geliyor."],
+    sag: ["Sağ taraf açılan, gelen taraftır; bu sahnenin sonu güzel.", "Sağa düşen hayırlıdır, bunu iyi sahnelerden say."],
+    sol: ["Sol taraf geride bıraktığın taraftır; bu bir geri dönüş sahnesi, eski bir hatıra.", "Sol yan gidendir; elinden kayıp uzaklaşan bir şey."],
+    agiz: ["Ağız kenarı yakın çevrendir; komşular, arkadaşlar, herkes bu sahneyi izliyor!", "Kenar göz önüdür; bu iş çevrende konuşuluyor."],
+    dip: ["Dip gönlün içidir; kimsenin görmediği, sadece senin bildiğin sahne.", "Dibe oturan içe oturur; dışarıya hiç belli etmiyorsun."],
+    orta: ["Duvarın ortası günlük hayatındır; işin, gücün, koşturman.", "Orta yer filmin ortasıdır; ne başı ne sonu, tam düğüm yeri."]
+  },
+  sekil: ["Ayyy, inanamıyorum! {Yer} apaçık bir {sekil} var, başrol oyuncusu gibi duruyor! {anlam}", "Dur! Bir ses geliyor... {yer} bir {sekil} çıkmış, net mi net. {anlam}",
+    "Sahne değişiyor: {yer} telve {sekil} olmuş, sanki ressam çizmiş! {anlam}", "Görüyorum... {yer} bir {sekil}! {anlam}"],
+  belirsiz: ["{Yer} yan bakınca bir {sekil} andırıyor, sisli bir sahnede beliren gölge gibi. {anlam} Ama henüz silik; film daha bitmedi.",
+    "{Yer} {sekil} gibi bir leke var, belli belirsiz, tıpkı aralık kapıdan görünen biri gibi. {anlam}",
+    "Ruhlar fısıldıyor... {yer} bir {sekil} andıran iz var. Silik şekil henüz kesinleşmemiş iştir. {anlam}"],
+  zaman: {
+    agiz: ["Ağza bu kadar yakın olduğuna göre bu sahne çok yakında, bu günlerde çekiliyor!", "Kenarda durduğu için uzak değil; kamera dönmeye başladı bile.", "Ağız kenarı yakın zamandır; bu sahne önümüzdeki günlerin."],
+    orta: ["Duvarın ortasında olduğuna göre önümüzdeki aylarda vizyona girecek bir iş.", "Ortada duruyor; hemen değil ama çok da bekletmez.", "Orta yer yakın aylardır; sabret, sıran geliyor."],
+    dip: ["Dipte olduğu için bu eski bir film; kökü geçmişe uzanıyor.", "Dip geçmiştir; bu sahne yıllar önce çekilmiş, hâlâ oynuyor.", "Dibe çökmüş; demek ki geride kaldığını sandığın bir hikâye."]
+  },
+  yon: {
+    agiza: ["Üstelik ağza doğru tırmanıyor; bu iş sana doğru koşuyor!", "İz yukarı, ağza doğru gidiyor; kahraman geliyor!"],
+    dibe: ["Ucu dibe iniyor; demek ki bu iş biraz gecikiyor, sabır.", "Aşağı doğru iniyor; ağır çekim bir sahne bu, acele yok."],
+    sapa: ["Bir de sapa doğru dönmüş; kapına doğru gelen bir şey!", "Yönü sapa doğru; bu iş senin evine geliyor."]
+  },
+  bag: ["Ayyy, bu iki işaret birbirine değiyor! Filmde iki hikâyenin birleştiği an bu; biri öbürünü getiriyor.",
+    "Şuradaki iz ile öbür yandaki arasında ince bir yol var; iki sahne aynı senaryonun parçası, birini çözersen öbürü de çözülür.",
+    "Bu işaretler aynı ipe dizilmiş, tıpkı bir dizinin bölümleri gibi; bir düğüm çözülünce hepsi açılıyor."],
+  gecis: ["Sahne değişiyor!", "Perde aralanıyor...", "Dur! Bir ses geliyor.", "Kamera dönüyor..."],
+  tabak: {
+    halka: ["Ve final sahnesi tabakta: bir halka! Tabak dilektir; halka dileğin tuttuğunu söylüyor, fincanı da doğruluyor.", "Tabağa bir halka düşmüş, düğün yüzüğü gibi! Dilek yolunu bulmuş."],
+    koyu: ["Tabakta telve toplanmış; fincandaki dram tabağa dökülmüş, sen hafifliyorsun!", "Tabağa koyu bir kalıp düşmüş; içindeki yükü döküp atıyorsun, jenerik müziği başlıyor."],
+    akinti: ["Tabağa telve akmış, şelale gibi! Tabağa akan bereket eve girer.", "Tabakta ince akıntılar var; evine bereket yürüyor."],
+    bos: ["Tabak tertemiz kalmış, bembeyaz bir perde gibi. Temiz tabak açık dilektir; önünde engel yok.", "Tabakta bir şey kalmamış; dileğin hafif, mutlu son yakın."],
+    genel: ["Tabak da fincanla aynı filmi oynuyor; hanende bereket eksik olmaz.", "Tabağa baktım; hanen sakin, sahne huzurlu."]
+  },
+  niyet: {
+    ask: ["Ve şimdi niyetine geliyoruz: gönül işi! Bu film bir aşk filmi; sen bir adım atarsan karşı taraf da atacak gibi duruyor.",
+      "Niyetin gönülle ilgili, ayyy! Fincandaki aydınlık sahneler senden yana; ama söylemek istediğini içinde tutma, film sessiz kalmasın.",
+      "Gönül niyetine bakıyorum... Fincan sıcak, tıpkı yağmurda bir şemsiye altında buluşan iki kişi gibi."],
+    is: ["Niyetin işle ilgili! Fincan seni yerinde saydırmıyor; emeğinin alkışı geliyor, yeter ki sahneden çekilme.",
+      "İş niyetine gelince, kamera senin üzerinde; bir görüşmede ağzından çıkan söz filmin kaderini değiştirir.",
+      "İşine bakıyorum: fincan hareketli, set kurulmuş. Durgun iş film çıkarmaz, sen hareketlisin."],
+    para: ["Para niyetine gelince, fincanda bereket var; ama azar azar geliyor, savurma.",
+      "Niyetin parayla ilgili! Fincan bolluk demiyor ama darlık da demiyor; eline geçeni toplarsan sıkışmazsın.",
+      "Paraya bakıyorum: bir alacak verecek meselesi çözülmeye bakıyor; sen hesabını sağlam tut."],
+    ev: ["Ev niyetine gelince, fincan hayırlı; bir taşınma ya da yenilenme lafı açılabilir.",
+      "Niyetin evle ilgili! Ev işi sabır ister; fincan bu işin oturduğunu söylüyor, telaşa gerek yok.",
+      "Evine bakıyorum: hanende bir düzenleme var, dekor değişiyor."],
+    yol: ["Yol niyetine gelince, fincanda hareket var; bavul hazırlamak için erken değil!",
+      "Niyetin yolla ilgili! İzler yürüyor; bir evrak, bir izin meselesine dikkat et, gerisi yol filmi.",
+      "Yola bakıyorum: fincan seni tutmuyor; gideceksen gönlün rahat gitsin."],
+    sinav: ["Sınav niyetine gelince, fincan emeği görüyor; çalıştığının karşılığını alırsın, yeter ki son sahnede gevşeme.",
+      "Niyetin okulla ilgili! Fincan düzen istiyor; dağınık çalışırsan yorulursun.",
+      "Okula bakıyorum: fincanda bir basamak var, adım adım çıkıyorsun."],
+    aile: ["Niyetin ailenle ilgili! Fincan kırgınlık değil sıcaklık gösteriyor; ilk adımı sen atarsan barışma sahnesi geliyor.",
+      "Aile niyetine gelince, hanen sağlam; bir tatlı söz bütün havayı değiştirir.",
+      "Ailene bakıyorum: fincan sıcak; küslük uzun sürmez, gururu bırak yeter."],
+    saglik: ["Niyetin sağlıkla ilgili; ona fincan değil doktor bakar. Ben sadece gönlüne ferahlık dilerim."],
+    genel: ["Ve niyetine geliyoruz: fincan senden yana; aydınlık sahneler karanlıklardan fazla.",
+      "Tuttuğun niyete bakıyorum: fincan bu işin önünü kapatmıyor; ama aceleye de getirme.",
+      "Niyetin için fincan gülümsüyor; hayırlısı neyse o."],
+    yok: ["Niyet tutmamışsın ama fincan kendi senaryosunu yazmış: önce yarım kalanı bitir, sonra yeni filme başla.",
+      "Niyet söylemedin; ben de fincanın en aydınlık sahnesini sana niyet sayıyorum. Oradan gelen iş hayırlı."]
+  },
+  kapanis: ["Işıklar sönüyor... perde!", "Ve jenerik akıyor... Benden söylemesi, film güzel bitiyor!", "Perde iniyor! Bu filmi bir kenara yaz, sonra bana anlatırsın.",
+    "Kristal küre sönüyor... Fincanın aydınlık, için rahat olsun. Perde!", "Ayyy, ne filmdi ama! Hayırlısıyla. Perde!"],
+  paylas: ["Her fırtınalı gecenin bir sabahı vardır.", "Yeşilçam'da kötü adam hiç kazanmaz.", "Benim fincanım mutlu sonla biten filmlerden.", "Perde aralanıyor, sıra bende.",
+    "Dert de çare de aynı filmde, başrol çarede.", "Sis kalkınca vapur görünür."],
+  sira: "yukseklik"
+};
+P.sevda = {
+  acilis: {
+    koyu: ["Kanka dur, fincanın aşırı dolu çıkmış! Telve her yere yayılmış, sana tek tek sayacağım.",
+      "Ay gerçekten, bu fincan resmen konuşuyor! Koyu koyu dolmuş, ama içinde güzel şeyler de var. Hazır mısın?",
+      "Bacım bak, fincan kalabalık! Bu kadar telveli fincan bol olaylı demek, sırayla gidiyoruz."],
+    acik: ["Kanka fincanın aşırı ferah! Telve ince ince dağılmış, vibe'ı çok iyi. Sayıyorum bak.",
+      "Ay gerçekten, ne aydınlık bir fincan! Az telve, bol iyi enerji. Tek tek söylüyorum.",
+      "Bacım fincanın resmen ışıl ışıl! Ağır bir şey yok gibi, ama dur, sayayım."],
+    karisik: ["Kanka fincanın karışık; bir yanı koyu bir yanı açık. Tam dizi bölümü gibi, sayıyorum bak.",
+      "Ay dur sana bir şey diyeceğim: fincan ne çok koyu ne çok açık. Ortası iyidir, tek tek gidelim.",
+      "Bacım bak, fincanda hem dram hem iyi haber var. Sayarak gidiyorum, en güzelini sona sakladım."]
+  },
+  doku: {
+    koyu: ["{yer} telve koyu koyu toplanmış. Kafanı meşgul eden, bitmeyen bir iş var kanka. Ama koyu telve \"şimdilik\" demek, kalıcı değil, ciddiyim.",
+      "{yer} bir yığın var. Biriktirip söylemediğin bir şey bu; konuşmadıkça ağırlaşıyor. Bir kere açtın mı hafiflersin, resmen.",
+      "{yer} telve kalınlaşmış. Ağır bir gündem bu, belki bir hesap, belki bir kırgınlık. Tek başına taşıma, birine anlat."],
+    akinti: ["{yer} ince ince akıntılar var. Duruyor sandığın bir iş kıpırdamaya başlamış, haberin olsun.",
+      "{yer} telve süzülmüş, çizgi çizgi olmuş. Bir gidiş geliş, bir koşturma var hayatında; aşırı hareketli dönem.",
+      "{yer} incecik bir iz uzanıyor. Yarım kalmış bir iş seni bırakmamış kanka, geri geliyor."],
+    kanal: ["{yer} telvenin arasından beyaz bir yol açılmış. Beyaz yol ferahlık demek; tıkalı sandığın işin önü açık!",
+      "{yer} beyaz bir damar geçiyor, aşırı net. Sıkıştığın yerden bir çıkış var, bu iş olur.",
+      "{yer} koyunun içinden beyaz bir şerit kıvrılıyor. Yolun ucu açık bacım, rahat ol."],
+    benek: ["{yer} benek benek telve var. Ufak para, küçük kısmet demek; azı da tatlıdır.",
+      "{yer} irili ufaklı taneler dağılmış. Küçük sürprizler bunlar; beklemediğin yerden ufak bir sevinç.",
+      "{yer} nokta nokta telve tutmuş. Ufak ufak işler, ama toplayınca seni rahatlatıyor."],
+    bos: ["{yer} bembeyaz bir boşluk var. Dertsiz yer burası, o tarafta için rahat olsun.",
+      "{yer} telve hiç tutmamış, tertemiz. Seni yoran bir şey yok orada, vibe'ı çok iyi.",
+      "{yer} açık açık duruyor. Bu ferahlık senin; uzun zamandır ilk defa rahatladığın bir alan var."],
+    halka: ["{yer} telve halka yapmış, yüzük gibi! Halka söz demek; verilmiş bir söz yerini bulmaya bakıyor.",
+      "{yer} bir çember dönüyor. Çevrende seni saran bir kalabalık var, ama halkanın bir yeri açık, sıkışmamışsın.",
+      "{yer} yuvarlak bir iz var. Birine verdiğin ya da senden beklenen bir söz var kanka."],
+    sis: ["{yer} telve sis gibi dağılmış. Henüz netleşmemiş bir iş; acele etme, kendiliğinden netleşiyor.",
+      "{yer} her şey puslu. Karar veremediğin bir şey var; biraz bekle, sis kalkar.",
+      "{yer} telve serpilmiş ama toplanmamış. Dağınık bir gündem; önce birini bitir, sonra öbürüne geç."],
+    karisik: ["{yer} biraz koyu biraz açık bir doku var. İyisi kötüsü karışık bir dönem; ama terazi iyiye basıyor.",
+      "{yer} telve kıpır kıpır. Hareketli günler, evde durmuyorsun resmen.",
+      "{yer} ne yığılmış ne dağılmış. Seni ne üzecek ne sevindirecek bir iş, sessizce yoluna giriyor."],
+    aralik: ["{yer} koyu telvenin arasında beyaz boşluklar açılmış. Dert var ama arasından ışık sızıyor; çaresi de içinde.",
+      "{yer} telve kalın ama arası delik deşik. Sıkıştığın bir şey var, ama nefes alacak yerin hep var kanka.",
+      "{yer} koyuyla beyaz iç içe. Bir yanda dert bir yanda ferahlık; sen aydınlık tarafa bak."],
+    dalga: ["{yer} telvenin kenarı dalga dalga. İnişli çıkışlı günler bunlar; ama dalga hep kıyıya vurur.",
+      "{yer} kıvrım kıvrım bir iz var. Dolambaçlı ama sonunda istediğin yere çıkıyor.",
+      "{yer} telve dalgalanmış. Gönlün de gelgitli şu sıralar, telaşlanma, durulur."],
+    leke: ["{yer} küçük koyu bir leke var. Küçük dert demek; büyütme, bir mesajla hallolur.",
+      "{yer} ufacık bir leke duruyor. Aklının köşesinde kalmış ufak bir mesele; bir kahve sohbetiyle biter.",
+      "{yer} tek bir leke var, çevresi temiz. Tek duran dert yayılmaz, sana değmiyor."]
+  },
+  toparla: {
+    karma: ["Şimdi hepsini topluyorum kanka: dert de var çare de, ama çare resmen önde.", "Toparlarsam: fincan ne kara ne ak; yükün var ama yolun da var, ikisi yan yana."],
+    agir: ["Toparlarsam: fincan dolu ama tıkalı değil. Yükü paylaştıkça hafifliyor, tek başına taşıma.", "Hepsini toplayınca: kalabalık fincan, ama kalabalık fincan olaylı ve bereketli olur."],
+    ferah: ["Toparlarsam: fincanın derdi az, yolu çok. Ana karakter enerjisi bu!", "Hepsini toplayınca: fincan aşırı hafif, ağır bir şey görmedim kanka."]
+  },
+  yeranlam: {
+    sap: ["Sap tarafı senin evin, kendin; yani bu sana çok yakın.", "Sapa yakın olan sana yakındır; bu iş evinle, kendinle ilgili."],
+    karsi: ["Karşı duvar dışarısı demek; iş, okul, çevre.", "Sapın karşısı elalem; bu iş dışarıdan geliyor."],
+    sag: ["Sağ taraf açılan, gelen taraf; bunu iyiye say.", "Sağa düşen hayırlıdır, bunu iyi listeye yaz."],
+    sol: ["Sol taraf geride bıraktığın taraf; arkanda kalan bir iş bu.", "Sol yan giden taraf; elinden çıkıp uzaklaşan bir şey."],
+    agiz: ["Ağız kenarı yakın çevren; arkadaşlar, her gün gördüğün yüzler.", "Kenar göz önü demek; çevrende bunu herkes görüyor."],
+    dip: ["Dip gönlünün içi; kimseye söylemediğin taraf.", "Dibe oturan içe oturur; dışarıya belli etmiyorsun ama ben anladım."],
+    orta: ["Duvarın ortası günlük hayatın; işin, okulun, koşturman.", "Orta yer tam ortadaki mesele; ne çok yakın ne çok uzak."]
+  },
+  sekil: ["{yer} bir {sekil} var, aşırı net! {anlam}", "{yer} resmen bir {sekil} çıkmış, gördüğün an seçiliyor. {anlam}",
+    "{yer} telve {sekil} olmuş, şaka mı! {anlam}", "{yer} apaçık bir {sekil}. Bunu ekran görüntüsü al. {anlam}"],
+  belirsiz: ["{yer} yan bakınca bir {sekil} andırıyor. Tam net değil ama {anlam_k}",
+    "{yer} {sekil} gibi bir leke var, belli belirsiz. {anlam} Silik olduğu için iş daha olgunlaşıyor.",
+    "{yer} bir {sekil} andıran iz var. {anlam}"],
+  zaman: {
+    agiz: ["Ağza yakın olduğuna göre bu günlerin işi.", "Kenarda olduğu için uzak değil, eli kulağında.", "Ağız kenarı yakın zaman demek; önümüzdeki günlerde duyarsın."],
+    orta: ["Duvarın ortasında olduğu için önümüzdeki aylara uzanıyor.", "Ortada duruyor; hemen değil ama çok da uzak değil.", "Orta yer yakın aylar demek; acele etme, sırası geliyor."],
+    dip: ["Dipte olduğu için kökü eskiye uzanıyor.", "Dip geçmiş demek; bu iş yeni değil, eskiden kalma.", "Dibe çökmüş; geride kaldı sandığın bir şey."]
+  },
+  yon: {
+    agiza: ["Üstelik ağza doğru uzanıyor; sana yaklaşıyor bu iş!", "İz yukarı gidiyor; gelen bir şey bu."],
+    dibe: ["Ucu dibe iniyor; biraz gecikiyor, sabır.", "Aşağı doğru iniyor; aceleye gelmeyecek bir iş."],
+    sapa: ["Bir de sapa doğru dönmüş; sana gelen bir şey.", "Yönü sapa doğru; senin tarafına geliyor."]
+  },
+  bag: ["Ve plot twist: bu iki işaret birbirine değiyor! Biri öbürünü getiriyor; birini hallettin mi öbürü de yoluna giriyor.",
+    "Bak şuradaki iz ile öbür taraftaki arasında ince bir yol var. İki iş birbirine bağlı kanka, ikisini birlikte düşün.",
+    "Bu işaretler aynı ipe dizilmiş gibi. Bir düğümü çözünce hepsi gevşiyor, ciddiyim."],
+  gecis: [],
+  say: ["Birincisi, ", "İkincisi, ", "Üçüncüsü, ", "Dördüncüsü, "],
+  tabak: {
+    halka: ["Bonus: tabakta bir halka var! Tabak dilek demek; halka dileğin tuttuğunu söylüyor.", "Bonus olarak tabağa bir halka düşmüş; dilek yolunu bulmuş kanka."],
+    koyu: ["Bonus: tabakta telve toplanmış. Fincandaki ağırlığı tabağa dökmüşsün, hafifliyorsun.", "Tabağa koyu bir kalıp düşmüş; içindeki yükü atıyorsun resmen."],
+    akinti: ["Bonus: tabağa telve akmış. Tabağa akan bereket eve girer.", "Tabakta ince akıntılar var; evine bereket yürüyor."],
+    bos: ["Bonus: tabak tertemiz. Temiz tabak açık dilek demek; önünde engel yok.", "Tabakta bir şey kalmamış; dileğin hafif, önü açık."],
+    genel: ["Tabak da fincanla aynı şeyi söylüyor; evinde bereket eksik olmaz.", "Tabağa baktım; evin sakin, için rahat olsun."]
+  },
+  niyet: {
+    ask: ["Niyetine gelince kanka, gönül işi bu! Sen bir adım atarsan karşı taraf da atacak gibi duruyor.",
+      "Niyetin gönülle ilgili. Fincandaki aydınlık yerler senden yana; söylemek istediğini içinde tutma.",
+      "Gönül işine bakarsan, fincan aşırı sıcak. Bu işin tatlı bir yanı var, ciddiyim."],
+    is: ["İş niyetine gelince, fincan seni yerinde saydırmıyor; emeğinin karşılığı geliyor, yeter ki geri durma.",
+      "Niyetin işle ilgili. Fincandaki yollar işinin yürüdüğünü söylüyor; bir görüşmede ağzından çıkan söz önemli.",
+      "İşine bakarsan fincan hareketli. Hareket iyidir kanka, durgun iş sıkar."],
+    para: ["Para niyetine gelince, fincanda bereket var; ama azar azar geliyor, savurma.",
+      "Niyetin parayla ilgili. Fincan bolluk demiyor ama darlık da demiyor; eline geçeni toplarsan sıkışmazsın.",
+      "Paraya bakarsan, bir alacak verecek meselesi çözülmeye bakıyor; hesabını sağlam tut."],
+    ev: ["Ev niyetine gelince, fincan hayırlı; bir taşınma ya da yenilenme lafı açılabilir.",
+      "Niyetin evle ilgili. Ev işi sabır ister; fincan bu işin oturduğunu söylüyor.",
+      "Evine bakarsan, bir düzenleme var; her şey yerli yerine oturuyor."],
+    yol: ["Yol niyetine gelince, fincanda hareket var; bavul hazırlamak için erken değil!",
+      "Niyetin yolla ilgili. İzler yürüyor; bir evrak, bir izin meselesine dikkat et.",
+      "Yola bakarsan fincan seni tutmuyor; gideceksen gönlün rahat gitsin."],
+    sinav: ["Sınav niyetine gelince, fincan emeği görüyor; çalıştığının karşılığını alırsın, yeter ki son düzlükte gevşeme.",
+      "Niyetin okulla ilgili. Fincan düzenli çalış diyor; dağınık çalışırsan yorulursun kanka.",
+      "Okula bakarsan, fincanda bir basamak var; adım adım çıkıyorsun."],
+    aile: ["Niyetin ailenle ilgili. Fincan kırgınlık değil sıcaklık gösteriyor; ilk adımı sen atarsan ortalık yumuşar.",
+      "Aile niyetine gelince, evin sağlam; bir tatlı söz bütün havayı değiştirir.",
+      "Ailene bakarsan fincan sıcak; küslük uzun sürmez, gururu bırak yeter."],
+    saglik: ["Niyetin sağlıkla ilgili; ona fincan değil doktor bakar kanka. Ben sadece gönlüne ferahlık dilerim."],
+    genel: ["Niyetine gelince, fincan senden yana; aydınlık yerler koyu yerlerden fazla.",
+      "Tuttuğun niyete bakarsan, fincan bu işin önünü kapatmıyor; ama aceleye de getirme.",
+      "Niyetin için fincan güler yüzlü; hayırlısı neyse o."],
+    yok: ["Niyet tutmamışsın ama fincan kendisi söylüyor: önce yarım kalanı bitir, sonra yenisine bak.",
+      "Niyet söylemedin; ben de fincanın en aydınlık yerini sana niyet sayıyorum. Oradan gelen iş hayırlı."]
+  },
+  kapanis: ["Ben sana demiştim, bu fincan iyi fincan!", "Bunu ekran görüntüsü al, sonra bana anlatırsın kanka.", "Ciddiyim bak, fincanın aydınlık; gönlün ferah olsun.",
+    "Story'lik bir fincan bu, kendine iyi davran yeter.", "Hadi bakalım bacım, hayırlısıyla!"],
+  paylas: ["Koyu telve şimdilik, aydınlık kalıcı.", "Fincanım aşırı aydınlık.", "Beyaz yol açıksa iş ferah biter.", "Dalga hep kıyıya vurur.",
+    "Biriktirdiğin söz ağırlaşır, söyleyince hafifler.", "Ana karakter enerjisi."],
+  sira: "sevda"
+};
+YONLENDIR.mualla = { el: "Ayyy, bu fincan değil, avuç! El falı başka bir filmin konusu, seni el falcımıza götüreyim.", yok: "Kristal küre buğulandı ama fincanın içini göremedim! Fincanın içi görünecek şekilde, ışıkta bir daha çeker misin?" };
+YONLENDIR.sevda = { el: "Kanka bu fincan değil, el! El falına el falcımız bakıyor, seni ona götürüyorum.", yok: "Kanka fincanın içini göremedim. Işıkta, içi görünecek şekilde bir daha çeker misin?" };
+
 export const hazirVar = falci => !!P[falci];
 
 // ---------------------------------------------------------------- yardımcılar
@@ -413,26 +664,28 @@ export function hazirFal({ falci, ad, b, kullanici, gecmis = [] }) {
   }
   if (bolge.length < 2) return null;   // az bölgeyle fal yarım kalır: eski yol yazsın
   const SAAT = ["sap", "sag", "karsi", "sol", "agiz", "orta", "dip"], YUK = { agiz: 0, orta: 1, dip: 2 };
-  bolge.sort(p.sira === "saat" ? (a, c) => SAAT.indexOf(a.yk) - SAAT.indexOf(c.yk) : (a, c) => YUK[a.h] - YUK[c.h] || SAAT.indexOf(a.yk) - SAAT.indexOf(c.yk));
+  bolge.sort(p.sira === "sevda" ? (a, c) => (!!a.sek - !!c.sek) || YUK[a.h] - YUK[c.h] : p.sira === "saat" ? (a, c) => SAAT.indexOf(a.yk) - SAAT.indexOf(c.yk) : (a, c) => YUK[a.h] - YUK[c.h] || SAAT.indexOf(a.yk) - SAAT.indexOf(c.yk));
   const dk = new Set(), secilen = [];
   for (const r of bolge) if (secilen.length < 4 && (r.sek || !dk.has(r.d))) { secilen.push(r); dk.add(r.d); }
   for (const r of bolge) if (secilen.length < 3 && !secilen.includes(r)) secilen.push(r);
   secilen.sort((a, c) => bolge.indexOf(a) - bolge.indexOf(c));
+  let sayi = 0;
 
   const tespit = r => {
     const yer = YER[r.yk](!!b.sap);
+    const on = p.say ? p.say[sayi] + (sayi === secilen.length - 1 && sayi > 1 && r.sek ? "ve en çarpıcısı bu: " : "") : ""; sayi++;
     let m;
     if (r.sek) {
       const anlam = sec(ANLAM[r.sek.ad], `a.${r.sek.ad}`);
-      m = sec(r.sek.net ? p.sekil : p.belirsiz, `${f}.${r.sek.net ? "s" : "b"}`).replace("{anlam}", anlam).replace("{sekil}", r.sek.ad);
+      m = sec(r.sek.net ? p.sekil : p.belirsiz, `${f}.${r.sek.net ? "s" : "b"}`).replace("{anlam_k}", kucukIlk(anlam)).replace("{anlam}", anlam).replace("{sekil}", r.sek.ad);
     } else m = sec(p.doku[r.d], `${f}.d.${r.d}`);
-    m = m.replace(/^\{Yer\}/, buyukIlk(yer)).replace(/\{Yer\}|\{yer\}/g, yer);
+    m = m.replace(/^\{(?:Yer|yer)\}/, buyukIlk(yer)).replace(/\{Yer\}|\{yer\}/g, yer);
     const celiski = (r.yk === "sol" && (r.yon === "agiza" || r.yon === "sapa")) || (r.yk === "sag" && r.yon === "dibe");
     if (p.yeranlam[r.yk] && !celiski && !(r.yk === "sap" && !b.sap)) m += " " + sec(p.yeranlam[r.yk], `${f}.ya.${r.yk}`);
     const zm = r.yk === "dip" || r.yk === "agiz" ? r.yk : r.h;
     m += " " + sec(p.zaman[zm], `${f}.z.${zm}`);
     if (r.yon && (r.sek || r.d === "akinti" || r.d === "kanal") && !(r.yon === "sapa" && !b.sap)) m += " " + sec(p.yon[r.yon], `${f}.y.${r.yon}`);
-    return m;
+    return on ? on + kucukIlk(m) : m;
   };
 
   let ac = sec(p.acilis[hava], `${f}.a.${hava}`);
@@ -440,7 +693,7 @@ export function hazirFal({ falci, ad, b, kullanici, gecmis = [] }) {
   const par = [[ac, tespit(secilen[0])].join(" ")];
   const orta = [];
   secilen.slice(1).forEach((r, i) => {
-    if (i === 1) orta.push(sec(p.gecis, `${f}.g`));
+    if (i === 1 && p.gecis.length) orta.push(sec(p.gecis, `${f}.g`));
     orta.push(tespit(r));
     if (i === 0 && p.laf && Math.random() < 0.7) orta.push(sec(p.laf, `${f}.l`));
   });
@@ -454,6 +707,7 @@ export function hazirFal({ falci, ad, b, kullanici, gecmis = [] }) {
   const nk = niyetBul(kullanici);
   son.push(sec(p.niyet[nk], `${f}.n.${nk}`), sec(p.kapanis, `${f}.k`));
   par.push(son.join(" "));
-  const metin = par.join("\n\n") + "\nPAYLAŞ: " + sec(p.paylas, `${f}.p`);
+  let metin = par.join("\n\n") + "\nPAYLAŞ: " + sec(p.paylas, `${f}.p`);
+  if (falci === "sevda") { let n = 0; metin = metin.replace(/,?\s(kanka|bacım)(?=[\s,.!?])/g, (m) => ++n > 2 ? "" : m); }
   return { metin, ids: kullanilan };
 }
