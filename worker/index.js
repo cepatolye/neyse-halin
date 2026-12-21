@@ -273,7 +273,9 @@ async function isle(req, env, ctx) {
     bak = await bakisYap(env, kur.tur, kur.govde.contents[0].parts.filter(p => p.inline_data).map(p => ({ mime: p.inline_data.mime_type, data: p.inline_data.data })), k);
     if (bak && bak.j) kur = falGovdesi(b, bakisMetni(kur.tur, bak.j));
   }
-  const s = await dene(env, MODELLER, n => /flash/.test(n) && !/(image|tts|live|audio|preview|exp|omni)/.test(n), kur.govde, 150000, sohbet || tasarruf ? false : { min: kur.falci === "kadir" ? 60 : kur.tur === "yildizname" ? 160 : kur.tur === "kahve" ? (bak?.j?.bolgeler?.length >= 4 ? 180 : 150) : 130, rapor: kur.tur === "kahve" && bak?.j ? [bak.j.ana, bak.j.genel, ...(bak.j.yan || []), bak.j.bag, ...(bak.j.bolgeler || []).flatMap(x => [x.doku, x.sekil])].join(" ").toLocaleLowerCase("tr-TR") : "" }, 25000, k);
+  // Kahve falı önce büyük modelle (40 sn sınır); yetişmezse ya da kotası bittiyse hızlı modele düşer. Tasarruf modunda doğrudan hızlı model.
+  const kahveBuyuk = kur.tur === "kahve" && !sohbet && !tasarruf;
+  const s = await dene(env, kahveBuyuk ? ["gemini-3.5-flash", ...MODELLER.filter(x => x !== "gemini-3.5-flash")] : MODELLER, n => /flash/.test(n) && !/(image|tts|live|audio|preview|exp|omni)/.test(n), kur.govde, 150000, sohbet || tasarruf ? false : { min: kur.falci === "kadir" ? 60 : kur.tur === "yildizname" ? 160 : kur.tur === "kahve" ? (bak?.j?.bolgeler?.length >= 4 ? 180 : 150) : 130, rapor: kur.tur === "kahve" && bak?.j ? [bak.j.ana, bak.j.genel, ...(bak.j.yan || []), bak.j.bag, ...(bak.j.bolgeler || []).flatMap(x => [x.doku, x.sekil])].join(" ").toLocaleLowerCase("tr-TR") : "" }, kahveBuyuk ? 40000 : 25000, k);
   kaydet();
   if (!s.ok) {
     iade(); console.log("fal", s.son.join(" | "));
