@@ -270,7 +270,7 @@ async function isle(req, env, ctx) {
     bak = await bakisYap(env, kur.tur, kur.govde.contents[0].parts.filter(p => p.inline_data).map(p => ({ mime: p.inline_data.mime_type, data: p.inline_data.data })), k);
     if (bak && bak.j) kur = falGovdesi(b, bakisMetni(kur.tur, bak.j));
   }
-  const s = await dene(env, MODELLER, n => /flash/.test(n) && !/(image|tts|live|audio|preview|exp|omni)/.test(n), kur.govde, 150000, sohbet || tasarruf ? false : { min: kur.falci === "kadir" ? 60 : kur.tur === "yildizname" ? 160 : 130 }, 25000, k);
+  const s = await dene(env, MODELLER, n => /flash/.test(n) && !/(image|tts|live|audio|preview|exp|omni)/.test(n), kur.govde, 150000, sohbet || tasarruf ? false : { min: kur.falci === "kadir" ? (kur.tur === "kahve" ? 100 : 60) : kur.tur === "yildizname" ? 160 : kur.tur === "kahve" ? 190 : 130 }, 25000, k);
   kaydet();
   if (!s.ok) {
     iade(); console.log("fal", s.son.join(" | "));
