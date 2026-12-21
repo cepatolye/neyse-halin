@@ -173,6 +173,9 @@ html[data-yazi="3"] .gunun{flex-direction:column;text-align:center}html[data-yaz
   .sahne *,.sahne>svg,.sahne-p,.konusuyor svg.p,.konusuyor .p .agiz{animation:none!important}
   .sahne .gec,.sahne .yuksel,.sahne .yuz,.sahne path.isik,.sahne .guvercin{opacity:.8}.sahne .ciz{stroke-dashoffset:0}
 }
+.kota{background:#fff3e2;border:2px solid var(--bakir);border-radius:16px;padding:14px 16px;margin:12px 0;font-size:16px;line-height:1.5;color:var(--kahve)}
+.kota h3{margin:0 0 6px;font-size:19px}.kota .btn{margin-top:10px}.soz{background:var(--kag);border:1px dashed var(--bakir);border-radius:14px;padding:12px 14px;margin-top:10px;font-size:16px;line-height:1.5}
+.soz small{display:block;color:var(--soluk);font-size:12.5px;margin-top:6px}
 .bakim{background:#fff3e2;border:2px solid var(--bakir);border-radius:16px;padding:14px 16px;margin:12px 0;font-size:16px;line-height:1.5;color:var(--kahve)}
 .bakim b{font-family:Lora,serif;font-size:19px;display:block;margin-bottom:4px}
 @media (prefers-color-scheme: dark){.bakim{background:#2a1e15}}
@@ -327,6 +330,7 @@ nav button.aktif{color:var(--kahve);background:#f3e2cc}
     <h2 style="margin-top:22px">Fallarım</h2>
     <p class="ipucu">Falların ve falcıyla konuşmaların sadece bu telefonda durur. Tarayıcıyı temizlersen ya da telefon değiştirirsen silinir. Bir falı tek başına silmek için falı aç, en alttaki "Bu falı sil"e dokun.</p>
     <button class="btn ikincil" id="gecmis-sil">Bütün fallarımı sil</button>
+    <div id="ozel-satir" class="gizli"><p class="ipucu" style="margin-top:14px">🔑 Bu telefonda özel anahtar takılı: günlük fal hakkı sayılmaz.</p><button class="btn ikincil" id="ozel-kaldir">Özel anahtarı kaldır</button></div>
     <h2 style="margin-top:22px">Paylaş ve kur</h2>
     <div class="satir"><button class="btn ikincil" data-tavsiye="ayar-not"></button><button class="btn ikincil" data-kur="ayar-not"></button></div>
     <p class="ipucu" id="ayar-not"></p>
@@ -339,7 +343,7 @@ nav button.aktif{color:var(--kahve);background:#f3e2cc}
       <p>Görüş ve önerin için: <a href="mailto:cepatolyeapp@gmail.com" style="color:var(--kahve);font-weight:700">cepatolyeapp@gmail.com</a> · Instagram: <a href="https://instagram.com/neysehalinapp" target="_blank" rel="noopener" style="color:var(--kahve);font-weight:700">@neysehalinapp</a></p>
     </div>
   </div>
-  <p class="uyari">Sürüm 46 · Neyse Halin eğlence amaçlıdır. Fallar yapay zekayla yorumlanır; sağlık, hukuk ya da para kararlarını fala göre vermeyin.<br>Rüya tabiri ve yıldızname gelenekten derlenmiş yorumlardır, dinî hüküm değildir.</p>
+  <p class="uyari">Sürüm 47 · Neyse Halin eğlence amaçlıdır. Fallar yapay zekayla yorumlanır; sağlık, hukuk ya da para kararlarını fala göre vermeyin.<br>Rüya tabiri ve yıldızname gelenekten derlenmiş yorumlardır, dinî hüküm değildir.</p>
 </section>
 </main>
 
@@ -820,11 +824,14 @@ function eksikMi(){
 const WORKER = "https://neyse-halin.cepatolyeapp.workers.dev";
 function cihazNo(){ let c = ls("cihaz"); if(!c){ c = crypto.randomUUID ? crypto.randomUUID() : (Date.now().toString(36) + "-" + Math.random().toString(36).slice(2)); ls("cihaz", c); } return c; }
 let sonGordu = "";   // falcının fotoğrafta not ettikleri: gösterilmez, sonraki fallarda hafıza olur
-async function sor(p){
-  const a = ls("ayar")||{};
+let bekliyor = false;   // yoğunlukta geri sayım varken falcı adımları yazılmaz
+const saatYaz = t => { const d = new Date(t); return isNaN(d) ? "11:00" : d.toLocaleTimeString("tr-TR", {hour:"2-digit", minute:"2-digit"}); };
+function hataYap(mesaj, ek){ const e = new Error(mesaj); Object.assign(e, ek); return e; }
+async function sor(p, deneme = 0){
+  const a = ls("ayar")||{}, no = istekNo;
   const hafiza = gecmis().slice(0,6).map(x => ({ t:x.t, tur:x.tur, falci:x.falci, ozet:x.ozet, tuttu:x.tuttu, ...(x.gordu ? {gordu:x.gordu} : {}) }));
   const veri = { mod:"fal", cihaz:cihazNo(), tur:durum.tur, falci:durum.falci, kullanici:p.kullanici,
-    resimler:p.resimler.map(b => ({ mime:b.mime, data:b.data })), ad:a.ad || "", dogum:a.dogum || "", hafiza: durum.tur==="ask" ? [] : hafiza };
+    resimler:p.resimler.map(b => ({ mime:b.mime, data:b.data })), ad:a.ad || "", dogum:a.dogum || "", hafiza: durum.tur==="ask" ? [] : hafiza, ...(ls("ozel") ? {ozel:ls("ozel")} : {}) };
   let r, o;
   try{ r = await zamanli(WORKER + "/fal", {method:"POST", headers:{"Content-Type":"application/json"},
          body:JSON.stringify(veri)}, 175000);
@@ -833,11 +840,22 @@ async function sor(p){
   if(r.ok && o.metin && o.yonlendir) return { yonlendir:String(o.yonlendir), metin:String(o.metin) };
   if(r.ok && o.metin){ sonGordu = String(o.gordu||"").slice(0,300); return o.metin + (o.bitti==="MAX_TOKENS" ? "…" : ""); }
   if(o.hata==="bos") throw new Error(o.neden==="SAFETY" || o.neden==="PROHIBITED_CONTENT" ? "Falcı buna bakamadı. Başka bir fotoğraf ya da başka bir söz dene ☕" : "Falcı bu sefer bir şey diyemedi, bir daha dene. Hakkından düşmedi ☕");
-  if(o.hata==="limit") throw new Error(`Bugünlük fal hakkın doldu (günde ${o.hak} fal). Yarın yine gel, falcılar seni bekler ☕`);
-  if(o.hata==="tavan") throw new Error("Bugün falcıların önünde çok sıra var, günün kotası doldu. Yarın yine gel ☕");
+  if(o.hata==="limit") throw hataYap(`Bugünlük ${o.hak} fal hakkın doldu. Gece yarısı yenilenir.`, { kart:"limit" });
+  if(o.hata==="kota") throw hataYap(`Google'ın bugünlük fal kotası doldu. Falcılar saat ${saatYaz(o.acilis)}'de yeniden açılıyor.`, { kart:"kota", acilis:o.acilis });
+  if(o.hata==="tavan") throw hataYap("Bugün falcıların önünde çok sıra var, günün sırası doldu. Gece yarısı yenilenir.", { kart:"limit" });
   if(o.hata==="buyuk") throw new Error("Fotoğraflar çok büyük geldi. Daha az ya da daha küçük fotoğrafla dene ☕");
-  if(r.status===429) throw new Error("Falcılar şu an çok yoğun, biraz sonra tekrar dene ☕");
-  if(r.status===503) throw new Error("Kısa bir bakım ya da teknik sorun var. Birkaç dakika sonra tekrar dene ☕");
+  // Yoğunluk (Google meşgul ya da dakika sınırı): hak geri verildi, fotoğraf ve sorular duruyor; iki kez kendiliğinden yeniden denenir
+  const yogun = o.hata==="yogun" || o.hata==="gemini" || r.status===429 || r.status===502 || r.status===503;
+  if(yogun && deneme < 2 && no === istekNo){
+    let n = Math.min(45, Math.max(8, Math.round(+o.bekle || +r.headers.get("Retry-After") || 20)));
+    bekliyor = true;
+    try{ while(n > 0 && no === istekNo){ const e = $("#adim"); if(e) e.textContent = `${({kahve:"Falcı fincanı yeniden çeviriyor", el:"Falcı avucuna yeniden bakıyor", tarot:"Falcı kartları yeniden karıştırıyor"})[durum.tur] || "Falcı biraz soluklanıyor"}… ${n} sn sonra yeniden bakıyor`; await new Promise(z => setTimeout(z, 1000)); n--; } }
+    finally{ bekliyor = false; }
+    if(no !== istekNo) throw hataYap("", { iptal:true });
+    const e = $("#adim"); if(e) e.textContent = "Falcı yeniden bakıyor...";
+    return sor(p, deneme + 1);
+  }
+  if(yogun) throw hataYap("Falcılar şu an çok yoğun. Fotoğrafın ve soruların duruyor, hakkından da düşmedi.", { kart:"yogun", ayrinti: o.ayrinti || ("HTTP " + r.status) });
   const e = new Error("Falcılar şu an cevap veremiyor. Biraz sonra tekrar dene ☕"); e.ayrinti = o.ayrinti || ("HTTP " + r.status); throw e;
 }
 
@@ -875,7 +893,7 @@ $("#bak").onclick = async () => {
     adimlar=[`${ad} adının harflerini ebcede vuruyor`,`${adYaz(ad)} = ${y.a}`,`${an} adının harflerini ebcede vuruyor`,`${adYaz(an)} = ${y.b}`,
       `topluyor: ${y.a} + ${y.b} = ${y.top}`,`12'ye bölüyor, kalan ${y.kalan}`,`yıldızın: ${y.eski} (${y.burc}) ✨`,`mizacın ${y.mizac.split(" ")[0]}`,`${y.gezegen} yıldızını okuyor`]; }
   $("#sonuc").innerHTML = `<div class="kagit"><div class="cini"></div><div class="bekle">${sahne(durum.tur, durum.falci)}<p id="adim"></p></div></div>`;
-  let ai = 0; const yaz = () => { const e=$("#adim"); if(e){ const m=adimlar[Math.min(ai,adimlar.length-1)]; e.textContent = m.charAt(0).toLocaleUpperCase("tr-TR")+m.slice(1)+"..."; } ai++; };
+  let ai = 0; const yaz = () => { if(bekliyor) return; const e=$("#adim"); if(e){ const m=adimlar[Math.min(ai,adimlar.length-1)]; e.textContent = m.charAt(0).toLocaleUpperCase("tr-TR")+m.slice(1)+"..."; } ai++; };
   yaz(); const zam = setInterval(yaz, durum.tur==="yildizname"?1600:2600);
   try{
     const ist = istem();
@@ -898,7 +916,8 @@ $("#bak").onclick = async () => {
     if(benim !== istekNo) return;
     sonFal = yeniFal; sonucCiz(sonFal, true); olay("fal/" + yeniFal.tur + "/" + yeniFal.falci);
   }catch(err){ clearInterval(zam);
-    if(benim !== istekNo) return;
+    if(benim !== istekNo || err.iptal) return;
+    if(err.kart){ kotaKartiCiz(err); krizFal = false; return; }
     $("#sonuc").innerHTML = `<div class="hata" style="white-space:pre-wrap">${esc(/[a-z]\w+ is not|undefined|Cannot/.test(err.message) ? "Bir şeyler ters gitti, bir daha dene ☕" : err.message)}</div>${err.ayrinti ? `<details style="margin-top:8px"><summary class="ipucu">Teknik ayrıntı</summary><p class="ipucu" style="word-break:break-all">${esc(err.ayrinti)}</p></details>` : ""}${krizFal ? yardimKarti() : ""}<button class="btn" id="tekrar">Geri dön, tekrar dene</button>`;
     krizFal = false;
     $("#tekrar").onclick = () => { sekme("fal"); adimGit(3); };
@@ -965,7 +984,7 @@ function wavYap(b64, mime){
 }
 async function sesGetir(metin, falci){
   const r = await zamanli(WORKER + "/ses", {method:"POST", headers:{"Content-Type":"application/json"},
-    body:JSON.stringify({ metin, falci, cihaz:cihazNo() })}, 70000);
+    body:JSON.stringify({ metin, falci, cihaz:cihazNo(), ...(ls("ozel") ? {ozel:ls("ozel")} : {}) })}, 70000);
   const o = await r.json().catch(()=>({}));
   if(!r.ok || !o.data) throw new Error(o.ayrinti || "ses yok");
   return wavYap(o.data, o.mime);
@@ -1027,6 +1046,44 @@ const SORU_SINIRI = 5;
 const ONERI = { kahve:["En belirgin işaret ne demek?","Ne zaman olacak?","Kısmetim nereden gelecek?","Nelere dikkat edeyim?","Tabakta ne var?"], el:["Önümüzdeki yıl nasıl geçer?","İş hayatım nasıl gider?","Güçlü yanım ne?","Kalp çizgimi biraz daha aç","Hangi yanımı geliştirmeliyim?"],
   tarot:["Gelecek kartını biraz aç","Kime dikkat etmeliyim?","Ne zaman olacak?","Şimdi kartı bana ne diyor?","Hangi kart en önemli?","Ne yapmalıyım?"], ruya:["Bu rüya hayırlı mı?","Rüyamdaki kişi kim olabilir?","Ne yapmam lazım?","Bu rüyayı neden gördüm?","Rüyamdaki yer ne anlama geliyor?","İyiye mi işaret?"],
   yildizname:["Hangi işler bana uğurlu?","Gönül işlerim nasıl?","Bu yıl neye dikkat edeyim?"], ask:["Güçlü yanımız ne?","Nelere dikkat edelim?","Bu bağı ne güçlendirir?"], niyet:["Ne zaman olur?","Neyi değiştirmeliyim?","Başka ne görüyorsun?","Önümdeki engel ne?","Kim yardım eder?","Şartı ne?"] };
+// ---------------------------------------------------------------- kota ve yoğunluk kartı
+// Hazır söz: fincana bakılmadığı açıkça yazar, fal yerine geçmez
+const GUNUN_SOZU = {
+  fatos:["Fincan bugün kapalı ama gönül açık. İçini ferahlatan küçük bir şey yap, gerisi kendiliğinden açılır.","Telve dinlenir, insan da dinlenmeli. Bugün kendine bir çay demle, kalanını sonra konuşuruz."],
+  elaldi:["Acele eden yol alır ama yolunu bilmez. Bugün bekle, gör, sonra yürü.","Su akar yolunu bulur. Bugün zorlama, bırak işler kendi yatağına otursun."],
+  haticegul:["Gönül bahçesi her gün çiçek açmaz ama her gün sulanır. Bugün sevdiğine güzel bir söz söyle.","Aşk sabırla demlenir. Bugün kalbini dinle, söyleyeceğini o fısıldar."],
+  telve:["Fincan kapalıysa dert değil, ağzını kapatmayı da bil arada. Bugün az konuş, çok dinle.","Her cevabı falda arama. Bazı cevaplar mutfak penceresinden bakınca da görünür."],
+  kadir:["Kartlar bugün sessiz. Sessizlik de bir cevaptır.","Görünmeyen yolu zorlama. Işık kendi vaktinde gelir."],
+  mualla:["Ruhlar bugün dinlenmede! Ama bir fısıltı duydum: gülümse, enerjin değişsin.","Kristal küre buğulandı! Bu da bir işaret: kararını acele verme."],
+  sevda:["Bacım, falcılar mola verdi ama sen verme. Kendine iyi bak, gerisi gelir.","Bugün fincan yok, vibe var. Sevdiğin şarkıyı aç, gün toparlanır."]
+};
+function hatirlatIndir(t){
+  const z = d => d.toISOString().replace(/[-:]/g,"").replace(/\.\d{3}/,""), bas = new Date(t), bit = new Date(bas.getTime() + 15*60000);
+  const ics = ["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//Neyse Halin//TR","BEGIN:VEVENT","UID:nh-" + bas.getTime() + "@neysehalin","DTSTAMP:" + z(new Date()),
+    "DTSTART:" + z(bas),"DTEND:" + z(bit),"SUMMARY:Neyse Halin: falcılar açıldı ☕","DESCRIPTION:Falına bakma vakti: https://cepatolye.github.io/neyse-halin/",
+    "URL:https://cepatolye.github.io/neyse-halin/","BEGIN:VALARM","TRIGGER:PT0M","ACTION:DISPLAY","DESCRIPTION:Neyse Halin: falcılar açıldı","END:VALARM","END:VEVENT","END:VCALENDAR"].join("\r\n");
+  const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([ics], {type:"text/calendar"})); a.download = "neyse-halin-hatirlat.ics";
+  document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 2000);
+}
+function kotaKartiCiz(err){
+  const f = FALCILAR[durum.falci] || FALCILAR.fatos, yogun = err.kart === "yogun";
+  // Hatırlatma saati: kota dolduysa Google'ın açılış saati, günlük hak dolduysa yarın 10:00
+  const ac = err.kart === "kota" && err.acilis ? new Date(err.acilis) : (() => { const d = new Date(); d.setDate(d.getDate()+1); d.setHours(10,0,0,0); return d; })();
+  const baslik = yogun ? "Falcılar şu an çok yoğun ☕" : err.kart === "kota" ? "Falcılar bugünlük doldu ☕" : "Bugünlük fal hakkın doldu ☕";
+  $("#sonuc").innerHTML = `<div class="kota"><h3>${baslik}</h3><p>${esc(err.message)}</p>
+    ${yogun ? `<button class="btn" id="k-tekrar">Tekrar dene</button>` : `<p class="ipucu">Fotoğrafın ve yazdıkların bu sayfada duruyor.</p>`}
+    <div class="satir"><button class="btn ikincil" id="k-eski">Eski fallarım</button><button class="btn ikincil" id="k-soz">Günün sözü</button>${yogun ? "" : `<button class="btn ikincil" id="k-hatirlat">${err.kart === "kota" ? "Saat " + saatYaz(ac) + "'de hatırlat" : "Yarın hatırlat"}</button>`}</div>
+    <div id="k-soz-alan"></div>
+    ${err.ayrinti ? `<details style="margin-top:8px"><summary class="ipucu">Teknik ayrıntı</summary><p class="ipucu" style="word-break:break-all">${esc(err.ayrinti)}</p></details>` : ""}</div>
+    ${krizFal ? yardimKarti() : ""}${yogun ? "" : `<button class="btn ikincil" id="tekrar">Geri dön</button>`}`;
+  const t = $("#tekrar"); if(t) t.onclick = () => { sekme("fal"); adimGit(3); };
+  const kt = $("#k-tekrar"); if(kt) kt.onclick = () => { sekme("fal"); adimGit(3); $("#bak").click(); };
+  $("#k-eski").onclick = () => sekme("gecmis");
+  $("#k-soz").onclick = () => { const l = GUNUN_SOZU[durum.falci] || GUNUN_SOZU.fatos, soz = l[Math.floor(Math.random()*l.length)];
+    $("#k-soz-alan").innerHTML = `<div class="soz">“${esc(soz)}”<small>${esc(f.ad)} · Günün sözü. Hazır bir sözdür, fincanına ya da falına bakılmadı.</small></div>`; olay("kota/soz"); };
+  const h = $("#k-hatirlat"); if(h) h.onclick = () => { try{ hatirlatIndir(ac); h.textContent = "Takvim dosyası indi ✓"; olay("kota/hatirlat"); }catch(e){ h.textContent = "Hatırlatma eklenemedi"; } };
+  olay("kota/" + err.kart);
+}
 // Falın kendi metninde geçen şeye göre öneri: falda kuş yoksa "o kuş" sorulmaz
 const ONERI_KOSUL = { kahve:[[/kuş/i,"O kuş ne haber getiriyor?"],[/harf/i,"O harf kimi gösteriyor?"],[/\byol/i,"Şu yolu biraz aç"],[/halka|yüzük/i,"O halka ne anlatıyor?"]],
   el:[[/kader çizgi/i,"Kader çizgim ne söylüyor?"],[/akıl çizgi/i,"Akıl çizgim ne diyor?"]] };
@@ -1037,12 +1094,13 @@ async function sohbetSor(soru){
   if(await bakimKontrol()) throw new Error("Bakımdayız 🛠️ " + (+bakim.dk > 0 ? `Yaklaşık ${Math.round(+bakim.dk)} dakika sonra tekrar sor.` : "Birazdan tekrar sor."));
   x.sohbet = x.sohbet || [];
   const veri = { mod:"sohbet", cihaz:cihazNo(), tur:x.tur, falci:x.falci, ad:(ls("ayar")||{}).ad || "", fal:x.metin,
-    gecmis:x.sohbet.map(m => ({ s:m.s, c:m.c })), soru, son: x.sohbet.length === SORU_SINIRI-1 };
+    gecmis:x.sohbet.map(m => ({ s:m.s, c:m.c })), soru, son: x.sohbet.length === SORU_SINIRI-1, ...(ls("ozel") ? {ozel:ls("ozel")} : {}) };
   let r, o, metin;
   try{ r = await zamanli(WORKER + "/fal", {method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify(veri)}, 150000);
     o = await r.json().catch(()=>({})); }
   catch(e){ throw new Error(e.name==="AbortError" ? "Falcı çok uzun düşündü, bir daha sor ☕" : "İnternet bağlantını kontrol et ☕"); }
   if(o.hata==="limit") throw new Error(`Bugünlük toplam soru hakkın doldu (günde ${o.hak} soru). Yarın yine konuşuruz.`);
+  if(o.hata==="kota") throw new Error(`Falcılar bugünlük doldu. Saat ${saatYaz(o.acilis)}'de yine buradalar, sorunu o zaman sor ☕`);
   if(!r.ok) throw new Error(r.status===429 ? "Falcılar şu an çok yoğun, biraz sonra tekrar sor ☕" : "Bağlantı sorunu, bir daha dene ☕");
   metin = (o.metin || "").trim();
   if(!metin) throw new Error("Falcı bu sefer bir şey diyemedi, bir daha sor ☕");
@@ -1182,7 +1240,8 @@ function gecmisCiz(){
 }
 
 // ---------------------------------------------------------------- ayarlar
-function ayarDoldur(){ const a=ls("ayar")||{}; $("#ad2").value=a.ad||""; $("#dogum").value=a.dogum||""; $("#hiz").value=a.hiz||"1"; }
+function ayarDoldur(){ const oz = $("#ozel-satir"); if(oz){ oz.classList.toggle("gizli", !ls("ozel")); $("#ozel-kaldir").onclick = () => { ls("ozel", null); oz.classList.add("gizli"); }; }
+  const a=ls("ayar")||{}; $("#ad2").value=a.ad||""; $("#dogum").value=a.dogum||""; $("#hiz").value=a.hiz||"1"; }
 $("#ayar-kaydet").onclick = () => {
   const a = ls("ayar")||{}; a.ad=$("#ad2").value.trim(); a.dogum=$("#dogum").value; a.hiz=$("#hiz").value; ls("ayar",a);
   $("#ad").value=a.ad; sekme("fal"); selamCiz();
@@ -1272,6 +1331,7 @@ document.querySelectorAll("[data-kur]").forEach(b => { b.innerHTML = ik("kur") +
   try{ const g = gecmis(); if(Array.isArray(g)){ const t = g.map(falTemizle).filter(Boolean); if(t.length !== g.length) ls("gecmis", t); } else ls("gecmis", []); }catch(e){ ls("gecmis", []); }
   try{ navigator.storage && navigator.storage.persist && navigator.storage.persist(); }catch(e){}
   { const ay = ls("ayar")||{}; if(ay.ozelAnahtar || ay.model){ delete ay.ozelAnahtar; delete ay.model; ls("ayar", ay); } ls("model", null); }
+  if(/^#ozel=/.test(location.hash)){ const v = decodeURIComponent(location.hash.slice(6)).trim(); if(v.length >= 12) ls("ozel", v); try{ history.replaceState(null, "", location.pathname + location.search); }catch(e){} }
   const q = new URLSearchParams(location.search), qt = q.get("fal"), qf = q.get("falci");   // Instagram'dan Chrome'a geçen kaldığı yerden sürsün
   const devam = Object.hasOwn(IHTISAS, qt || "") && falcilariOf(qt).includes(qf);
   if(devam){ durum.tur = qt; durum.falci = qf; }

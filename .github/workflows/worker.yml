@@ -33,6 +33,12 @@ jobs:
         env:
           GEMINI_KEY: ${{ secrets.GEMINI_KEY }}
         run: printf '%s' "$GEMINI_KEY" | wrangler secret put GEMINI_KEY
+      - name: Özel anahtarı yükle (varsa)
+        working-directory: worker
+        env:
+          OZEL_ANAHTAR: ${{ secrets.OZEL_ANAHTAR }}
+        run: |
+          if [ -n "$OZEL_ANAHTAR" ]; then printf '%s' "$OZEL_ANAHTAR" | wrangler secret put OZEL_ANAHTAR; else echo "OZEL_ANAHTAR tanımlı değil, atlandı"; fi
       - name: Deneme
         run: |
           sleep 8

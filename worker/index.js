@@ -21,14 +21,35 @@ const TARZ = {
 };
 const CIHAZ_GUNLUK = 5;      // bir telefona günde fal hakkı
 const SOHBET_GUNLUK = 15;    // bir telefona günde falcıya soru hakkı
-const TOPLAM_GUNLUK = 400;   // fal + soru, herkes için günlük tavan
+const TOPLAM_GUNLUK = 1500;  // fal + soru, kötüye kullanıma karşı emniyet tavanı (asıl sınır Google kotası, aşağıda model başına sayılır)
 const SES_GUNLUK = 60;       // bir telefona günde ses parçası (bir fal 3-6 parça)
 const IP_FAL = 25, IP_SOHBET = 75;   // aynı internet adresinden günlük (mobil hatlarda çok kişi aynı adresi paylaşır, o yüzden geniş)
 const DAKIKA = { fal: 6, sohbet: 8, ses: 40 }; // aynı adresten dakikada en fazla istek
 const GOVDE_SINIR = 8e6;     // istek gövdesi en fazla ~8 MB
 const API = "https://generativelanguage.googleapis.com/v1beta";
+const VARSAYILAN_MODEL_GUNLUK = 1000;  // Google'ın model başına günlük sınırı öğrenilene kadar tahmin (429 mesajındaki sayıyla düzelir)
+const TASARRUF_ORAN = 0.3;             // kalan kota toplamın %30'unun altına inince tasarruf modu: tarama ve yeniden yazdırma kapanır
+const BEKLE_UST = 15;                  // Google "şu kadar saniye bekle" derse en fazla bu kadar sunucuda beklenir
 
 const gun = () => new Date(Date.now() + 3 * 3600e3).toISOString().slice(0, 10); // Türkiye günü
+// Google'ın ücretsiz günlük kotası Pasifik saatiyle gece yarısı sıfırlanır (kışın Türkiye saatiyle 11:00)
+const pasifikGun = () => new Intl.DateTimeFormat("en-CA", { timeZone: "America/Los_Angeles" }).format(new Date());
+function acilisZamani() {
+  const p = new Intl.DateTimeFormat("en-US", { timeZone: "America/Los_Angeles", hourCycle: "h23", hour: "numeric", minute: "numeric", second: "numeric" }).formatToParts(new Date());
+  const v = k => +(p.find(x => x.type === k) || { value: 0 }).value;
+  const gecen = ((v("hour") % 24) * 3600 + v("minute") * 60 + v("second")) * 1000;
+  return new Date(Math.round((Date.now() - gecen + 864e5) / 60000) * 60000).toISOString();
+}
+// Google'ın 429 cevabından: günlük mü dakikalık mı, sınır kaç, kaç saniye beklenmeli
+function kotaBilgi(j) {
+  const d = (j && j.error && j.error.details) || [];
+  const qf = d.find(x => /QuotaFailure/.test(x["@type"] || "")), ri = d.find(x => /RetryInfo/.test(x["@type"] || ""));
+  const ihlal = (qf && qf.violations) || [];
+  const gunlukler = ihlal.filter(x => /PerDay/i.test((x.quotaId || "") + " " + (x.quotaMetric || "")));
+  const sinir = Math.max(0, ...gunlukler.map(x => +x.quotaValue || 0));
+  return { gunluk: gunlukler.length > 0 && gunlukler.length === ihlal.length, sinir, bekle: ri ? parseFloat(ri.retryDelay) || 0 : 0 };
+}
+const uyu = ms => new Promise(r => setTimeout(r, ms));
 
 async function sha(s) {
   const b = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(s));
@@ -43,10 +64,21 @@ async function modelListesi(env, suzgec) {
 }
 
 // Sırayla modelleri dener; hepsi düşerse Google'ın güncel listesinden uygunları ekler. Toplam süre sınırlı.
-async function dene(env, ilk, suzgec, govde, butce = 150000, kalipBak = false, ilkSure = 25000) {
+// k (kota bağlamı): bugün kotası biten modeller atlanır, dakika sınırına takılan model kısa bir beklemeyle sona eklenir,
+// Google yoğunsa (500/503) model 2 sn sonra bir kez daha denenir; her başarılı istek modele yazılır.
+async function dene(env, ilk, suzgec, govde, butce = 150000, kalipBak = false, ilkSure = 25000, k = null) {
   const son = [], adaylar = [...ilk], bitis = Date.now() + butce; let liste = false, tekrar = false, hizliYok = false, yedek = null, ikinci = false;
-  for (let i = 0; i < adaylar.length && i < 7 && Date.now() < bitis; i++) {
+  const bekleme = {}, geriKondu = new Set(); let gunlukDusen = 0, digerDusen = 0;
+  const genislet = async i => {
+    if (!liste && i === adaylar.length - 1) {
+      liste = true;
+      try { (await modelListesi(env, suzgec)).forEach(n => { if (!adaylar.includes(n)) adaylar.push(n); }); } catch (e) {}
+    }
+  };
+  for (let i = 0; i < adaylar.length && i < 10 && Date.now() < bitis; i++) {
     const m = adaylar[i];
+    if (k && k.bitti.has(m)) { son.push(`bitti · ${m}`); gunlukDusen++; await genislet(i); continue; }
+    if (bekleme[m]) { const ms = bekleme[m] - Date.now(); delete bekleme[m]; if (ms > 0) { if (Date.now() + ms + 8000 > bitis) continue; await uyu(ms); } }
     let r, j;
     // yeni modeller uzun uzun düşünüp falı 70 saniyeye çıkarıyordu: az düşünsün
     const hizli = !hizliYok && /^gemini-3/.test(m) && !govde.generationConfig?.responseModalities && !govde.generationConfig?.speechConfig;
@@ -57,7 +89,8 @@ async function dene(env, ilk, suzgec, govde, butce = 150000, kalipBak = false, i
       r = await fetch(`${env.GEMINI_TABAN || API}/models/${m}:generateContent`, { method: "POST", signal: AbortSignal.timeout(sure),
         headers: { "Content-Type": "application/json", "x-goog-api-key": env.GEMINI_KEY }, body: JSON.stringify(yolla) });
       j = await r.json().catch(() => ({}));
-    } catch (e) { son.push(`zaman · ${m}`); continue; }
+    } catch (e) { son.push(`zaman · ${m}`); digerDusen++; continue; }
+    if (k && r.ok) k.kayit.push({ m });
     const yazi = r.ok ? (j.candidates?.[0]?.content?.parts || []).filter(p => !p.thought).map(p => p.text || "").join("") : "";
     // Ezber kalıp çıkarsa aynı modele bir kez, çıkan kalıplar yasaklanarak yeniden yazdırılır; ikinci de kalıplıysa daha az kalıplı olan alınır
     const kalip = r.ok && kalipBak ? kalipBul(yazi) : [];
@@ -73,14 +106,26 @@ async function dene(env, ilk, suzgec, govde, butce = 150000, kalipBak = false, i
     if (r.ok) return { ok: true, j, model: m, son };
     if (r.status === 400 && govde.generationConfig?.mediaResolution) { const { mediaResolution, ...gc } = govde.generationConfig; govde = { ...govde, generationConfig: gc }; adaylar.splice(i + 1, 0, m); son.push(`400 · ${m} · çözünürlük ayarı`); continue; }
     if (r.status === 400 && hizli) { hizliYok = true; adaylar.splice(i + 1, 0, m); son.push(`400 · ${m} · hızlı ayar`); continue; }   // model bu ayarı tanımıyorsa ayarsız dene
-    son.push(`${r.status} · ${m} · ${(j.error && j.error.message || "").slice(0, 100)}`);
-    if (![429, 404, 500, 503].includes(r.status)) break;
-    if (!liste && i === adaylar.length - 1) {
-      liste = true;
-      try { (await modelListesi(env, suzgec)).forEach(n => { if (!adaylar.includes(n)) adaylar.push(n); }); } catch (e) {}
+    if (r.status === 429) {
+      const q = kotaBilgi(j);
+      if (q.gunluk) {   // bugünlük bitti: gün boyu bir daha denenmez
+        gunlukDusen++; son.push(`429 gün · ${m}${q.sinir ? " · sınır " + q.sinir : ""}`);
+        if (k) { k.bitti.add(m); k.kayit.push({ m, bitti: true, sinir: q.sinir }); }
+        await genislet(i); continue;
+      }
+      digerDusen++; son.push(`429 dk · ${m} · ${q.bekle ? q.bekle + " sn" : "?"}`);
+      if (k) k.bekle = Math.max(k.bekle || 0, q.bekle || 20);
+      if (q.bekle && q.bekle <= BEKLE_UST && !geriKondu.has(m)) { geriKondu.add(m); bekleme[m] = Date.now() + q.bekle * 1000 + 300; adaylar.push(m); }   // önce başka modeller, sonra bu model kısa beklemeyle
+      await genislet(i); continue;
     }
+    digerDusen++;
+    son.push(`${r.status} · ${m} · ${(j.error && j.error.message || "").slice(0, 100)}`);
+    if (![404, 500, 503].includes(r.status)) break;
+    if (r.status !== 404 && !geriKondu.has(m)) { geriKondu.add(m); bekleme[m] = Date.now() + 2000; adaylar.splice(i + 1, 0, m); }   // Google yoğun: 2 sn sonra aynı model bir kez daha
+    if (k && r.status !== 404) k.bekle = Math.max(k.bekle || 0, 15);
+    await genislet(i);
   }
-  return yedek || { ok: false, son };
+  return yedek || { ok: false, son, gunluk: gunlukDusen > 0 && digerDusen === 0 };
 }
 
 const IHTISAS = { kahve: ["fatos", "telve", "mualla", "sevda"], el: ["elaldi"], yildizname: ["elaldi"], ruya: ["elaldi", "telve"],
@@ -92,12 +137,12 @@ const temizAd = v => metin(v, 40).replace(/[\r\n"`<>{}\[\]]/g, " ").trim();
 // Kişi bir şey sorduysa (niyet) zaman verilebilir; yoksa falda zaman verilmez
 const zamanVar = (tur, k) => (tur === "niyet" || /Bir de niyet tuttum/.test(k)) && !/eski sevgili|eski eş|geri d[öo]n|d[öo]ner mi|barış|ayrıl/i.test(k);
 // Fotoğrafı fal yazılmadan önce ayrı ve dikkatli bir çağrıda tara (yüksek çözünürlük, düşük sıcaklık, JSON). Düşerse fal modeli kendisi bakar.
-async function bakisYap(env, tur, resimler) {
+async function bakisYap(env, tur, resimler, k) {
   if (!BAKIS[tur] || !resimler.length) return null;
   const govde = { systemInstruction: { parts: [{ text: BAKIS[tur] }] },
     contents: [{ role: "user", parts: [...resimler.map(r => ({ inline_data: { mime_type: r.mime, data: r.data } })), { text: "Fotoğrafları yönteme göre tara, sadece JSON ver." }] }],
     generationConfig: { temperature: 0.2, maxOutputTokens: 3000, responseMimeType: "application/json", mediaResolution: "MEDIA_RESOLUTION_HIGH" } };
-  const s = await dene(env, BAKIS_MODELLER, n => /flash/.test(n) && !/(image|tts|live|audio|preview|exp|omni)/.test(n), govde, 24000, false, 13000);
+  const s = await dene(env, BAKIS_MODELLER, n => /flash/.test(n) && !/(image|tts|live|audio|preview|exp|omni)/.test(n), govde, 24000, false, 13000, k);
   if (!s.ok) return { hata: s.son };
   const yazi = (s.j.candidates?.[0]?.content?.parts || []).filter(p => !p.thought).map(p => p.text || "").join("");
   try { const j = JSON.parse(yazi.replace(/^```(?:json)?|```$/g, "").trim()); return { j, model: s.model }; } catch (e) { return { hata: ["json"] }; }
@@ -128,6 +173,12 @@ function sohbetGovdesi(b) {
     generationConfig: { temperature: 0.95, maxOutputTokens: 8000 } } };
 }
 
+// Kemal'e özel anahtar: GitHub gizli değişkeninden Worker'a yüklenir; tanınınca cihaz, adres ve günlük tavan sayılmaz (dakika sınırı kalır)
+async function ozelMi(env, v) {
+  if (!env.OZEL_ANAHTAR || typeof v !== "string" || v.length < 12 || v.length > 200) return false;
+  const [a, b] = await Promise.all([v, env.OZEL_ANAHTAR].map(async x => new Uint8Array(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(x)))));
+  return crypto.subtle.timingSafeEqual ? crypto.subtle.timingSafeEqual(a, b) : a.every((x, i) => x === b[i]);
+}
 async function isle(req, env, ctx) {
   const origin = req.headers.get("Origin") || "";
   const izin = IZINLI.includes(origin) || /^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/.test(origin);
@@ -145,7 +196,7 @@ async function isle(req, env, ctx) {
 
   if (req.method === "GET" && url.pathname === "/durum") {
     const gg = /^\d{4}-\d{2}-\d{2}$/.test(url.searchParams.get("gun") || "") ? url.searchParams.get("gun") : g;
-    return yanit({ gun: gg, ...(await sayac.durum(gg)), tavan: TOPLAM_GUNLUK }, 200, { "Cache-Control": "public, max-age=30" });
+    return yanit({ gun: gg, ...(await sayac.durum(gg)), tavan: TOPLAM_GUNLUK, gemini: await sayac.modelDurum(pasifikGun(), MODELLER) }, 200, { "Cache-Control": "public, max-age=30" });
   }
   if (req.method === "GET" && url.pathname === "/ozet") {
     // Önbellekli: sayfayı yenileyip duran biri sayacı yoramaz
@@ -153,7 +204,7 @@ async function isle(req, env, ctx) {
     const anahtar = new Request("https://ozet.onbellek/" + (html ? "html" : "json"));
     const onb = await caches.default.match(anahtar);
     if (onb) return onb;
-    const cevap = ozetCevap(await sayac.ozet(), html, yanit);
+    const cevap = ozetCevap({ ...(await sayac.ozet()), gemini: await sayac.modelDurum(pasifikGun(), MODELLER) }, html, yanit);
     ctx.waitUntil(caches.default.put(anahtar, cevap.clone()).catch(() => {}));
     return cevap;
   }
@@ -167,6 +218,7 @@ async function isle(req, env, ctx) {
   // İnternet adresi saklanmaz: günlük değişen tuzla özetlenir, ertesi gün eşleştirilemez
   const ipk = (await sha(ip + "|" + g + "|neyse-halin")).slice(0, 20);
   const dk = Math.floor(Date.now() / 60000);
+  const ozel = await ozelMi(env, b.ozel);
   const red = a => a.hata === "limit" ? yanit({ hata: "limit", hak: a.hak, mod: a.mod }, 429)
     : a.hata === "sesizin" ? yanit({ hata: "sesizin" }, 403) : yanit({ hata: a.hata }, 429);
 
@@ -178,9 +230,9 @@ async function isle(req, env, ctx) {
     const onb = await caches.default.match(anahtar);
     if (onb) return new Response(onb.body, { status: 200, headers: { ...cors, "Content-Type": "application/json; charset=utf-8" } });
     // Ses sadece bugün fal baktırmış telefonlara ve günlük sınırla
-    const a = await sayac.ayir({ gun: g, cihaz, ipk, mod: "ses", dk });
+    const a = await sayac.ayir({ gun: g, cihaz, ipk, mod: "ses", dk, ozel });
     if (!a.ok) return red(a);
-    const iade = () => ctx.waitUntil(sayac.iade({ gun: g, cihaz, ipk, mod: "ses" }).catch(() => {}));
+    const iade = () => ctx.waitUntil(sayac.iade({ gun: g, cihaz, ipk, mod: "ses", ozel }).catch(() => {}));
     const govde = { contents: [{ role: "user", parts: [{ text: `Aşağıdaki Türkçe fal yorumunu ${TARZ[falci]} seslendir:\n\n` + metin }] }],
       generationConfig: { responseModalities: ["AUDIO"], speechConfig: { voiceConfig: { prebuiltVoiceConfig: { voiceName: SESLER[falci] } } } } };
     const s = await dene(env, SES_MODELLER, n => /tts/.test(n), govde, 60000);
@@ -198,19 +250,34 @@ async function isle(req, env, ctx) {
   let kur = sohbet ? sohbetGovdesi(b) : falGovdesi(b);
   if (!kur) return yanit({ hata: "bozuk" }, 400);
 
+  // Google kotası: bugün biten modeller ve kalan tahmini. Hepsi bittiyse hak harcanmadan açılış saati söylenir
+  const pg = pasifikGun(), md = await sayac.modelDurum(pg, MODELLER);
+  const k = { bitti: new Set(md.bitti), kayit: [], bekle: 0 };
+  const kotaYanit = () => yanit({ hata: "kota", acilis: acilisZamani() }, 429);
+  if (MODELLER.every(m => k.bitti.has(m))) return kotaYanit();
+  // Tasarruf: kalan kota azaldıysa fotoğraf ayrı taranmaz ve fal yeniden yazdırılmaz (fal tek istekle çıkar)
+  const tasarruf = md.tasarruf;
+
   // Hak önce ayrılır (aynı anda gelen yüz istek de sınırı aşamaz), cevap gelmezse geri verilir
-  const a = await sayac.ayir({ gun: g, cihaz, ipk, mod, dk });
+  const a = await sayac.ayir({ gun: g, cihaz, ipk, mod, dk, ozel });
   if (!a.ok) return red(a);
-  const iade = () => ctx.waitUntil(sayac.iade({ gun: g, cihaz, ipk, mod }).catch(() => {}));
+  const iade = () => ctx.waitUntil(sayac.iade({ gun: g, cihaz, ipk, mod, ozel }).catch(() => {}));
+  const kaydet = () => { if (k.kayit.length) ctx.waitUntil(sayac.modelKaydet(pg, k.kayit).catch(e => console.log("model sayaç", e))); };
 
   // Fotoğraflı fallarda önce bakış: rapor fal istemine girer
   let bak = null;
-  if (!sohbet && (kur.tur === "kahve" || kur.tur === "el")) {
-    bak = await bakisYap(env, kur.tur, kur.govde.contents[0].parts.filter(p => p.inline_data).map(p => ({ mime: p.inline_data.mime_type, data: p.inline_data.data })));
+  if (!sohbet && !tasarruf && (kur.tur === "kahve" || kur.tur === "el")) {
+    bak = await bakisYap(env, kur.tur, kur.govde.contents[0].parts.filter(p => p.inline_data).map(p => ({ mime: p.inline_data.mime_type, data: p.inline_data.data })), k);
     if (bak && bak.j) kur = falGovdesi(b, bakisMetni(kur.tur, bak.j));
   }
-  const s = await dene(env, MODELLER, n => /flash/.test(n) && !/(image|tts|live|audio|preview|exp|omni)/.test(n), kur.govde, 150000, sohbet ? false : { min: kur.falci === "kadir" ? 60 : kur.tur === "yildizname" ? 160 : 130 });
-  if (!s.ok) { iade(); console.log("fal", s.son.join(" | ")); return yanit({ hata: "gemini", ayrinti: s.son.join(" | ").slice(0, 600) }, s.son.every(x => x.startsWith("429")) ? 429 : 502); }
+  const s = await dene(env, MODELLER, n => /flash/.test(n) && !/(image|tts|live|audio|preview|exp|omni)/.test(n), kur.govde, 150000, sohbet || tasarruf ? false : { min: kur.falci === "kadir" ? 60 : kur.tur === "yildizname" ? 160 : 130 }, 25000, k);
+  kaydet();
+  if (!s.ok) {
+    iade(); console.log("fal", s.son.join(" | "));
+    if (s.gunluk) return kotaYanit();
+    const bekle = Math.min(45, Math.max(10, Math.ceil(k.bekle || 20)));
+    return yanit({ hata: "yogun", bekle, ayrinti: s.son.join(" | ").slice(0, 600) }, 503, { "Retry-After": String(bekle) });
+  }
   const aday = s.j.candidates?.[0];
   let metin = (aday?.content?.parts || []).filter(p => !p.thought).map(p => p.text || "").join("").trim();
   metin = hitapTemizle(metin);   // yasak hitaplar modelden kaçtıysa temizlenir
@@ -232,7 +299,7 @@ async function isle(req, env, ctx) {
     return yanit({ metin: metin || "Bu fotoğrafta aradığımı göremedim.", yonlendir: hedef === kur.tur ? "yok" : hedef, bitti: "" });
   }
   ctx.waitUntil(sayac.basari({ gun: g, cihaz, mod, tur: kur.tur, falci: kur.falci }).catch(e => console.log("sayac", e)));
-  return yanit({ ...(cihaz.startsWith("deneme-") ? { model: s.model, denenen: s.son, bakis: bak ? (bak.j ? { model: bak.model, rapor: bak.j } : { hata: bak.hata }) : null } : {}), ...(gordu ? { gordu } : {}), metin, bitti: aday?.finishReason || "", kalan: Math.max(0, a.hak - a.cn - 1) });
+  return yanit({ ...(cihaz.startsWith("deneme-") ? { model: s.model, denenen: s.son, tasarruf, bakis: bak ? (bak.j ? { model: bak.model, rapor: bak.j } : { hata: bak.hata }) : null } : {}), ...(gordu ? { gordu } : {}), metin, bitti: aday?.finishReason || "", kalan: Math.max(0, a.hak - a.cn - 1) });
 }
 
 // ---------------------------------------------------------------- sayaç: tek bir Durable Object (SQLite), işlemler sırayla ve kesin
@@ -262,7 +329,8 @@ export class Sayac extends DurableObject {
   }
   say(gun, k) { const r = this.sql.exec("SELECT n FROM hak WHERE gun = ? AND anahtar = ?", gun, k).toArray(); return r.length ? r[0].n : 0; }
   ekle(gun, k, d) { this.sql.exec("INSERT INTO hak VALUES (?, ?, ?) ON CONFLICT (gun, anahtar) DO UPDATE SET n = MAX(0, n + ?)", gun, k, Math.max(0, d), d); }
-  kurallar({ cihaz, ipk, mod, dk }) {
+  kurallar({ cihaz, ipk, mod, dk, ozel }) {
+    if (ozel) return dk !== undefined ? [[`d:${mod}:o:${dk}`, DAKIKA[mod] * 2, "yogun"]] : [];   // özel anahtar: sadece dakika sınırı
     const k = mod === "sohbet" ? [["s:" + cihaz, SOHBET_GUNLUK, "limit"], ["is:" + ipk, IP_SOHBET, "yogun"]]
       : mod === "ses" ? [["v:" + cihaz, SES_GUNLUK, "seslimit"]]
       : [["c:" + cihaz, CIHAZ_GUNLUK, "limit"], ["if:" + ipk, IP_FAL, "yogun"]];
@@ -271,6 +339,7 @@ export class Sayac extends DurableObject {
   }
   ayir(o) {
     const { gun, cihaz, mod } = o, k = this.kurallar(o);
+    if (o.ozel) { for (const [a, sinir, hata] of k) if (this.say(gun, a) >= sinir) return { ok: false, hata, hak: sinir, mod }; for (const [a] of k) this.ekle(gun, a, 1); return { ok: true, cn: 0, hak: 999 }; }
     if (mod === "ses" && this.say(gun, "c:" + cihaz) < 1) return { ok: false, hata: "sesizin" };
     for (const [a, sinir, hata] of k) { const n = this.say(gun, a); if (n >= sinir) return { ok: false, hata, hak: sinir, mod }; }
     if (mod !== "ses" && this.say(gun, "toplam") >= TOPLAM_GUNLUK) return { ok: false, hata: "tavan" };
@@ -283,8 +352,30 @@ export class Sayac extends DurableObject {
   iade(o) {   // cevap gelmediyse hak geri verilir (dakika sınırı hariç: art arda hata yağdıran da yavaşlasın)
     const { gun, mod } = o;
     for (const [a] of this.kurallar({ ...o, dk: undefined })) this.ekle(gun, a, -1);
-    if (mod !== "ses") this.ekle(gun, "toplam", -1);
+    if (mod !== "ses" && !o.ozel) this.ekle(gun, "toplam", -1);
     return true;
+  }
+  // Google kotası: Pasifik günü başına model kullanımı (g:), biten modeller (b:), öğrenilen günlük sınır (ayar sinir:)
+  modelKaydet(pg, kayit) {
+    for (const x of kayit) {
+      if (x.bitti) { this.ekle(pg, "b:" + x.m, 1); if (x.sinir > 0) this.sql.exec("INSERT OR REPLACE INTO ayar VALUES (?, ?)", "sinir:" + x.m, String(x.sinir)); }
+      else this.ekle(pg, "g:" + x.m, 1);
+    }
+    return true;
+  }
+  modelDurum(pg, modeller) {
+    const satir = this.sql.exec("SELECT anahtar, n FROM hak WHERE gun = ? AND (anahtar LIKE 'g:%' OR anahtar LIKE 'b:%')", pg).toArray();
+    const kullanim = {}, bitti = [];
+    for (const r of satir) { const m = r.anahtar.slice(2); if (r.anahtar[0] === "g") kullanim[m] = r.n; else if (r.n > 0) bitti.push(m); }
+    const sinir = {};
+    for (const r of this.sql.exec("SELECT k, v FROM ayar WHERE k LIKE 'sinir:%'").toArray()) sinir[r.k.slice(6)] = +r.v;
+    let toplam = 0, kalan = 0;
+    for (const m of [...new Set(modeller)]) {
+      const s = sinir[m] || VARSAYILAN_MODEL_GUNLUK; toplam += s;
+      if (!bitti.includes(m)) kalan += Math.max(0, s - (kullanim[m] || 0));
+    }
+    const harcanan = Object.values(kullanim).reduce((a, b) => a + b, 0);
+    return { pasifikGun: pg, harcanan, kalanTahmin: kalan, toplamTahmin: toplam, tasarruf: kalan < toplam * TASARRUF_ORAN, kullanim, bitti, sinir, acilis: acilisZamani() };
   }
   basari({ gun, cihaz, mod, tur, falci }) {
     if (cihaz.startsWith("deneme-")) return true;    // GitHub Actions denemeleri istatistiğe girmez
@@ -313,9 +404,18 @@ export class Sayac extends DurableObject {
 }
 
 // ---------------------------------------------------------------- özet sayfası
+function geminiTablo(g, e) {
+  if (!g) return "<p><small>Henüz yok</small></p>";
+  const modeller = [...new Set([...Object.keys(g.kullanim || {}), ...(g.bitti || [])])];
+  const sat = modeller.map(m => `<tr><td>${e(m)}</td><td>${(g.kullanim || {})[m] || 0}</td><td>${(g.sinir || {})[m] || "?"}</td><td>${(g.bitti || []).includes(m) ? "doldu" : "açık"}</td></tr>`).join("");
+  const saat = new Date(g.acilis).toLocaleTimeString("tr-TR", { timeZone: "Europe/Istanbul", hour: "2-digit", minute: "2-digit" });
+  return `<div class="k"><div><b>${g.harcanan}</b>Gemini isteği</div><div><b>~${g.kalanTahmin}</b>kalan (tahmin)</div><div><b>${g.tasarruf ? "açık" : "kapalı"}</b>tasarruf modu</div></div>
+<table style="margin-top:10px"><tr><th>Model</th><th>İstek</th><th>Sınır</th><th>Durum</th></tr>${sat || "<tr><td>Bugün istek yok</td><td></td><td></td><td></td></tr>"}</table>
+<p><small>Google kotayı her gün ${saat}'de (TR) sıfırlar. Sınır "?" ise henüz öğrenilmedi, model başına ${VARSAYILAN_MODEL_GUNLUK} varsayılır.</small></p>`;
+}
 const AD = { fatos: "Fatoş", elaldi: "Hoca Elaldı", haticegul: "Hatice Gül", telve: "Telve Teyze", kadir: "Kadir", mualla: "Mualla", sevda: "Sevda" };
 function ozetCevap(v, html, yanit) {
-  const o = { fal: 0, sohbet: 0, telefon: v.telefon, tur: {}, falci: {}, gunler: [] };
+  const o = { fal: 0, sohbet: 0, telefon: v.telefon, tur: {}, falci: {}, gunler: [], gemini: v.gemini };
   for (const t of v.gunler) {
     const n = (t.n || 0) - ((t.tur || {}).deneme || 0), s = t.sohbet || 0;
     o.fal += n; o.sohbet += s;
@@ -333,6 +433,7 @@ function ozetCevap(v, html, yanit) {
 table{width:100%;border-collapse:collapse;background:#fff8ef;border-radius:12px;overflow:hidden}td,th{padding:8px 10px;border-bottom:1px solid #eadbc6;text-align:left}th{background:#2b5d7a;color:#fff;font-weight:600}td:not(:first-child),th:not(:first-child){text-align:right}small{color:#8a6a50}</style>
 <h1>☕ Neyse Halin · Sayaç</h1>
 <div class="k"><div><b>${o.fal}</b>fal</div><div><b>${o.sohbet}</b>sohbet sorusu</div><div><b>${o.telefon}</b>farklı telefon</div></div>
+<h2>Google kotası (bugün)</h2>${geminiTablo(o.gemini, e)}
 <h2>Gün gün</h2><table><tr><th>Gün</th><th>Fal</th><th>Sohbet</th><th>Kişi</th><th>Yeni</th></tr>${gun}</table>
 <h2>Fal türleri</h2><table>${sat(o.tur, { kahve: "Kahve", el: "El", yildizname: "Yıldızname", ruya: "Rüya", tarot: "Tarot", niyet: "Niyet" }) || "<tr><td>Henüz yok</td></tr>"}</table>
 <h2>Falcılar</h2><table>${sat(o.falci, AD) || "<tr><td>Henüz yok</td></tr>"}</table>
