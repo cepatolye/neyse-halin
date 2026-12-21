@@ -3,6 +3,7 @@ import { DurableObject } from "cloudflare:workers";
 import { falSistemi, sohbetSistemi, TUR_AD, BAKIS, bakisMetni, bakisOzet } from "./istemler.js";
 import { kalipBul, raporDisi } from "./havuz.js";
 import { hitapTemizle, kufurluMu } from "./havuz.js";
+import { hazirFal, hazirVar } from "./hazir.js";
 const IZINLI = ["https://cepatolye.github.io"];
 const BAKIS_MODELLER = ["gemini-3.5-flash-lite", "gemini-flash-lite-latest", "gemini-3.5-flash"];   // fotoğraf taraması: ücretsiz kotada 3.5 Flash hep zaman aşımına düşüyordu; bölge bölge tarama hızlı modelle de işareti buluyor
 const MODELLER = ["gemini-3.5-flash-lite", "gemini-flash-lite-latest", "gemini-3.5-flash"];   // önce hızlı olan: büyük model ücretsiz kotada 30-70 sn bekletiyordu.   // 2.5 ailesi kapandı (404)
@@ -283,15 +284,22 @@ async function isle(req, env, ctx) {
 
   // Fotoğraflı fallarda önce bakış: rapor fal istemine girer
   let bak = null;
-  if (!sohbet && !tasarruf && (kur.tur === "kahve" || kur.tur === "el")) {
+  // Yarı yapay zekâ: tasarrufta (ya da denemede istenince) kahve fincanı taranır, falı falcının parçaları dizer: fal tek istekle çıkar
+  const yari = !sohbet && kur.tur === "kahve" && hazirVar(kur.falci) && (tasarruf || (cihaz.startsWith("deneme-") && b.havuz === true));
+  if (!sohbet && (!tasarruf || yari) && (kur.tur === "kahve" || kur.tur === "el")) {
     bak = await bakisYap(env, kur.tur, kur.govde.contents[0].parts.filter(p => p.inline_data).map(p => ({ mime: p.inline_data.mime_type, data: p.inline_data.data })), k);
     if (bak && bak.j) kur = falGovdesi(b, bakisMetni(kur.tur, bak.j));
   }
   // Kahve falı önce büyük modelle (40 sn sınır); yetişmezse ya da kotası bittiyse hızlı modele düşer. Tasarruf modunda doğrudan hızlı model.
   const kahveBuyuk = kur.tur === "kahve" && !sohbet && !tasarruf;
   const cfModel = cihaz.startsWith("deneme-") && /^@cf\/[\w.\/-]+$/.test(String(b.cfmodel || "")) ? b.cfmodel : "";   // yalnız denemede
-  const s = cfModel ? await cfYaz(env, cfModel, kur.govde) : await dene(env, kahveBuyuk ? ["gemini-3.5-flash", ...MODELLER.filter(x => x !== "gemini-3.5-flash")] : MODELLER, n => /flash/.test(n) && !/(image|tts|live|audio|preview|exp|omni)/.test(n), kur.govde, 150000, sohbet || tasarruf ? false : { min: kur.falci === "kadir" ? 60 : kur.tur === "yildizname" ? 160 : kur.tur === "kahve" ? (bak?.j?.bolgeler?.length >= 4 ? 180 : 150) : 130, rapor: kur.tur === "kahve" && bak?.j ? [bak.j.ana, bak.j.genel, ...(bak.j.yan || []), bak.j.bag, ...(bak.j.bolgeler || []).flatMap(x => [x.doku, x.sekil])].join(" ").toLocaleLowerCase("tr-TR") : "" }, kahveBuyuk ? 40000 : 25000, k);
+  const hazir = () => kur.tur === "kahve" && bak?.j && hazirVar(kur.falci) ? hazirFal({ falci: kur.falci, ad: temizAd(b.ad), b: bak.j, kullanici: String(b.kullanici || ""),
+    gecmis: (Array.isArray(b.hg) ? b.hg : []).slice(0, 150).map(x => String(x).slice(0, 40)) }) : null;
+  let h = yari ? hazir() : null;
+  if (h && h.yonlendir) { kaydet(); iade(); return yanit({ metin: h.metin, yonlendir: h.yonlendir, bitti: "" }); }
+  const s = h ? { ok: true, j: {}, son: ["hazır"], model: "hazir" } : cfModel ? await cfYaz(env, cfModel, kur.govde) : await dene(env, kahveBuyuk ? ["gemini-3.5-flash", ...MODELLER.filter(x => x !== "gemini-3.5-flash")] : MODELLER, n => /flash/.test(n) && !/(image|tts|live|audio|preview|exp|omni)/.test(n), kur.govde, 150000, sohbet || tasarruf ? false : { min: kur.falci === "kadir" ? 60 : kur.tur === "yildizname" ? 160 : kur.tur === "kahve" ? (bak?.j?.bolgeler?.length >= 4 ? 180 : 150) : 130, rapor: kur.tur === "kahve" && bak?.j ? [bak.j.ana, bak.j.genel, ...(bak.j.yan || []), bak.j.bag, ...(bak.j.bolgeler || []).flatMap(x => [x.doku, x.sekil])].join(" ").toLocaleLowerCase("tr-TR") : "" }, kahveBuyuk ? 40000 : 25000, k);
   kaydet();
+  if (!s.ok && (h = hazir()) && !h.yonlendir) { s.ok = true; s.j = {}; s.model = "hazir"; }   // fal yazılamadı ama fincan tarandı: falcının parçaları diziyor
   if (!s.ok) {
     iade(); console.log("fal", s.son.join(" | "));
     if (s.gunluk) return kotaYanit();
@@ -299,7 +307,7 @@ async function isle(req, env, ctx) {
     return yanit({ hata: "yogun", bekle, ayrinti: s.son.join(" | ").slice(0, 600) }, 503, { "Retry-After": String(bekle) });
   }
   const aday = s.j.candidates?.[0];
-  let metin = (aday?.content?.parts || []).filter(p => !p.thought).map(p => p.text || "").join("").trim();
+  let metin = h && !h.yonlendir ? h.metin : (aday?.content?.parts || []).filter(p => !p.thought).map(p => p.text || "").join("").trim();
   metin = hitapTemizle(metin);   // yasak hitaplar modelden kaçtıysa temizlenir
   // Gizli bakış satırı kullanıcıya gösterilmez; site hafızaya yazar
   let gordu = bak && bak.j ? bakisOzet(kur.tur, bak.j) : "";
@@ -319,7 +327,7 @@ async function isle(req, env, ctx) {
     return yanit({ metin: metin || "Bu fotoğrafta aradığımı göremedim.", yonlendir: hedef === kur.tur ? "yok" : hedef, bitti: "" });
   }
   ctx.waitUntil(sayac.basari({ gun: g, cihaz, mod, tur: kur.tur, falci: kur.falci }).catch(e => console.log("sayac", e)));
-  return yanit({ ...(cihaz.startsWith("deneme-") ? { model: s.model, denenen: s.son, tasarruf, bakis: bak ? (bak.j ? { model: bak.model, rapor: bak.j } : { hata: bak.hata }) : null } : {}), ...(gordu ? { gordu } : {}), metin, bitti: aday?.finishReason || "", kalan: Math.max(0, a.hak - a.cn - 1) });
+  return yanit({ ...(h && h.ids ? { hp: h.ids } : {}), ...(cihaz.startsWith("deneme-") ? { model: s.model, denenen: s.son, tasarruf, bakis: bak ? (bak.j ? { model: bak.model, rapor: bak.j } : { hata: bak.hata }) : null } : {}), ...(gordu ? { gordu } : {}), metin, bitti: aday?.finishReason || "", kalan: Math.max(0, a.hak - a.cn - 1) });
 }
 
 // ---------------------------------------------------------------- sayaç: tek bir Durable Object (SQLite), işlemler sırayla ve kesin

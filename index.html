@@ -343,7 +343,7 @@ nav button.aktif{color:var(--kahve);background:#f3e2cc}
       <p>Görüş ve önerin için: <a href="mailto:cepatolyeapp@gmail.com" style="color:var(--kahve);font-weight:700">cepatolyeapp@gmail.com</a> · Instagram: <a href="https://instagram.com/neysehalinapp" target="_blank" rel="noopener" style="color:var(--kahve);font-weight:700">@neysehalinapp</a></p>
     </div>
   </div>
-  <p class="uyari">Sürüm 48 · Neyse Halin eğlence amaçlıdır. Fallar yapay zekayla yorumlanır; sağlık, hukuk ya da para kararlarını fala göre vermeyin.<br>Rüya tabiri ve yıldızname gelenekten derlenmiş yorumlardır, dinî hüküm değildir.</p>
+  <p class="uyari">Sürüm 49 · Neyse Halin eğlence amaçlıdır. Fallar yapay zekayla yorumlanır; sağlık, hukuk ya da para kararlarını fala göre vermeyin.<br>Rüya tabiri ve yıldızname gelenekten derlenmiş yorumlardır, dinî hüküm değildir.</p>
 </section>
 </main>
 
@@ -831,14 +831,14 @@ async function sor(p, deneme = 0){
   const a = ls("ayar")||{}, no = istekNo;
   const hafiza = gecmis().slice(0,6).map(x => ({ t:x.t, tur:x.tur, falci:x.falci, ozet:x.ozet, tuttu:x.tuttu, ...(x.gordu ? {gordu:x.gordu} : {}) }));
   const veri = { mod:"fal", cihaz:cihazNo(), tur:durum.tur, falci:durum.falci, kullanici:p.kullanici,
-    resimler:p.resimler.map(b => ({ mime:b.mime, data:b.data })), ad:a.ad || "", dogum:a.dogum || "", hafiza: durum.tur==="ask" ? [] : hafiza, ...(ls("ozel") ? {ozel:ls("ozel")} : {}) };
+    resimler:p.resimler.map(b => ({ mime:b.mime, data:b.data })), ad:a.ad || "", dogum:a.dogum || "", hafiza: durum.tur==="ask" ? [] : hafiza, hg:(ls("hg")||[]).slice(0,150), ...(ls("ozel") ? {ozel:ls("ozel")} : {}) };
   let r, o;
   try{ r = await zamanli(WORKER + "/fal", {method:"POST", headers:{"Content-Type":"application/json"},
          body:JSON.stringify(veri)}, 175000);
        o = await r.json().catch(()=>({})); }
   catch(e){ throw new Error(e.name==="AbortError" ? "Falcı çok uzun düşündü, bir daha dene ☕" : "İnternet bağlantını kontrol et, sonra tekrar dene ☕"); }
   if(r.ok && o.metin && o.yonlendir) return { yonlendir:String(o.yonlendir), metin:String(o.metin) };
-  if(r.ok && o.metin){ sonGordu = String(o.gordu||"").slice(0,300); return o.metin + (o.bitti==="MAX_TOKENS" ? "…" : ""); }
+  if(r.ok && o.metin){ sonGordu = String(o.gordu||"").slice(0,300); if(Array.isArray(o.hp)) ls("hg", [...o.hp.map(String), ...(ls("hg")||[])].slice(0,150)); return o.metin + (o.bitti==="MAX_TOKENS" ? "…" : ""); }
   if(o.hata==="bos") throw new Error(o.neden==="SAFETY" || o.neden==="PROHIBITED_CONTENT" ? "Falcı buna bakamadı. Başka bir fotoğraf ya da başka bir söz dene ☕" : "Falcı bu sefer bir şey diyemedi, bir daha dene. Hakkından düşmedi ☕");
   if(o.hata==="limit") throw hataYap(`Bugünlük ${o.hak} fal hakkın doldu. Gece yarısı yenilenir.`, { kart:"limit" });
   if(o.hata==="kota") throw hataYap(`Google'ın bugünlük fal kotası doldu. Falcılar saat ${saatYaz(o.acilis)}'de yeniden açılıyor.`, { kart:"kota", acilis:o.acilis });

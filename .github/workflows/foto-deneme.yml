@@ -4,6 +4,7 @@ on:
   workflow_dispatch:
     inputs:
       tur: { description: "Yalnız bu tür (boş = hepsi), ör. kahve", required: false, default: "" }
+      havuz: { description: "Yarı yapay zekâ: fincan taransın, fal parçalardan dizilsin", type: boolean, default: false }
       cfmodel: { description: "Falı Cloudflare Workers AI modeliyle yaz (boş = Gemini), ör. @cf/meta/llama-4-scout-17b-16e-instruct", required: false, default: "" }
 permissions: { contents: read }
 jobs:
@@ -26,6 +27,7 @@ jobs:
           for i, v in enumerate(x for x in json.load(open(".github/deneme.json")) if not "${{ inputs.tur }}" or x["tur"] == "${{ inputs.tur }}"):
               g = {"mod": "fal", "cihaz": f"deneme-ajan-{int(time.time())}-{i}", **{k: v[k] for k in ("tur", "falci", "kullanici", "ad", "dogum", "hafiza")}, "resimler": [{"mime": "image/jpeg", "data": F[v["foto"]]}] if v["foto"] else []}
               if "${{ inputs.cfmodel }}": g["cfmodel"] = "${{ inputs.cfmodel }}"
+              if "${{ inputs.havuz }}" == "true": g["havuz"] = True
               t0 = time.time()
               for deneme in range(3):   # Gemini yoğunsa (503/429) yarım dakika bekleyip yeniden dener
                   try: o = json.load(urllib.request.urlopen(urllib.request.Request("https://neyse-halin.cepatolyeapp.workers.dev/fal", json.dumps(g).encode(), {"Content-Type": "application/json", "Origin": "https://cepatolye.github.io", "User-Agent": "Mozilla/5.0 deneme"}), timeout=180))
