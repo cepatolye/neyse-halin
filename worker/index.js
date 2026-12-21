@@ -104,6 +104,7 @@ async function dene(env, ilk, suzgec, govde, butce = 150000, kalipBak = false, i
       adaylar.splice(i + 1, 0, m); continue;
     }
     if (r.ok && yedek && kalip.length > yedek.n && !kufurluMu(yazi)) return yedek;
+    if (r.ok && yedek && kisa && !kufurluMu(yazi)) { const yy = (yedek.j.candidates?.[0]?.content?.parts || []).filter(p => !p.thought).map(p => p.text || "").join(""); if (yy.split(/\s+/).length > yazi.split(/\s+/).length) return yedek; }   // ikinci yazılış da kısaysa uzun olan alınır
     if (r.ok && kufurluMu(yazi)) { son.push(`uygunsuz · ${m}`); if (!tekrar) { tekrar = true; adaylar.splice(i + 1, 0, m); } continue; }   // aynı modele bir kez daha yazdır, olmazsa sıradakine geç
     if (r.ok) return { ok: true, j, model: m, son };
     if (r.status === 400 && govde.generationConfig?.mediaResolution) { const { mediaResolution, ...gc } = govde.generationConfig; govde = { ...govde, generationConfig: gc }; adaylar.splice(i + 1, 0, m); son.push(`400 · ${m} · çözünürlük ayarı`); continue; }
