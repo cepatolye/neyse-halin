@@ -1,7 +1,7 @@
 // Neyse Halin aracı sunucusu: Gemini anahtarı ve falcı talimatları burada gizli durur.
 import { DurableObject } from "cloudflare:workers";
 import { falSistemi, sohbetSistemi, TUR_AD, BAKIS, bakisMetni, bakisOzet } from "./istemler.js";
-import { kalipBul } from "./havuz.js";
+import { kalipBul, raporDisi } from "./havuz.js";
 import { hitapTemizle, kufurluMu } from "./havuz.js";
 const IZINLI = ["https://cepatolye.github.io"];
 const BAKIS_MODELLER = ["gemini-3.5-flash-lite", "gemini-flash-lite-latest", "gemini-3.5-flash"];   // fotoğraf taraması: ücretsiz kotada 3.5 Flash hep zaman aşımına düşüyordu; bölge bölge tarama hızlı modelle de işareti buluyor
@@ -94,7 +94,9 @@ async function dene(env, ilk, suzgec, govde, butce = 150000, kalipBak = false, i
     const yazi = r.ok ? (j.candidates?.[0]?.content?.parts || []).filter(p => !p.thought).map(p => p.text || "").join("") : "";
     // Ezber kalıp çıkarsa aynı modele bir kez, çıkan kalıplar yasaklanarak yeniden yazdırılır; ikinci de kalıplıysa daha az kalıplı olan alınır
     const kalip = r.ok && kalipBak ? kalipBul(yazi) : [];
-    const kisa = r.ok && kalipBak && yazi.split(/\s+/).length < kalipBak.min;
+    if (r.ok && kalipBak && kalipBak.rapor) kalip.push(...raporDisi(yazi, kalipBak.rapor).map(s => "raporda olmayan şekil: " + s));
+    const govdeY = yazi.replace(/^[\s*_]*(G[ÖO]RD[ÜU]KLER[İIiı]M|PAYLA\p{L}{0,2}|[ÖO]ZET)[\s*_]*:.*$/gimu, "");
+    const kisa = r.ok && kalipBak && !/Y[ÖO]NLEND[İIiı]R\s*:/iu.test(yazi) && govdeY.split(/\s+/).filter(Boolean).length < kalipBak.min;
     if (kisa) kalip.push("çok kısa: en az " + kalipBak.min + " kelime yaz");
     if (r.ok && kalip.length >= 1 && !ikinci && !kufurluMu(yazi)) {
       ikinci = true; yedek = { ok: true, j, model: m, son: [...son, `kalıp ${kalip.length} · ${m}`], n: kalip.length }; son.push(`kalıp ${kalip.length} · ${m} (${kalip.join(", ")})`);
@@ -270,7 +272,7 @@ async function isle(req, env, ctx) {
     bak = await bakisYap(env, kur.tur, kur.govde.contents[0].parts.filter(p => p.inline_data).map(p => ({ mime: p.inline_data.mime_type, data: p.inline_data.data })), k);
     if (bak && bak.j) kur = falGovdesi(b, bakisMetni(kur.tur, bak.j));
   }
-  const s = await dene(env, MODELLER, n => /flash/.test(n) && !/(image|tts|live|audio|preview|exp|omni)/.test(n), kur.govde, 150000, sohbet || tasarruf ? false : { min: kur.falci === "kadir" ? (kur.tur === "kahve" ? 100 : 60) : kur.tur === "yildizname" ? 160 : kur.tur === "kahve" ? 190 : 130 }, 25000, k);
+  const s = await dene(env, MODELLER, n => /flash/.test(n) && !/(image|tts|live|audio|preview|exp|omni)/.test(n), kur.govde, 150000, sohbet || tasarruf ? false : { min: kur.falci === "kadir" ? 60 : kur.tur === "yildizname" ? 160 : kur.tur === "kahve" ? (bak?.j?.bolgeler?.length >= 4 ? 180 : 150) : 130, rapor: kur.tur === "kahve" && bak?.j ? [bak.j.ana, bak.j.genel, ...(bak.j.yan || []), bak.j.bag, ...(bak.j.bolgeler || []).flatMap(x => [x.doku, x.sekil])].join(" ").toLocaleLowerCase("tr-TR") : "" }, 25000, k);
   kaydet();
   if (!s.ok) {
     iade(); console.log("fal", s.son.join(" | "));

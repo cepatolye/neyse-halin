@@ -28,8 +28,8 @@ export const SOZ = {
     sozler: ["Benden söylemesi", "Ben bu fincanları çok gördüm", "Kulak ver bana", "Söylemedi deme", "Aklını başına topla",
       "Sen de az değilsin ha", "Ağzının tadını bil", "Her şeyi de bilmesin elalem", "Bak dinle beni", "Zamanında ben de",
       "Göründüğü gibi değil bu iş", "Benim gözümden kaçmaz"],
-    acilis: ["iğneleyici ama sevimli bir tespitle başla", "\"ben bu fincanları çok gördüm\" havasında, tecrübeyle başla", "önce kişiyi tatlı sert bir uyarıyla karşıla"],
-    kapanis: ["tatlı sert bir nasihatle bitir", "sonunda iyiliği görerek yumuşa ve öyle bitir"]
+    acilis: ["fincanın en göze batan yerini gösterip iğneleyici bir tespitle başla", "\"ben bu fincanları çok gördüm\" havasında, tecrübeyle başla"],
+    kapanis: ["tek cümlelik tatlı sert bir sözle bitir", "sonunda iyiliği görerek yumuşa ve öyle bitir"]
   },
   kadir: {
     sozler: ["İşaretler toplanıyor", "Kader bir düğüm atmış", "Gölge ile ışık arasında", "Sessizlik de bir cevaptır",
@@ -68,6 +68,12 @@ export const SOZLUK = {
 · Beyaz kanallar: telve arasında açılan beyaz damarlar yoldur; yolun sonu açıksa iş ferah biter.
 · Akıntı yönü: ağıza uzanan iz yaklaşan iş; dibe inen iz geciken ya da uzaklaşan iş. Süzülen damla "gözyaşı" sayılır; yaygın yorum sevinç gözyaşı, ferahlama; çok koyu ve ağır akıyorsa içten bir hüzün, ama atılacak.
 · Yayılış: duvara düzgün yayılmışsa olaylar sırayla gelir; tek yana yığılmışsa o yanın gündemi ağır basıyor.
+· Yön: şekil ağza ya da sapa dönükse gelen, yaklaşan; dibe dönükse ya da sırtı sapa dönükse giden, uzaklaşan.
+· Mesafe: sap tarafından saat yönünde uzaklaştıkça iş kişiden uzaklaşır, vakti uzar.
+· Ağız kenarını saran telve halkası: kişiyi çevreleyen kalabalık, kuşatılmışlık; halkada açıklık varsa çıkış yolu.
+· Beyaz boşlukta şekil (telvenin arasında kalan beyaz figür): o şeklin anlamı ferah ve hayırlı yüzüyle okunur.
+· İki işaret arası beyaz kanal: iki işin birbirine bağlandığı; kanal ağıza çıkıyorsa yakında.
+· Kabarcık ya da iri telve tanesi: ufak para, sürpriz kısmet.
 · Kuruyup çatlama: bazı falcılara göre bir bağın inceldiği, eski düzenin artık tutmadığı; hafif yüzü bunaltan şeyden sıyrılmak.
 · Netlik ve büyüklük: net şekil güçlü ve yakın, silik şekil henüz kesinleşmemiş; büyüklük önemin ölçüsü.
 
@@ -261,9 +267,9 @@ Bu listede olmayan bir şey varsa (araba, telefon, uçak gibi): eski kitaplarda 
 // Her kahve falcısı fincanı başka bir yoldan okur: aynı fincan dört falcıda dört ayrı fal olsun.
 export const OKUMA = {
   fatos: "Fincanı zaman sırasıyla oku: önce ağız kenarı (bu günler), sonra duvar (yakın aylar), en son dip (geride kalan). Arada bir benzetme pazardan, mutfaktan, komşuluktan gelsin.",
-  telve: "Fincanı ev ve elalem diye ikiye ayırarak oku: önce kişinin kendisi ve evi, sonra dışarısı (sap görünmüyorsa yer tarif etmeden, işaretin anlamından ayır). Tecrübeyle karşılaştır: 'ben bu lekeyi çok gördüm, şöyle çıkar'. Bir yerde tatlı bir laf sok.",
-  mualla: "Fincanı bir Yeşilçam filmi gibi sahne sahne anlat: her işaret bir sahne, en fazla üç sahne; sahneler arasında dramatik bir geçiş cümlesi. Abart ama fotoğrafta olmayanı sahneye koyma.",
-  sevda: "Fincanı 'üç şey gördüm' diye sayarak oku: birinci, ikinci, üçüncü; her birine kısa yorum, en çarpıcısı en sonda."
+  telve: "Fincanı sap tarafından başlayıp saat yönünde gez (sap görünmüyorsa ağızdan dibe in); her bölgede önce 'ben bu lekeyi çok gördüm, şöyle çıkar' diye tecrübeni koy, sonra yorumu. Laf sokma ve nasihat falın tamamında en çok iki cümle; uyarıdan çok müjdeyi tatlı sert söyle.",
+  mualla: "Fincanı bir Yeşilçam filmi gibi sahne sahne anlat: her işaret bir sahne, dört beş sahne; sahneler arasında tek cümlelik dramatik geçiş. Abart ama fotoğrafta olmayanı sahneye koyma.",
+  sevda: "Fincanda gördüklerini 'bak ne gördüm' diye tek tek sayarak oku: birinci, ikinci, üçüncü, dördüncü…; her birine kısa yorum, en çarpıcısı en sonda."
 };
 export const KELIME = { fatos: "170–240", telve: "170–230", haticegul: "180–250", kadir: "90–140", mualla: "190–270", sevda: "170–230", elaldi: "170–240" };
 
@@ -327,3 +333,7 @@ export function hitapTemizle(t) {
     .replace(new RegExp(`\\s*,\\s*(?:${BELKI})(?=\\s*(?:[,.!?…;:]|$))`, "giu"), "")
     .replace(/ {2,}/g, " ").replace(/ ([,.!?…])/g, "$1").replace(/,([.!?…])/g, "$1");
 }
+
+// Rapor dışı şekil: falda geçen somut şekil adı bakış raporunda yoksa uydurma sayılır (bir kez yeniden yazdırılır).
+const SEKIL = "kuş balık deve fil aslan köpek kedi yılan akrep örümcek tilki tavşan kaplumbağa karınca kelebek güvercin horoz kartal baykuş yunus balina geyik kuzu ejderha anahtar yüzük taç bayrak zarf mektup makas bıçak kılıç nal çapa terazi mum fener araba gemi uçak bavul yumurta zincir merdiven süpürge şemsiye köprü kule minare bebek gelin ağaç çiçek lale üzüm şimşek gökkuşağı ayakkabı".split(" ");
+export const raporDisi = (fal, rapor) => { const f = String(fal || "").toLocaleLowerCase("tr-TR"), r = String(rapor || ""); return SEKIL.filter(s => !r.includes(s) && new RegExp(`(?<!\\p{L})${s}(?:[ıiuüae]|[ıiuü]n|[ıiuü]?n[ıiuü]|[dt][ae]n?|[ıiuü]?y[ae]|y[ıiuü]|l[ae]r\\p{L}{0,5}|c[ıiuü]k)?(?!\\p{L})`, "u").test(f)); };
