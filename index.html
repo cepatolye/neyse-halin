@@ -343,7 +343,7 @@ nav button.aktif{color:var(--kahve);background:#f3e2cc}
       <p>Görüş ve önerin için: <a href="mailto:cepatolyeapp@gmail.com" style="color:var(--kahve);font-weight:700">cepatolyeapp@gmail.com</a> · Instagram: <a href="https://instagram.com/neysehalinapp" target="_blank" rel="noopener" style="color:var(--kahve);font-weight:700">@neysehalinapp</a></p>
     </div>
   </div>
-  <p class="uyari">Sürüm 47 · Neyse Halin eğlence amaçlıdır. Fallar yapay zekayla yorumlanır; sağlık, hukuk ya da para kararlarını fala göre vermeyin.<br>Rüya tabiri ve yıldızname gelenekten derlenmiş yorumlardır, dinî hüküm değildir.</p>
+  <p class="uyari">Sürüm 48 · Neyse Halin eğlence amaçlıdır. Fallar yapay zekayla yorumlanır; sağlık, hukuk ya da para kararlarını fala göre vermeyin.<br>Rüya tabiri ve yıldızname gelenekten derlenmiş yorumlardır, dinî hüküm değildir.</p>
 </section>
 </main>
 
@@ -1010,6 +1010,7 @@ $("#dinle").onclick = async () => {
   if(okuyor){ sesDur(); return; }
   if(!sonFal) return;
   const fal = sonFal, parcalar = parcala(fal.metin), benim = ++sesOturum;
+  olay("dinle/" + fal.tur + "/" + fal.falci);
   okuyor = true; dinleYaz(true, "Hazırlanıyor…");
   try{ TTS && TTS.speak(new SpeechSynthesisUtterance("")); }catch(e){}   // iOS: telefon sesinin kilidini dokunuşla aç
   if(!calan) calan = new Audio();
